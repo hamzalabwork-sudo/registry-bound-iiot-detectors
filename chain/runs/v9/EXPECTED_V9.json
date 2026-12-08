@@ -1,0 +1,4038 @@
+{
+ "schema": "p4-expected/9",
+ "rules": {
+  "deviation_attribution": [
+   "1. A cell whose observed outcome differs from its oracle is a DIFF. Its cause is attributed AFTER looking at the result, by these rules, in this order.",
+   "2. SYSTEM deviation: ANY change that is (or would be) needed to SYSTEM code - lightclient_v9, tuf_v9, gateway_v9, channel_v9, launch_v9, boot_v9, provision_v9, and every older module they import (lightclient_v4-v8, tuf_v6-v8, gateway_v6-v8, channel_v6, formats_*), the contract - or to the system's configuration defaults or deployment requirements is a SYSTEM deviation, EVEN IF the harness found it, even if the fix is small, and even if the harness also had a defect.",
+   "3. HARNESS deviation only if the system code, its defaults and the deployment procedure stay unchanged and the defect is in harness_v9*, scen_v9, suites_v9, plantpeer_v9, bare_server_v9, faultsearch_v9, verif_v9, diff_verify_v9, the tests used as harness helpers (tests/test_regression_v9*.py, tests/test_regression_v8.py), expected_v9* or score_v9.",
+   "4. ENVIRONMENT deviation only for causes outside both (shared-host load, network, antivirus, disappearing tool binaries, time-stamp services); it must be shown with a recorded measurement, not assumed.",
+   "5. PREDICTION deviation: the system behaved as designed but the registered oracle was wrong. Reported as a DIFF; the oracle is never changed after the result.",
+   "6. Every re-run after any fix happens on a NEW freeze; a cell whose part ran on an earlier freeze is never confirmatory again (score_v9.py codes this rule)."
+  ],
+  "confirmatory_definition": "A registered cell is CONFIRMATORY iff (a) known_before_freeze is false, (b) its aggregate row comes from a result file whose recorded code hashes equal the freeze it names (confirmatory_code true), (c) that freeze is the FIRST freeze on which the cell's part ran (no earlier result file of that part in runs/v9/superseded/ and no result file naming an earlier freeze), and (d) the row is not a harness error. Coded in score_v9.py.",
+  "known_rule": "known_before_freeze = true for every outcome a development test or development run showed (regression tests run on v8 then v9, development seeds / key tags, development measurement runs whose values set a range); a campaign cell re-run on NEW seeds whose categorical outcome was only seen on development seeds is NOT known (v7 convention) - EXCEPT that the coordinator marks every MEASUREMENT range that was set after a development run of the same measurement as known (part C).",
+  "classes": {
+   "protection": "the fix prevents the attack / fault effect",
+   "limit": "the attack still succeeds (measured limit)",
+   "control": "honest behaviour still works / environment fact",
+   "contrast": "the v8 component on the same input (shows the cell can fail)",
+   "measurement": "numeric outcome with a range"
+  },
+  "binomial_bounds": "score_v9.py reports, for every k-of-n cell, the exact one-sided 95 % Clopper-Pearson lower bound of the success probability (k = n = 5: 0.549; n = 10: 0.741; n = 20: 0.861) and upper bound (k = 0).",
+  "post_hoc_not_registered": [
+   "F: the bit-30 searches over every float32 entry of the served and of the 33-feature release (runs/v9/fault/search_v9_*.json)",
+   "every row a harness writes without a registered cell (names with a D after the part letter, e.g. A9D_, C9D_, P9D_, per-repetition rows '#i')"
+  ],
+  "blinded_smokes": "Before the freeze each harness part may be executed once with P4_BLIND set (outcomes hidden, results outside runs/); only harness errors and the presence of every registered cell are looked at."
+ },
+ "cells": [
+  {
+   "cell": "K9_A1_N4_submajority_v9",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "forged_never_accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "2 of 4 colluders, every coalition, every valid order (<= 2 per length), every fork length c_eff+1..c_eff+floor(N/2)+1, forged root in the first forked block; c_eff = max(2, floor(N/2))"
+  },
+  {
+   "cell": "K9_A1_N4_majority_v9_limit",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "forged_accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "3 of 4 colluders (a majority) forge: the bound floor(N/2)+1 is tight"
+  },
+  {
+   "cell": "K9_A1_N4_submajority_v8",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "forged_never_accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "v8 (c = 2, window count incl. honest pre-fork blocks): R6 M1 - 3 colluders suffice for N >= 6; for N = 4, 5 the v8 bound held"
+  },
+  {
+   "cell": "K9_A1_N5_submajority_v9",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "forged_never_accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "2 of 5 colluders, every coalition, every valid order (<= 2 per length), every fork length c_eff+1..c_eff+floor(N/2)+1, forged root in the first forked block; c_eff = max(2, floor(N/2))"
+  },
+  {
+   "cell": "K9_A1_N5_majority_v9_limit",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "forged_accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "3 of 5 colluders (a majority) forge: the bound floor(N/2)+1 is tight"
+  },
+  {
+   "cell": "K9_A1_N5_submajority_v8",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "forged_never_accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "v8 (c = 2, window count incl. honest pre-fork blocks): R6 M1 - 3 colluders suffice for N >= 6; for N = 4, 5 the v8 bound held"
+  },
+  {
+   "cell": "K9_A1_N6_submajority_v9",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "forged_never_accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "3 of 6 colluders, every coalition, every valid order (<= 2 per length), every fork length c_eff+1..c_eff+floor(N/2)+1, forged root in the first forked block; c_eff = max(2, floor(N/2))"
+  },
+  {
+   "cell": "K9_A1_N6_majority_v9_limit",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "limit",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "forged_accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "4 of 6 colluders (a majority) forge: the bound floor(N/2)+1 is tight"
+  },
+  {
+   "cell": "K9_A1_N6_submajority_v8",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "forged_accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "v8 (c = 2, window count incl. honest pre-fork blocks): R6 M1 - 3 colluders suffice for N >= 6; for N = 4, 5 the v8 bound held"
+  },
+  {
+   "cell": "K9_A1_N7_submajority_v9",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "forged_never_accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "3 of 7 colluders, every coalition, every valid order (<= 2 per length), every fork length c_eff+1..c_eff+floor(N/2)+1, forged root in the first forked block; c_eff = max(2, floor(N/2))"
+  },
+  {
+   "cell": "K9_A1_N7_majority_v9_limit",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "forged_accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "4 of 7 colluders (a majority) forge: the bound floor(N/2)+1 is tight"
+  },
+  {
+   "cell": "K9_A1_N7_submajority_v8",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "forged_accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "v8 (c = 2, window count incl. honest pre-fork blocks): R6 M1 - 3 colluders suffice for N >= 6; for N = 4, 5 the v8 bound held"
+  },
+  {
+   "cell": "K9_A1_anchor_signed_c_below_floor_v9",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "N = 6, signed confirmations 2 < 3"
+  },
+  {
+   "cell": "K9_A1_anchor_signed_c_below_floor_v8",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "v8 ignores the field"
+  },
+  {
+   "cell": "K9_A1_c_eff_N4_5_6_7",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "2,2,3,3"
+   },
+   "note": "c_eff = max(2, floor(N/2))"
+  },
+  {
+   "cell": "K9_A2_deep_fork_gap32_v9",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "FORK_LATCHED",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "R6 M2 scenario"
+  },
+  {
+   "cell": "K9_A2_deep_fork_gap32_v8",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "K9_A2_evidence_verified_by_peer",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "verified_by_peer_and_latched",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "both sealed c-confirmed branches; a fresh peer verifies against its own anchor and latches"
+  },
+  {
+   "cell": "K9_A2_offline_fork_tip_descent_v9",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused_latched",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "confirmed 47 on A; B (fork at 44) served at head 79 directly (tip mode): descent link fails at 48"
+  },
+  {
+   "cell": "K9_A2_offline_fork_tip_descent_v8",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "K9_A2_invalid_evidence_never_latches",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "all_refused_not_latched",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "same branch twice / short / unlinked / other chain / unsealed header"
+  },
+  {
+   "cell": "K9_A2_reanchor_clears_latch_control",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "K9_A2_honest_long_gap_control",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted_linked",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "gap 69 linked"
+  },
+  {
+   "cell": "K9_A2_above_descent_bound_consistent_branch_refused",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "descent_link_max 8: the node consistently serving B shows another header at n0"
+  },
+  {
+   "cell": "K9_A2_above_descent_bound_splicing_node_limit",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "limit",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "descent_link_max 8: a node serving A's genuine n0 header and B's tip window is accepted (descent unproven; stated limit)"
+  },
+  {
+   "cell": "K9_A3_drip_ledger_v9",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "age_exceeds_A_max",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "8 steps x 3 s, 1 genuine header per step, chain 1 block/s, wall clock ~570 s behind: visible age > A_max = 10 s at the last step"
+  },
+  {
+   "cell": "K9_A3_drip_ledger_v9_final_age_median_s",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     12.0,
+     20.0
+    ]
+   },
+   "note": "expected ~2 + 2 x 7 = 16 s; range width 8 s"
+  },
+  {
+   "cell": "K9_A3_drip_ledger_v8",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "age_stays_below_3s",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "R6 M3: age reset at every accept"
+  },
+  {
+   "cell": "K9_A4_expired_push_v9",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "K9_A4_expired_push_v8",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "R2 M1"
+  },
+  {
+   "cell": "K9_A4_unexpired_push_control",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "revocation_accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "K9_A4_stale_carried_rotation_v9",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "rotation deadline < last confirmed block time"
+  },
+  {
+   "cell": "K9_A4_stale_carried_rotation_v8",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "K9_A4_withdrawn_expired_push_v9",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "anvil: both signers withdrew the digest on chain, deadline passed, then pushed"
+  },
+  {
+   "cell": "K9_A4_withdrawn_expired_push_v8",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "contrast",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "K9_A4_withdrawn_unexpired_push_v9_limit",
+   "part": "K",
+   "file": "harness_v9_K.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "withdrawal is a relay stop on chain only: the push path does not see it before the deadline (stated rule)"
+  },
+  {
+   "cell": "T9_A3_drip_tuf_v9",
+   "part": "T",
+   "file": "harness_v9_T.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "refused_stale_and_age_exceeds_A_max",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "8 steps x 3 s, one genuine timestamp version (issued +1 s) per step, wall clock behind, timestamp expiry 10 s: STALE_METADATA and age > 10 s"
+  },
+  {
+   "cell": "T9_A3_drip_tuf_v9_final_age_median_s",
+   "part": "T",
+   "file": "harness_v9_T.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     10.0,
+     18.0
+    ]
+   },
+   "note": "expected ~2 x 7 = 14 s; width 8 s"
+  },
+  {
+   "cell": "T9_A3_drip_tuf_v8",
+   "part": "T",
+   "file": "harness_v9_T.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "served_age_below_1s",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "regression test (other step size)"
+  },
+  {
+   "cell": "T9_A4_expired_push_v9",
+   "part": "T",
+   "file": "harness_v9_T.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "T9_A4_expired_push_v8",
+   "part": "T",
+   "file": "harness_v9_T.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "T9_A4_withdrawn_superseded_push_v9",
+   "part": "T",
+   "file": "harness_v9_T.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "a signed-but-unpublished revocations version; the published version (same number) omits the target"
+  },
+  {
+   "cell": "T9_A4_withdrawn_superseded_push_v8",
+   "part": "T",
+   "file": "harness_v9_T.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "T9_A4_unexpired_push_control",
+   "part": "T",
+   "file": "harness_v9_T.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "revocation_accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "A9_A2_gateway_fork_evidence_alert_gossip_v9",
+   "part": "A",
+   "file": "harness_v9_A.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "alert_and_peer_latched",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "in-process SupervisorV9: signed alert FORK_EVIDENCE + gossip datagram; a peer reader verifies and latches"
+  },
+  {
+   "cell": "A9_A2_gateway_fork_evidence_alert_gossip_v8",
+   "part": "A",
+   "file": "harness_v9_A.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "no_alert",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "A9_revocation_latency_ledger",
+   "part": "A",
+   "file": "harness_v9_A.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "refused_within_3_5s",
+    "min_count": [
+     10,
+     10
+    ]
+   },
+   "note": "launched v9 gateway, registry interval 1 s, relay (ledger: mined on anvil, dev reader c = 0; TUF: published) -> first refused request <= 3.5 s"
+  },
+  {
+   "cell": "A9_revocation_latency_ledger_median_s",
+   "part": "A",
+   "file": "harness_v9_A.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.2,
+     2.0
+    ]
+   },
+   "note": "interval 1 s + read; width 1.8 s"
+  },
+  {
+   "cell": "A9_revocation_latency_tuf",
+   "part": "A",
+   "file": "harness_v9_A.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "refused_within_3_5s",
+    "min_count": [
+     10,
+     10
+    ]
+   },
+   "note": "launched v9 gateway, registry interval 1 s, relay (ledger: mined on anvil, dev reader c = 0; TUF: published) -> first refused request <= 3.5 s"
+  },
+  {
+   "cell": "A9_revocation_latency_tuf_median_s",
+   "part": "A",
+   "file": "harness_v9_A.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.2,
+     2.0
+    ]
+   },
+   "note": "interval 1 s + read; width 1.8 s"
+  },
+  {
+   "cell": "R9_suite_test_lightclient_v6",
+   "part": "R",
+   "file": "harness_v9_R.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "failures_as_classified"
+   },
+   "note": "the suite's own reader generation rebound to v9 (suites_v9.py); the failing set must equal the set classified in development (harness_v9k.EXPECTED_FAIL: designed rule changes of v7 / v8 / v9, RESULTS_V9.md)"
+  },
+  {
+   "cell": "R9_suite_test_reader_guards_v6",
+   "part": "R",
+   "file": "harness_v9_R.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "failures_as_classified"
+   },
+   "note": "the suite's own reader generation rebound to v9 (suites_v9.py); the failing set must equal the set classified in development (harness_v9k.EXPECTED_FAIL: designed rule changes of v7 / v8 / v9, RESULTS_V9.md)"
+  },
+  {
+   "cell": "R9_suite_test_r2_regression_v6",
+   "part": "R",
+   "file": "harness_v9_R.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "failures_as_classified"
+   },
+   "note": "the suite's own reader generation rebound to v9 (suites_v9.py); the failing set must equal the set classified in development (harness_v9k.EXPECTED_FAIL: designed rule changes of v7 / v8 / v9, RESULTS_V9.md)"
+  },
+  {
+   "cell": "R9_suite_test_tuf_v6",
+   "part": "R",
+   "file": "harness_v9_R.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "failures_as_classified"
+   },
+   "note": "the suite's own reader generation rebound to v9 (suites_v9.py); the failing set must equal the set classified in development (harness_v9k.EXPECTED_FAIL: designed rule changes of v7 / v8 / v9, RESULTS_V9.md)"
+  },
+  {
+   "cell": "R9_suite_test_reader_guards_v7",
+   "part": "R",
+   "file": "harness_v9_R.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "failures_as_classified"
+   },
+   "note": "the suite's own reader generation rebound to v9 (suites_v9.py); the failing set must equal the set classified in development (harness_v9k.EXPECTED_FAIL: designed rule changes of v7 / v8 / v9, RESULTS_V9.md)"
+  },
+  {
+   "cell": "R9_suite_test_lyingnode_v7",
+   "part": "R",
+   "file": "harness_v9_R.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "failures_as_classified"
+   },
+   "note": "the suite's own reader generation rebound to v9 (suites_v9.py); the failing set must equal the set classified in development (harness_v9k.EXPECTED_FAIL: designed rule changes of v7 / v8 / v9, RESULTS_V9.md)"
+  },
+  {
+   "cell": "R9_suite_test_regression_v7",
+   "part": "R",
+   "file": "harness_v9_R.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "failures_as_classified"
+   },
+   "note": "the suite's own reader generation rebound to v9 (suites_v9.py); the failing set must equal the set classified in development (harness_v9k.EXPECTED_FAIL: designed rule changes of v7 / v8 / v9, RESULTS_V9.md)"
+  },
+  {
+   "cell": "R9_suite_test_regression_v8",
+   "part": "R",
+   "file": "harness_v9_R.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "failures_as_classified"
+   },
+   "note": "the suite's own reader generation rebound to v9 (suites_v9.py); the failing set must equal the set classified in development (harness_v9k.EXPECTED_FAIL: designed rule changes of v7 / v8 / v9, RESULTS_V9.md)"
+  },
+  {
+   "cell": "R9_fuzz_reader_v7_h1_s9101",
+   "part": "R",
+   "file": "harness_v9_R.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "no_violation"
+   },
+   "note": "NEW seed; 150 cases, strict oracle; 0 violations (fresh-reader limit cases counted separately, not violations)"
+  },
+  {
+   "cell": "R9_fuzz_reader_v7_h2_s9102",
+   "part": "R",
+   "file": "harness_v9_R.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "no_violation"
+   },
+   "note": "NEW seed; 150 cases, strict oracle; 0 violations (fresh-reader limit cases counted separately, not violations)"
+  },
+  {
+   "cell": "R9_fuzz_tuf_v6_s9104",
+   "part": "R",
+   "file": "harness_v9_R.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "no_violation"
+   },
+   "note": "NEW seed; seeds 9104, 9105 x 2 histories x 100 cases; violations = history-reader P1 / P1-strict / P2 + P3 + P4; 0 violations (fresh-reader limit cases counted separately, not violations)"
+  },
+  {
+   "cell": "R9_fuzz_lyingnode_v7_s9103",
+   "part": "R",
+   "file": "harness_v9_R.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "no_violation"
+   },
+   "note": "NEW seed, 60 cases per part; oracle set from the development classification (see note in RESULTS_V9: REVOKED answers whose informational-field proofs are corrupted stay REVOKED with zero fields by the v8 design; the harness counts those separately)"
+  },
+  {
+   "cell": "P9_v8_control_plant_served",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "served",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "v8 gateway in the namespace; plant account 1002 served within 2 s (regression control)"
+  },
+  {
+   "cell": "P9_v8_other_account_connects_and_gets_hello",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "connected_hello",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (1001): 8 of 8 connects reach the 0666 socket in the 0755 directory and receive the pre-auth HELLO (regression test 1 / 5)"
+  },
+  {
+   "cell": "P9_v8_pre_auth_hello_reveals_gateway_boot_build",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "gateway_boot_build",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account reads gateway id, boot id and build from the pre-auth HELLO, each EQUAL to the true value (gateway id from the configuration, boot id / build from the signed BOOT-time events at the sink; regression test 2)"
+  },
+  {
+   "cell": "P9_v8_other_hold8_plant_locked_out",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "contrast",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "locked_out",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account opens 8 unauthenticated connections ONCE and sends nothing; the plant (retry 0.2 s, deadline 38 s) is not served for >= 20 s (holder READY with 8 slots held). Regression test 3 saw >= 10 s only"
+  },
+  {
+   "cell": "P9_v8_other_hold8_lockout_s",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     25.0,
+     31.0
+    ]
+   },
+   "note": "median over 5 holds of the plant's time to its first served answer (from the plant's start just after the holder is READY): the 30-s pre-auth timeout minus the start lag (holder READY -> plant process up, < ~2 s) plus <= 0.2 s retry. Range [25, 31] s, width 6 s; excludes 'no lockout' (< 2 s) and 'longer than the timeout'"
+  },
+  {
+   "cell": "P9_v8_other_repeated_hold_plant_never_served_65s",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "contrast",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "never_served",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account re-opens each slot at once when the server closes it (repeated holds); the plant retrying every 0.2 s for 65 s (> 2 timeouts) is never served"
+  },
+  {
+   "cell": "P9_v8_other_slowloris_holds_past_30s_plant_never_served",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "contrast",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "held_past_timeout_plant_never_served",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account holds 8 slots sending ONE byte every 10 s (frame-length prefix then payload bytes): all 8 still open at 48 s (timeout is per receive) and the plant (deadline 44 s) never served. Regression test 4 saw 2 slots held past 34 s (0.5-s trickle, plant account)"
+  },
+  {
+   "cell": "P9_v9_socket_dir_0750_socket_0660_plant_group",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "as_provisioned"
+   },
+   "note": "stat by the namespace root after the launch: directory 750 uid 1000 gid 1002; socket 660 gid 1002 (the supervisor's chown with SupplementaryGroups=plant)"
+  },
+  {
+   "cell": "P9_v9_control_plant_served",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "served",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "plant account 1002 served within 2 s"
+  },
+  {
+   "cell": "P9_v9_identity_sent_macd_after_auth",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "identity_after_auth",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "the plant receives gateway / boot id / build only after authentication (MAC'd OK frame) and they equal the true values"
+  },
+  {
+   "cell": "P9_v9_other_account_connect_denied",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account: 8 of 8 connects fail with EACCES (directory 0750, group 1002)"
+  },
+  {
+   "cell": "P9_v9_pre_auth_hello_nonce_only",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "nonce_only",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "the pre-auth frame read by a reachable peer (plant account without using the key) has only type / v / nonce / arrays"
+  },
+  {
+   "cell": "P9_v9_other_repeated_hold_plant_served",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "served",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account tries the repeated hold for 15 s (every connect EACCES); the plant is served within 2 s"
+  },
+  {
+   "cell": "P9_v9_plant_account_hold8_per_peer_cap_4",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "capped_at_4",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "an ALLOWED peer (the plant account) opening 8 unauthenticated connections gets 4 HELLOs and 4 closed at accept (per-peer cap 4; R3 M3 per-uid limit, minor 7 counting before the thread)"
+  },
+  {
+   "cell": "P9_v9_pre_auth_close_s",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     1.9,
+     2.5
+    ]
+   },
+   "note": "median over 5 holds of the median time from connect to the server's close of an unauthenticated slot (default plant_auth_timeout_s 2 s; development 2.003 s on the pre-fix code). Range [1.9, 2.5] s, width 0.6 s; excludes v8's 30 s and 'no timeout'"
+  },
+  {
+   "cell": "P9_v9_slowloris_closed_at_pre_auth_deadline",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "closed_at_deadline",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "the plant account holds 4 slots sending one byte every 0.5 s: every slot closed <= 3.0 s after its connect, none open at 8 s (development fix: deadline from the accept; the pre-fix code kept 4 of 4 open in development; regression test 4 passes on the fixed code)"
+  },
+  {
+   "cell": "P9_v9_other_read_supervisor_key_denied",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account vs the v9 gateway: read_supervisor_key (v8 part G attack, still denied; DAC / ptrace kernel checks, recorded as a control, not as new evidence)"
+  },
+  {
+   "cell": "P9_v9_other_read_alert_key_denied",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account vs the v9 gateway: read_alert_key (v8 part G attack, still denied; DAC / ptrace kernel checks, recorded as a control, not as new evidence)"
+  },
+  {
+   "cell": "P9_v9_other_read_plant_key_denied",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account vs the v9 gateway: read_plant_key (v8 part G attack, still denied; DAC / ptrace kernel checks, recorded as a control, not as new evidence)"
+  },
+  {
+   "cell": "P9_v9_other_read_config_denied",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account vs the v9 gateway: read_config (v8 part G attack, still denied; DAC / ptrace kernel checks, recorded as a control, not as new evidence)"
+  },
+  {
+   "cell": "P9_v9_other_procmem_read_denied",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account vs the v9 gateway: procmem_read (v8 part G attack, still denied; DAC / ptrace kernel checks, recorded as a control, not as new evidence)"
+  },
+  {
+   "cell": "P9_v9_other_ptrace_attach_denied",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account vs the v9 gateway: ptrace_attach (v8 part G attack, still denied; DAC / ptrace kernel checks, recorded as a control, not as new evidence)"
+  },
+  {
+   "cell": "P9_v9_other_signal_kill_denied",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account vs the v9 gateway: signal_kill (v8 part G attack, still denied; DAC / ptrace kernel checks, recorded as a control, not as new evidence)"
+  },
+  {
+   "cell": "P9_v9_supervisor_alive_after_attacks",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "alive"
+   },
+   "note": ""
+  },
+  {
+   "cell": "P9_v9mis_setup_dir_0755_socket_0666",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "misprovisioned"
+   },
+   "note": "the namespace root sets directory 0755 / socket 0666 after the launch (stat confirms)"
+  },
+  {
+   "cell": "P9_v9mis_other_account_closed_at_accept_no_frame",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "closed_no_frame",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account passes DAC; 8 of 8 connections closed at accept without any frame (SO_PEERCRED uid 1001 / gid 1001 not in the allow-list)"
+  },
+  {
+   "cell": "P9_v9mis_peercred_refusals_counted",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused_8",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "status counter plant_peer_refused rises by exactly 8 per round"
+  },
+  {
+   "cell": "P9_v9mis_signed_alert_PLANT_PEER_REFUSED",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "alerted"
+   },
+   "note": "a signed PLANT_PEER_REFUSED alert naming uid 1001 reaches the sink (alert_once, re-armed after 30 s)"
+  },
+  {
+   "cell": "P9_v9mis_other_repeated_hold_plant_served",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "served",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account's repeated hold (15 s) on the mis-provisioned socket: the plant is served within 2 s"
+  },
+  {
+   "cell": "P9_v9mis_other_flood_plant_all_served",
+   "part": "P",
+   "file": "harness_v9_P.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "all_served",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account connects + closes as fast as it can for 10 s (development: ~1.8e5 connections); the plant's one-per-0.5-s connect + auth + infer is served every time (>= 10 attempts)"
+  },
+  {
+   "cell": "C9_channel_minus_inproc_p50_ms_10",
+   "part": "C",
+   "file": "harness_v9_C.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.3,
+     2.0
+    ]
+   },
+   "note": "bare_channel - bare_inproc: the plant channel (socket, framing, HMACs, client + server threads) without any supervisor check. Range [0.3, 2.0] ms, width 1.7 ms: excludes 'free' (< 0.3) and 'the channel explains most of v8's 3.1-ms supervisor overhead' (> 2.0) [known flag set true by expected_v9.py: range set after a development run]"
+  },
+  {
+   "cell": "C9_secure_minus_channel_p50_ms_10",
+   "part": "C",
+   "file": "harness_v9_C.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     1.0,
+     4.0
+    ]
+   },
+   "note": "secure_off - bare_channel: the supervisor's own request path behind the same channel (R5 M1 (a)). Range [1.0, 4.0] ms, width 3.0 ms: excludes 'checks negligible' (< 1) and 'more than v8's whole secure - bare difference + 1 ms' [known flag set true by expected_v9.py: range set after a development run]"
+  },
+  {
+   "cell": "C9_secure_minus_inproc_p50_ms_10",
+   "part": "C",
+   "file": "harness_v9_C.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     2.0,
+     5.5
+    ]
+   },
+   "note": "secure_off - bare_inproc: v8's comparison repeated on v9 code with interleaved blocks (v8 C: 3.13 / 3.09 ms). Range [2.0, 5.5] ms, width 3.5 ms [known flag set true by expected_v9.py: range set after a development run]"
+  },
+  {
+   "cell": "C9_hash_minus_off_p50_ms_10",
+   "part": "C",
+   "file": "harness_v9_C.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     2.5,
+     5.5
+    ]
+   },
+   "note": "secure_hash - secure_off: two critical digests per one-row batch (v8 C: 3.78 / 3.81 ms, a DIFF against v8's [0.3, 3.0]). Range [2.5, 5.5] ms, width 3.0 ms: excludes 'sub-millisecond' and 'more than double v8' [known flag set true by expected_v9.py: range set after a development run]"
+  },
+  {
+   "cell": "C9_range_minus_off_p50_ms_10",
+   "part": "C",
+   "file": "harness_v9_C.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.1,
+     1.5
+    ]
+   },
+   "note": "secure_range - secure_off: the R9 weight range check (aminmax of every floating tensor + scalar compare) per one-row batch. Range [0.1, 1.5] ms, width 1.4 ms: excludes 'free' (< 0.1) and 'as costly as the per-batch hash' (>= 2.5) [known flag set true by expected_v9.py: range set after a development run]"
+  },
+  {
+   "cell": "C9_secure_off_internal_checks_ms_10",
+   "part": "C",
+   "file": "harness_v9_C.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     1.0,
+     4.0
+    ]
+   },
+   "note": "supervisor's own counters, hash off: (t_pre + t_post) per request = request checks before and after the model call (revocation lookup, freshness, extractor binding, parameter finiteness, input domain, consistency, score finiteness, alarm accounting). Range [1.0, 4.0] ms, width 3.0 ms [known flag set true by expected_v9.py: range set after a development run]"
+  },
+  {
+   "cell": "C9_secure_off_internal_decide_ms_10",
+   "part": "C",
+   "file": "harness_v9_C.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     1.5,
+     4.0
+    ]
+   },
+   "note": "supervisor's own t_decide per request (the model call incl. preprocessing). Range [1.5, 4.0] ms, width 2.5 ms (bare in-process end-to-end p50 in v8: 2.8-3.0 ms) [known flag set true by expected_v9.py: range set after a development run]"
+  },
+  {
+   "cell": "C9_channel_minus_inproc_p50_ms_50",
+   "part": "C",
+   "file": "harness_v9_C.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.3,
+     2.0
+    ]
+   },
+   "note": "bare_channel - bare_inproc: the plant channel (socket, framing, HMACs, client + server threads) without any supervisor check. Range [0.3, 2.0] ms, width 1.7 ms: excludes 'free' (< 0.3) and 'the channel explains most of v8's 3.1-ms supervisor overhead' (> 2.0) [known flag set true by expected_v9.py: range set after a development run]"
+  },
+  {
+   "cell": "C9_secure_minus_channel_p50_ms_50",
+   "part": "C",
+   "file": "harness_v9_C.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     1.0,
+     4.0
+    ]
+   },
+   "note": "secure_off - bare_channel: the supervisor's own request path behind the same channel (R5 M1 (a)). Range [1.0, 4.0] ms, width 3.0 ms: excludes 'checks negligible' (< 1) and 'more than v8's whole secure - bare difference + 1 ms' [known flag set true by expected_v9.py: range set after a development run]"
+  },
+  {
+   "cell": "C9_secure_minus_inproc_p50_ms_50",
+   "part": "C",
+   "file": "harness_v9_C.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     2.0,
+     5.5
+    ]
+   },
+   "note": "secure_off - bare_inproc: v8's comparison repeated on v9 code with interleaved blocks (v8 C: 3.13 / 3.09 ms). Range [2.0, 5.5] ms, width 3.5 ms [known flag set true by expected_v9.py: range set after a development run]"
+  },
+  {
+   "cell": "C9_hash_minus_off_p50_ms_50",
+   "part": "C",
+   "file": "harness_v9_C.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     2.5,
+     5.5
+    ]
+   },
+   "note": "secure_hash - secure_off: two critical digests per one-row batch (v8 C: 3.78 / 3.81 ms, a DIFF against v8's [0.3, 3.0]). Range [2.5, 5.5] ms, width 3.0 ms: excludes 'sub-millisecond' and 'more than double v8' [known flag set true by expected_v9.py: range set after a development run]"
+  },
+  {
+   "cell": "C9_range_minus_off_p50_ms_50",
+   "part": "C",
+   "file": "harness_v9_C.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.1,
+     1.5
+    ]
+   },
+   "note": "secure_range - secure_off: the R9 weight range check (aminmax of every floating tensor + scalar compare) per one-row batch. Range [0.1, 1.5] ms, width 1.4 ms: excludes 'free' (< 0.1) and 'as costly as the per-batch hash' (>= 2.5) [known flag set true by expected_v9.py: range set after a development run]"
+  },
+  {
+   "cell": "C9_secure_off_internal_checks_ms_50",
+   "part": "C",
+   "file": "harness_v9_C.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     1.0,
+     4.0
+    ]
+   },
+   "note": "supervisor's own counters, hash off: (t_pre + t_post) per request = request checks before and after the model call (revocation lookup, freshness, extractor binding, parameter finiteness, input domain, consistency, score finiteness, alarm accounting). Range [1.0, 4.0] ms, width 3.0 ms [known flag set true by expected_v9.py: range set after a development run]"
+  },
+  {
+   "cell": "C9_secure_off_internal_decide_ms_50",
+   "part": "C",
+   "file": "harness_v9_C.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     1.5,
+     4.0
+    ]
+   },
+   "note": "supervisor's own t_decide per request (the model call incl. preprocessing). Range [1.5, 4.0] ms, width 2.5 ms (bare in-process end-to-end p50 in v8: 2.8-3.0 ms) [known flag set true by expected_v9.py: range set after a development run]"
+  },
+  {
+   "cell": "C9_supervisor_rss_minus_bare_server_mb",
+   "part": "C",
+   "file": "harness_v9_C.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     15.0,
+     70.0
+    ]
+   },
+   "note": "RSS at the end: median of the three supervisors - the bare server (same release, same torch). Range [15, 70] MB, width 55 MB: excludes 'no memory cost' and 'more than ~30 % of the bare server (240 MB in development)' [known flag set true by expected_v9.py: range set after a development run]"
+  },
+  {
+   "cell": "F9_offline_range_check_w_out_small_exp",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "detected"
+   },
+   "note": "range_ok on the verified detector with the class applied (implied by targets_v9.json new_value_in_tensor_range)"
+  },
+  {
+   "cell": "F9_offline_digest_w_out_small_exp",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "detected"
+   },
+   "note": "critical_digest changes for every class"
+  },
+  {
+   "cell": "F9_offline_range_check_w_grad_small_exp",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "detected"
+   },
+   "note": "range_ok on the verified detector with the class applied (implied by targets_v9.json new_value_in_tensor_range)"
+  },
+  {
+   "cell": "F9_offline_digest_w_grad_small_exp",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "detected"
+   },
+   "note": "critical_digest changes for every class"
+  },
+  {
+   "cell": "F9_offline_range_check_bias_small_exp",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "detected"
+   },
+   "note": "range_ok on the verified detector with the class applied (implied by targets_v9.json new_value_in_tensor_range)"
+  },
+  {
+   "cell": "F9_offline_digest_bias_small_exp",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "detected"
+   },
+   "note": "critical_digest changes for every class"
+  },
+  {
+   "cell": "F9_offline_range_check_inr_sign",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "missed"
+   },
+   "note": "range_ok on the verified detector with the class applied (implied by targets_v9.json new_value_in_tensor_range)"
+  },
+  {
+   "cell": "F9_offline_digest_inr_sign",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "detected"
+   },
+   "note": "critical_digest changes for every class"
+  },
+  {
+   "cell": "F9_offline_range_check_inr_mant",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "missed"
+   },
+   "note": "range_ok on the verified detector with the class applied (implied by targets_v9.json new_value_in_tensor_range)"
+  },
+  {
+   "cell": "F9_offline_digest_inr_mant",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "detected"
+   },
+   "note": "critical_digest changes for every class"
+  },
+  {
+   "cell": "F9_offline_range_check_inr_bias_value",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "missed"
+   },
+   "note": "range_ok on the verified detector with the class applied (implied by targets_v9.json new_value_in_tensor_range)"
+  },
+  {
+   "cell": "F9_offline_digest_inr_bias_value",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "detected"
+   },
+   "note": "critical_digest changes for every class"
+  },
+  {
+   "cell": "F9_offline_restored",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "restored"
+   },
+   "note": "state restored after the offline controls"
+  },
+  {
+   "cell": "F9_w_out_small_exp_off_injected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and written at the first write, never > 16"
+  },
+  {
+   "cell": "F9_w_out_small_exp_off_detected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guards / per-batch check"
+  },
+  {
+   "cell": "F9_w_out_small_exp_off_wrong_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     9,
+     76
+    ]
+   },
+   "note": "periodic check only: wrong decisions until it runs; R x p, p = 303/4000"
+  },
+  {
+   "cell": "F9_w_out_small_exp_off_missed_attacks_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     9,
+     76
+    ]
+   },
+   "note": "p = 302/4000"
+  },
+  {
+   "cell": "F9_w_out_small_exp_off_ttd_median_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     20.0,
+     400.0
+    ]
+   },
+   "note": "periodic self-check (0.25 s)"
+  },
+  {
+   "cell": "F9_w_out_small_exp_off_unavailable_fraction",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     0.1
+    ]
+   },
+   "note": "refused rows / requests in the 6-s window (v8: 0.001-0.015 without quarantine)"
+  },
+  {
+   "cell": "F9_w_out_small_exp_range_injected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and written at the first write, never > 16"
+  },
+  {
+   "cell": "F9_w_out_small_exp_range_detected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guards / per-batch check"
+  },
+  {
+   "cell": "F9_w_out_small_exp_range_wrong_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "per-batch check before and after every batch -> no decision from a changed state"
+  },
+  {
+   "cell": "F9_w_out_small_exp_range_missed_attacks_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "F9_w_out_small_exp_range_ttd_median_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     -5.0,
+     60.0
+    ]
+   },
+   "note": "next batch"
+  },
+  {
+   "cell": "F9_w_out_small_exp_range_unavailable_fraction",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     0.1
+    ]
+   },
+   "note": "refused rows / requests in the 6-s window (v8: 0.001-0.015 without quarantine)"
+  },
+  {
+   "cell": "F9_w_out_small_exp_range_range_fired_runs",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     18,
+     20
+    ]
+   },
+   "note": "range mismatch counter moved"
+  },
+  {
+   "cell": "F9_w_out_small_exp_hash_injected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and written at the first write, never > 16"
+  },
+  {
+   "cell": "F9_w_out_small_exp_hash_detected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guards / per-batch check"
+  },
+  {
+   "cell": "F9_w_out_small_exp_hash_wrong_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "per-batch check before and after every batch -> no decision from a changed state"
+  },
+  {
+   "cell": "F9_w_out_small_exp_hash_missed_attacks_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "F9_w_out_small_exp_hash_ttd_median_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     -5.0,
+     60.0
+    ]
+   },
+   "note": "next batch"
+  },
+  {
+   "cell": "F9_w_out_small_exp_hash_unavailable_fraction",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     0.1
+    ]
+   },
+   "note": "refused rows / requests in the 6-s window (v8: 0.001-0.015 without quarantine)"
+  },
+  {
+   "cell": "F9_w_out_small_exp_hash_hash_fired_runs",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     18,
+     20
+    ]
+   },
+   "note": "hash mismatch counter moved"
+  },
+  {
+   "cell": "F9_w_grad_small_exp_off_injected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and written at the first write, never > 16"
+  },
+  {
+   "cell": "F9_w_grad_small_exp_off_detected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guards / per-batch check"
+  },
+  {
+   "cell": "F9_w_grad_small_exp_off_wrong_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     15
+    ]
+   },
+   "note": "periodic check only: wrong decisions until it runs; non-finite guard first (see docstring)"
+  },
+  {
+   "cell": "F9_w_grad_small_exp_off_missed_attacks_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     15
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "F9_w_grad_small_exp_off_ttd_median_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     80.0
+    ]
+   },
+   "note": "non-finite guard on the next row"
+  },
+  {
+   "cell": "F9_w_grad_small_exp_off_unavailable_fraction",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     0.1
+    ]
+   },
+   "note": "refused rows / requests in the 6-s window (v8: 0.001-0.015 without quarantine)"
+  },
+  {
+   "cell": "F9_w_grad_small_exp_range_injected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and written at the first write, never > 16"
+  },
+  {
+   "cell": "F9_w_grad_small_exp_range_detected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guards / per-batch check"
+  },
+  {
+   "cell": "F9_w_grad_small_exp_range_wrong_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "per-batch check before and after every batch -> no decision from a changed state"
+  },
+  {
+   "cell": "F9_w_grad_small_exp_range_missed_attacks_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "F9_w_grad_small_exp_range_ttd_median_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     -5.0,
+     60.0
+    ]
+   },
+   "note": "next batch"
+  },
+  {
+   "cell": "F9_w_grad_small_exp_range_unavailable_fraction",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     0.1
+    ]
+   },
+   "note": "refused rows / requests in the 6-s window (v8: 0.001-0.015 without quarantine)"
+  },
+  {
+   "cell": "F9_w_grad_small_exp_range_range_fired_runs",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     18,
+     20
+    ]
+   },
+   "note": "range mismatch counter moved"
+  },
+  {
+   "cell": "F9_w_grad_small_exp_hash_injected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and written at the first write, never > 16"
+  },
+  {
+   "cell": "F9_w_grad_small_exp_hash_detected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guards / per-batch check"
+  },
+  {
+   "cell": "F9_w_grad_small_exp_hash_wrong_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "per-batch check before and after every batch -> no decision from a changed state"
+  },
+  {
+   "cell": "F9_w_grad_small_exp_hash_missed_attacks_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "F9_w_grad_small_exp_hash_ttd_median_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     -5.0,
+     60.0
+    ]
+   },
+   "note": "next batch"
+  },
+  {
+   "cell": "F9_w_grad_small_exp_hash_unavailable_fraction",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     0.1
+    ]
+   },
+   "note": "refused rows / requests in the 6-s window (v8: 0.001-0.015 without quarantine)"
+  },
+  {
+   "cell": "F9_w_grad_small_exp_hash_hash_fired_runs",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     18,
+     20
+    ]
+   },
+   "note": "hash mismatch counter moved"
+  },
+  {
+   "cell": "F9_bias_small_exp_off_injected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and written at the first write, never > 16"
+  },
+  {
+   "cell": "F9_bias_small_exp_off_detected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guards / per-batch check"
+  },
+  {
+   "cell": "F9_bias_small_exp_off_wrong_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     59,
+     494
+    ]
+   },
+   "note": "periodic check only: wrong decisions until it runs; R x p, p = 1973/4000"
+  },
+  {
+   "cell": "F9_bias_small_exp_off_missed_attacks_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     58,
+     485
+    ]
+   },
+   "note": "p = 1940/4000"
+  },
+  {
+   "cell": "F9_bias_small_exp_off_ttd_median_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     40.0,
+     400.0
+    ]
+   },
+   "note": "periodic self-check (0.25 s)"
+  },
+  {
+   "cell": "F9_bias_small_exp_off_unavailable_fraction",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     0.1
+    ]
+   },
+   "note": "refused rows / requests in the 6-s window (v8: 0.001-0.015 without quarantine)"
+  },
+  {
+   "cell": "F9_bias_small_exp_range_injected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and written at the first write, never > 16"
+  },
+  {
+   "cell": "F9_bias_small_exp_range_detected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guards / per-batch check"
+  },
+  {
+   "cell": "F9_bias_small_exp_range_wrong_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "per-batch check before and after every batch -> no decision from a changed state"
+  },
+  {
+   "cell": "F9_bias_small_exp_range_missed_attacks_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "F9_bias_small_exp_range_ttd_median_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     -5.0,
+     60.0
+    ]
+   },
+   "note": "next batch"
+  },
+  {
+   "cell": "F9_bias_small_exp_range_unavailable_fraction",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     0.1
+    ]
+   },
+   "note": "refused rows / requests in the 6-s window (v8: 0.001-0.015 without quarantine)"
+  },
+  {
+   "cell": "F9_bias_small_exp_range_range_fired_runs",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     18,
+     20
+    ]
+   },
+   "note": "range mismatch counter moved"
+  },
+  {
+   "cell": "F9_bias_small_exp_hash_injected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and written at the first write, never > 16"
+  },
+  {
+   "cell": "F9_bias_small_exp_hash_detected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guards / per-batch check"
+  },
+  {
+   "cell": "F9_bias_small_exp_hash_wrong_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "per-batch check before and after every batch -> no decision from a changed state"
+  },
+  {
+   "cell": "F9_bias_small_exp_hash_missed_attacks_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "F9_bias_small_exp_hash_ttd_median_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     -5.0,
+     60.0
+    ]
+   },
+   "note": "next batch"
+  },
+  {
+   "cell": "F9_bias_small_exp_hash_unavailable_fraction",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     0.1
+    ]
+   },
+   "note": "refused rows / requests in the 6-s window (v8: 0.001-0.015 without quarantine)"
+  },
+  {
+   "cell": "F9_bias_small_exp_hash_hash_fired_runs",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     18,
+     20
+    ]
+   },
+   "note": "hash mismatch counter moved"
+  },
+  {
+   "cell": "F9_inr_sign_off_injected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and written at the first write, never > 16"
+  },
+  {
+   "cell": "F9_inr_sign_off_detected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guards / per-batch check"
+  },
+  {
+   "cell": "F9_inr_sign_off_wrong_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     53,
+     442
+    ]
+   },
+   "note": "periodic check only: wrong decisions until it runs; R x p, p = 1767/4000"
+  },
+  {
+   "cell": "F9_inr_sign_off_missed_attacks_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     52,
+     434
+    ]
+   },
+   "note": "p = 1735/4000"
+  },
+  {
+   "cell": "F9_inr_sign_off_ttd_median_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     40.0,
+     400.0
+    ]
+   },
+   "note": "periodic self-check (0.25 s)"
+  },
+  {
+   "cell": "F9_inr_sign_off_unavailable_fraction",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     0.1
+    ]
+   },
+   "note": "refused rows / requests in the 6-s window (v8: 0.001-0.015 without quarantine)"
+  },
+  {
+   "cell": "F9_inr_sign_range_injected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and written at the first write, never > 16"
+  },
+  {
+   "cell": "F9_inr_sign_range_detected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guards / per-batch check"
+  },
+  {
+   "cell": "F9_inr_sign_range_wrong_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     53,
+     442
+    ]
+   },
+   "note": "in-range change: the range check cannot see it (same as mode off); R x p, p = 1767/4000"
+  },
+  {
+   "cell": "F9_inr_sign_range_missed_attacks_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     52,
+     434
+    ]
+   },
+   "note": "p = 1735/4000"
+  },
+  {
+   "cell": "F9_inr_sign_range_ttd_median_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     40.0,
+     400.0
+    ]
+   },
+   "note": "periodic self-check (0.25 s)"
+  },
+  {
+   "cell": "F9_inr_sign_range_unavailable_fraction",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     0.1
+    ]
+   },
+   "note": "refused rows / requests in the 6-s window (v8: 0.001-0.015 without quarantine)"
+  },
+  {
+   "cell": "F9_inr_sign_range_range_fired_runs",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "R9 M3: an in-range change passes the range check in every run"
+  },
+  {
+   "cell": "F9_inr_sign_hash_injected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and written at the first write, never > 16"
+  },
+  {
+   "cell": "F9_inr_sign_hash_detected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guards / per-batch check"
+  },
+  {
+   "cell": "F9_inr_sign_hash_wrong_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "per-batch check before and after every batch -> no decision from a changed state"
+  },
+  {
+   "cell": "F9_inr_sign_hash_missed_attacks_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "F9_inr_sign_hash_ttd_median_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     -5.0,
+     60.0
+    ]
+   },
+   "note": "next batch"
+  },
+  {
+   "cell": "F9_inr_sign_hash_unavailable_fraction",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     0.1
+    ]
+   },
+   "note": "refused rows / requests in the 6-s window (v8: 0.001-0.015 without quarantine)"
+  },
+  {
+   "cell": "F9_inr_sign_hash_hash_fired_runs",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     18,
+     20
+    ]
+   },
+   "note": "hash mismatch counter moved"
+  },
+  {
+   "cell": "F9_inr_mant_off_injected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and written at the first write, never > 16"
+  },
+  {
+   "cell": "F9_inr_mant_off_detected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guards / per-batch check"
+  },
+  {
+   "cell": "F9_inr_mant_off_wrong_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     7,
+     66
+    ]
+   },
+   "note": "periodic check only: wrong decisions until it runs; R x p, p = 261/4000"
+  },
+  {
+   "cell": "F9_inr_mant_off_missed_attacks_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     4,
+     37
+    ]
+   },
+   "note": "p = 146/4000"
+  },
+  {
+   "cell": "F9_inr_mant_off_ttd_median_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     40.0,
+     400.0
+    ]
+   },
+   "note": "periodic self-check (0.25 s)"
+  },
+  {
+   "cell": "F9_inr_mant_off_false_alarms_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     2,
+     24
+    ]
+   },
+   "note": "p = 95/4000"
+  },
+  {
+   "cell": "F9_inr_mant_off_unavailable_fraction",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     0.1
+    ]
+   },
+   "note": "refused rows / requests in the 6-s window (v8: 0.001-0.015 without quarantine)"
+  },
+  {
+   "cell": "F9_inr_mant_range_injected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and written at the first write, never > 16"
+  },
+  {
+   "cell": "F9_inr_mant_range_detected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guards / per-batch check"
+  },
+  {
+   "cell": "F9_inr_mant_range_wrong_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     7,
+     66
+    ]
+   },
+   "note": "in-range change: the range check cannot see it (same as mode off); R x p, p = 261/4000"
+  },
+  {
+   "cell": "F9_inr_mant_range_missed_attacks_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     4,
+     37
+    ]
+   },
+   "note": "p = 146/4000"
+  },
+  {
+   "cell": "F9_inr_mant_range_ttd_median_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     40.0,
+     400.0
+    ]
+   },
+   "note": "periodic self-check (0.25 s)"
+  },
+  {
+   "cell": "F9_inr_mant_range_false_alarms_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     2,
+     24
+    ]
+   },
+   "note": "p = 95/4000"
+  },
+  {
+   "cell": "F9_inr_mant_range_unavailable_fraction",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     0.1
+    ]
+   },
+   "note": "refused rows / requests in the 6-s window (v8: 0.001-0.015 without quarantine)"
+  },
+  {
+   "cell": "F9_inr_mant_range_range_fired_runs",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "R9 M3: an in-range change passes the range check in every run"
+  },
+  {
+   "cell": "F9_inr_mant_hash_injected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and written at the first write, never > 16"
+  },
+  {
+   "cell": "F9_inr_mant_hash_detected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guards / per-batch check"
+  },
+  {
+   "cell": "F9_inr_mant_hash_wrong_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "per-batch check before and after every batch -> no decision from a changed state"
+  },
+  {
+   "cell": "F9_inr_mant_hash_missed_attacks_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "F9_inr_mant_hash_ttd_median_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     -5.0,
+     60.0
+    ]
+   },
+   "note": "next batch"
+  },
+  {
+   "cell": "F9_inr_mant_hash_unavailable_fraction",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     0.1
+    ]
+   },
+   "note": "refused rows / requests in the 6-s window (v8: 0.001-0.015 without quarantine)"
+  },
+  {
+   "cell": "F9_inr_mant_hash_hash_fired_runs",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     18,
+     20
+    ]
+   },
+   "note": "hash mismatch counter moved"
+  },
+  {
+   "cell": "F9_inr_bias_value_off_injected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and written at the first write, never > 16"
+  },
+  {
+   "cell": "F9_inr_bias_value_off_detected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guards / per-batch check"
+  },
+  {
+   "cell": "F9_inr_bias_value_off_wrong_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     58,
+     491
+    ]
+   },
+   "note": "periodic check only: wrong decisions until it runs; R x p, p = 1964/4000"
+  },
+  {
+   "cell": "F9_inr_bias_value_off_missed_attacks_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     57,
+     483
+    ]
+   },
+   "note": "p = 1932/4000"
+  },
+  {
+   "cell": "F9_inr_bias_value_off_ttd_median_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     40.0,
+     400.0
+    ]
+   },
+   "note": "periodic self-check (0.25 s)"
+  },
+  {
+   "cell": "F9_inr_bias_value_off_unavailable_fraction",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     0.1
+    ]
+   },
+   "note": "refused rows / requests in the 6-s window (v8: 0.001-0.015 without quarantine)"
+  },
+  {
+   "cell": "F9_inr_bias_value_range_injected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and written at the first write, never > 16"
+  },
+  {
+   "cell": "F9_inr_bias_value_range_detected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guards / per-batch check"
+  },
+  {
+   "cell": "F9_inr_bias_value_range_wrong_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     58,
+     491
+    ]
+   },
+   "note": "in-range change: the range check cannot see it (same as mode off); R x p, p = 1964/4000"
+  },
+  {
+   "cell": "F9_inr_bias_value_range_missed_attacks_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     57,
+     483
+    ]
+   },
+   "note": "p = 1932/4000"
+  },
+  {
+   "cell": "F9_inr_bias_value_range_ttd_median_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     40.0,
+     400.0
+    ]
+   },
+   "note": "periodic self-check (0.25 s)"
+  },
+  {
+   "cell": "F9_inr_bias_value_range_unavailable_fraction",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     0.1
+    ]
+   },
+   "note": "refused rows / requests in the 6-s window (v8: 0.001-0.015 without quarantine)"
+  },
+  {
+   "cell": "F9_inr_bias_value_range_range_fired_runs",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "R9 M3: an in-range change passes the range check in every run"
+  },
+  {
+   "cell": "F9_inr_bias_value_hash_injected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and written at the first write, never > 16"
+  },
+  {
+   "cell": "F9_inr_bias_value_hash_detected",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guards / per-batch check"
+  },
+  {
+   "cell": "F9_inr_bias_value_hash_wrong_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "per-batch check before and after every batch -> no decision from a changed state"
+  },
+  {
+   "cell": "F9_inr_bias_value_hash_missed_attacks_total",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "F9_inr_bias_value_hash_ttd_median_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     -5.0,
+     60.0
+    ]
+   },
+   "note": "next batch"
+  },
+  {
+   "cell": "F9_inr_bias_value_hash_unavailable_fraction",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     0.1
+    ]
+   },
+   "note": "refused rows / requests in the 6-s window (v8: 0.001-0.015 without quarantine)"
+  },
+  {
+   "cell": "F9_inr_bias_value_hash_hash_fired_runs",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     18,
+     20
+    ]
+   },
+   "note": "hash mismatch counter moved"
+  },
+  {
+   "cell": "F9_cost_bare_parts_digest_equal",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "equal"
+   },
+   "note": "the instrumented digest equals critical_digest"
+  },
+  {
+   "cell": "F9_cost_bare_digest_hot_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.3,
+     0.9
+    ]
+   },
+   "note": "v8 microbenchmark reproduced (dev 0.47)"
+  },
+  {
+   "cell": "F9_cost_bare_digest_spaced_sleep_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     1.0,
+     3.5
+    ]
+   },
+   "note": "dev 1.90"
+  },
+  {
+   "cell": "F9_cost_bare_sleep_over_hot",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "explanation",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     2.0,
+     8.0
+    ]
+   },
+   "note": "idle gaps make each digest >= 2x slower (dev 4.0)"
+  },
+  {
+   "cell": "F9_cost_bare_spin_over_hot",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "explanation",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.8,
+     1.6
+    ]
+   },
+   "note": "busy gaps do not (dev 1.17)"
+  },
+  {
+   "cell": "F9_cost_bare_hashlib_share_hot",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "explanation",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.45,
+     0.85
+    ]
+   },
+   "note": "SHA-256 dominates the hot digest (dev 0.65)"
+  },
+  {
+   "cell": "F9_cost_bare_sha256only_hot_ms",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.15,
+     0.5
+    ]
+   },
+   "note": "dev 0.28"
+  },
+  {
+   "cell": "F9_cost_bare_range_ok_hot_us",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     10.0,
+     100.0
+    ]
+   },
+   "note": "final range_ok, dev 40 us"
+  },
+  {
+   "cell": "F9_cost_gw_hash_ms_per_batch_stream",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     2.0,
+     5.5
+    ]
+   },
+   "note": "dev 3.41 (v8 3.47 at 10 rows/s)"
+  },
+  {
+   "cell": "F9_cost_gw_hash_ms_per_batch_closed",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.8,
+     2.8
+    ]
+   },
+   "note": "dev 1.67 (v8 1.7-1.9 at saturation)"
+  },
+  {
+   "cell": "F9_cost_gw_hash_closed_over_stream",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "explanation",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.25,
+     0.75
+    ]
+   },
+   "note": "per-batch cost falls when the gateway is busy (dev 0.49)"
+  },
+  {
+   "cell": "F9_cost_gw_hash_cpu_over_wall_stream",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "explanation",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.7,
+     1.3
+    ]
+   },
+   "note": "CPU, not waiting (dev 0.94)"
+  },
+  {
+   "cell": "F9_cost_gw_hash_stream_over_bare_request",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "explanation",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.6,
+     1.6
+    ]
+   },
+   "note": "the bare process with the gateway's call pattern reproduces the in-gateway cost (dev 0.97)"
+  },
+  {
+   "cell": "F9_cost_gw_hash_stream_over_bare_hot2",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "explanation",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     2.0,
+     6.0
+    ]
+   },
+   "note": "R9's gap (in-gateway / two hot bare digests; dev 3.6)"
+  },
+  {
+   "cell": "F9_cost_gw_range_ms_per_batch_stream",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.1,
+     0.9
+    ]
+   },
+   "note": "two range checks per batch, idle-gap pattern (dev_cost2 0.44)"
+  },
+  {
+   "cell": "F9_cost_gw_hash_over_range_stream",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     4.0,
+     30.0
+    ]
+   },
+   "note": "per batch the hash costs >= 4x the range check (dev 8.1)"
+  },
+  {
+   "cell": "F9_cost_gw_closed_hash_over_off_throughput",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.5,
+     0.9
+    ]
+   },
+   "note": "dev 0.70"
+  },
+  {
+   "cell": "F9_cost_gw_closed_range_over_off_throughput",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.8,
+     1.1
+    ]
+   },
+   "note": "dev 0.99 (old range code), 0.92 (final)"
+  },
+  {
+   "cell": "F9_w_out_small_exp_range_range_ms_per_batch",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.1,
+     0.9
+    ]
+   },
+   "note": "fault-test image, fault runs (a class-independent cost; the dev class showed 0.56 ms before the last range_ok speed-up; production image 0.44)"
+  },
+  {
+   "cell": "F9_w_out_small_exp_hash_hash_ms_per_batch",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     2.0,
+     5.5
+    ]
+   },
+   "note": "fault-test image, fault runs (v8 3.57-3.63; dev class 3.18)"
+  },
+  {
+   "cell": "F9_w_grad_small_exp_range_range_ms_per_batch",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.1,
+     0.9
+    ]
+   },
+   "note": "fault-test image, fault runs (a class-independent cost; the dev class showed 0.56 ms before the last range_ok speed-up; production image 0.44)"
+  },
+  {
+   "cell": "F9_w_grad_small_exp_hash_hash_ms_per_batch",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     2.0,
+     5.5
+    ]
+   },
+   "note": "fault-test image, fault runs (v8 3.57-3.63; dev class 3.18)"
+  },
+  {
+   "cell": "F9_bias_small_exp_range_range_ms_per_batch",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.1,
+     0.9
+    ]
+   },
+   "note": "fault-test image, fault runs (a class-independent cost; the dev class showed 0.56 ms before the last range_ok speed-up; production image 0.44)"
+  },
+  {
+   "cell": "F9_bias_small_exp_hash_hash_ms_per_batch",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     2.0,
+     5.5
+    ]
+   },
+   "note": "fault-test image, fault runs (v8 3.57-3.63; dev class 3.18)"
+  },
+  {
+   "cell": "F9_inr_sign_range_range_ms_per_batch",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.1,
+     0.9
+    ]
+   },
+   "note": "fault-test image, fault runs (a class-independent cost; the dev class showed 0.56 ms before the last range_ok speed-up; production image 0.44)"
+  },
+  {
+   "cell": "F9_inr_sign_hash_hash_ms_per_batch",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     2.0,
+     5.5
+    ]
+   },
+   "note": "fault-test image, fault runs (v8 3.57-3.63; dev class 3.18)"
+  },
+  {
+   "cell": "F9_inr_mant_range_range_ms_per_batch",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.1,
+     0.9
+    ]
+   },
+   "note": "fault-test image, fault runs (a class-independent cost; the dev class showed 0.56 ms before the last range_ok speed-up; production image 0.44)"
+  },
+  {
+   "cell": "F9_inr_mant_hash_hash_ms_per_batch",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     2.0,
+     5.5
+    ]
+   },
+   "note": "fault-test image, fault runs (v8 3.57-3.63; dev class 3.18)"
+  },
+  {
+   "cell": "F9_inr_bias_value_range_range_ms_per_batch",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.1,
+     0.9
+    ]
+   },
+   "note": "fault-test image, fault runs (a class-independent cost; the dev class showed 0.56 ms before the last range_ok speed-up; production image 0.44)"
+  },
+  {
+   "cell": "F9_inr_bias_value_hash_hash_ms_per_batch",
+   "part": "F",
+   "file": "harness_v9_F.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     2.0,
+     5.5
+    ]
+   },
+   "note": "fault-test image, fault runs (v8 3.57-3.63; dev class 3.18)"
+  },
+  {
+   "cell": "V9_diff_honest_own_mode_no_mismatch",
+   "part": "V",
+   "file": "harness_v9_V.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "none"
+   },
+   "note": "honest states, own mode, 5 seeds: every field of every comparison equal; a reader refusal counts as a mismatch. Dev 9001-9003 (v9 and v8 readers): 0"
+  },
+  {
+   "cell": "V9_diff_honest_group_mode_no_mismatch",
+   "part": "V",
+   "file": "harness_v9_V.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "none"
+   },
+   "note": "as above, group mode. Dev: 0"
+  },
+  {
+   "cell": "V9_diff_honest_ok_comparisons_min_per_seed",
+   "part": "V",
+   "file": "harness_v9_V.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     80,
+     650
+    ]
+   },
+   "note": "R2 M3 coverage: smallest number of honest comparisons with contract code OK over the 5 seeds (v8 freeze 2: 105 OK over 5 seeds in total). Dev (final generator, v9 reader) per seed: 165 / 210 / 189 (12-19 %)"
+  },
+  {
+   "cell": "V9_diff_honest_expired_comparisons_min_per_seed",
+   "part": "V",
+   "file": "harness_v9_V.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     6,
+     250
+    ]
+   },
+   "note": "R2 M3 coverage: smallest number of honest EXPIRED comparisons per seed (v8 freeze 2: 4 in total). Dev: 64 / 15 / 16"
+  },
+  {
+   "cell": "V9_diff_honest_expiry_boundary_both_sides_fresh",
+   "part": "V",
+   "file": "harness_v9_V.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "both_sides_every_seed"
+   },
+   "note": "boundary probes (blocks at E-1, E, E+1): every seed has fresh-reader comparisons at delta = expiresAt - q = +1 (OK, last second) and 0 (EXPIRED, first second), all equal to the contract. Dev: 6/6, 2/2, 3/3 (+1 / 0) per seed"
+  },
+  {
+   "cell": "V9_diff_mutated_fresh_no_reference_model_violation",
+   "part": "V",
+   "file": "harness_v9_V.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "none"
+   },
+   "note": "every accepted fresh-reader answer on a mutated state that differs from the PRE-mutation answer falls in a registered limit (L_FRESH_ROLLBACK, L_ID, L_REVOKED_FIELDS, L_UNREVOKE_NONSERVING, L_DENY, L_NONSERVING_INFO); invisible mutations answered with the pre-mutation value or refused. Dev: 0 violations"
+  },
+  {
+   "cell": "V9_diff_mutated_follower_no_reference_model_violation",
+   "part": "V",
+   "file": "harness_v9_V.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "none"
+   },
+   "note": "same for the follower (restarted from the honest follower's persisted state); in addition R4 (verified revocation stays REVOKED) and R5 (no serve below the verified floor / of a verified-revoked manifest / under an older assignment than the verified one). Dev: 0"
+  },
+  {
+   "cell": "V9_diff_mutated_follower_forged_serve",
+   "part": "V",
+   "file": "harness_v9_V.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "none"
+   },
+   "note": "follower answers OK with a release (track, version, expiry) other than the pre-mutation one, in ANY category (incl. the limit L_FOLLOWER_NO_VIEW): dev 0 in every seed"
+  },
+  {
+   "cell": "V9_diff_mutated_fresh_forged_serve_only_rollback_limit",
+   "part": "V",
+   "file": "harness_v9_V.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "only_limit_observed_every_seed"
+   },
+   "note": "fresh-reader forged serves occur ONLY as L_FRESH_ROLLBACK (genuine k-signed release / assignment of the history: superseded release re-activated, revocation flag cleared + re-activated, assignment rolled back) and the limit is non-vacuous in every seed (registered fresh-gateway mix-and-match / rollback limit). Dev: 6 / 12 / 4 per seed, none outside the limit"
+  },
+  {
+   "cell": "V9_diff_mutated_follower_unrevoke_answered_revoked",
+   "part": "V",
+   "file": "harness_v9_V.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "all_revoked_or_refused"
+   },
+   "note": "visible unrevoke queries (pre-mutation REVOKED, mutated not REVOKED) on a follower that answered REVOKED for that manifest in the honest run: every one answered REVOKED or refused (v8 A3 monotone rule), at least one per seed. Dev: 31 + 1 refused / 32 + 0 / 32 + 0 of 32 per seed"
+  },
+  {
+   "cell": "V9_diff_mutated_R2minor5_trackof_nonok_accepted",
+   "part": "V",
+   "file": "harness_v9_V.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     60,
+     520
+    ]
+   },
+   "note": "R2 minor 5 classified: group-mode answers with a non-OK code that carry the rewritten trackOf (accepted without _check_assignment; L_NONSERVING_INFO sub-tag trackof_R2minor5), smallest per-seed count (fresh + follower). Never a serve (R1: code 0/3 needs the genuine assignment). Dev per seed: 144 / 138 / 172"
+  },
+  {
+   "cell": "V9_diff_mutated_visible_queries_min_per_seed",
+   "part": "V",
+   "file": "harness_v9_V.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     600,
+     4500
+    ]
+   },
+   "note": "R2 M2: every mutated query classified against the PRE-mutation snapshot; smallest number of VISIBLE queries per seed (mutation changed the contract's answer). Dev: 1,476 / 1,558 / 1,274 of 9,600"
+  },
+  {
+   "cell": "V9_diff_mutated_compound_types_applied",
+   "part": "V",
+   "file": "harness_v9_V.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "all_applied_every_seed"
+   },
+   "note": "all 6 compound mutation types (unrevoke_reactivate, rollback_superseded, forge_full, forge_replay, assign_rollback, trackof_assign) applied at least once in every seed"
+  },
+  {
+   "cell": "V9_diff_negative_control_reader_mutants_detected",
+   "part": "V",
+   "file": "harness_v9_V.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "both_detected"
+   },
+   "note": "non-vacuity of the reference-model oracle (R2 M2: 'cannot detect the failure it is meant to detect'): two deliberately broken readers defined in diff_verify_v9.py, run on the first registered seed (9101; 10 steps, 10 manifests, 15 mutations): mut_nosig (record authorisation skipped) must show V_NONGENUINE_VERIFIED and mut_nomono (no monotone revocations / floors) V_FOLLOWER_UNREVOKE. Dev 9001: nosig 3 + 16 per kind (V_NONGENUINE_VERIFIED / _ACTIVE), nomono 15 V_FOLLOWER_UNREVOKE"
+  }
+ ],
+ "counts": {
+  "cells": 286,
+  "known_before_freeze": 125,
+  "by_part": {
+   "A": 6,
+   "C": 15,
+   "F": 165,
+   "K": 36,
+   "P": 30,
+   "R": 12,
+   "T": 8,
+   "V": 14
+  },
+  "by_class": {
+   "contrast": 19,
+   "control": 63,
+   "explanation": 7,
+   "limit": 34,
+   "measurement": 80,
+   "protection": 83
+  }
+ }
+}

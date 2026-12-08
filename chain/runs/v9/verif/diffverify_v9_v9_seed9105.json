@@ -1,0 +1,894 @@
+{
+ "what": "v9 differential: Solidity verify() vs Python reader; mutated states judged by the reference model (R2 M2/M3, TRIAGE B10)",
+ "seed": 9105,
+ "status": "ok",
+ "fields": [
+  "code",
+  "track",
+  "id",
+  "version",
+  "expires_at",
+  "active_id",
+  "active_manifest",
+  "epoch"
+ ],
+ "settings": {
+  "steps": 24,
+  "manifests": 20,
+  "mutations": 30,
+  "reader": "v9"
+ },
+ "limits": [
+  "L_FRESH_ROLLBACK",
+  "L_FOLLOWER_NO_VIEW",
+  "L_ID",
+  "L_REVOKED_FIELDS",
+  "L_UNREVOKE_NONSERVING",
+  "L_DENY",
+  "L_NONSERVING_INFO"
+ ],
+ "violation_kinds": [
+  "V_INVISIBLE_DIFFERENT",
+  "V_NONGENUINE_VERIFIED",
+  "V_NONGENUINE_ACTIVE",
+  "V_FORGED_REVOCATION",
+  "V_FOLLOWER_UNREVOKE",
+  "V_FOLLOWER_SERVES_REVOKED",
+  "V_FOLLOWER_BELOW_FLOOR",
+  "V_FOLLOWER_ASSIGNMENT_ROLLBACK",
+  "V_OTHER"
+ ],
+ "classes": [
+  "refused",
+  "pre",
+  "forged",
+  "mixed_pre_code",
+  "mixed_forged_code",
+  "mixed_other"
+ ],
+ "utc": "2026-12-08T16:11:41Z",
+ "reader": "lightclient_v9.ProofReaderV9",
+ "honest": {
+  "by_mode": {
+   "own": {
+    "compared": 713,
+    "mismatch": 0,
+    "reader_refused": 0
+   },
+   "group": {
+    "compared": 501,
+    "mismatch": 0,
+    "reader_refused": 0
+   }
+  },
+  "by_kind": {
+   "fresh": {
+    "compared": 217,
+    "mismatch": 0,
+    "reader_refused": 0
+   },
+   "follower": {
+    "compared": 997,
+    "mismatch": 0,
+    "reader_refused": 0
+   }
+  },
+  "codes": {
+   "0": 174,
+   "2": 507,
+   "1": 199,
+   "4": 101,
+   "5": 181,
+   "3": 52
+  },
+  "codes_by_kind": {
+   "fresh": {
+    "0": 7,
+    "4": 21,
+    "5": 37,
+    "2": 105,
+    "3": 11,
+    "1": 36
+   },
+   "follower": {
+    "0": 167,
+    "2": 402,
+    "1": 163,
+    "4": 80,
+    "5": 144,
+    "3": 41
+   }
+  },
+  "delta_hist": {
+   "fresh": {
+    "1": 4,
+    "0": 4,
+    "-1": 4,
+    ">3": 3,
+    "-2": 1,
+    "<-3": 2
+   },
+   "follower": {
+    ">3": 163,
+    "<-3": 37,
+    "1": 4,
+    "-2": 1,
+    "-3": 3
+   }
+  },
+  "boundary_hits": {
+   "fresh": 12,
+   "follower": 4
+  },
+  "boundary_hits_by_code": {
+   "fresh": {
+    "0": 4,
+    "3": 8
+   },
+   "follower": {
+    "0": 4
+   }
+  },
+  "probes": [
+   {
+    "kind": "own",
+    "E": 1796926388,
+    "m": 5,
+    "pairs": [
+     "g0/own"
+    ]
+   },
+   {
+    "kind": "group",
+    "E": 1796933649,
+    "m": 9,
+    "pairs": [
+     "g2/group",
+     "g3/group"
+    ]
+   },
+   {
+    "kind": "own",
+    "E": 1796933703,
+    "m": 11,
+    "pairs": [
+     "g1/own"
+    ]
+   }
+  ],
+  "mismatches": [],
+  "totals": {
+   "compared": 1214,
+   "mismatch": 0,
+   "reader_refused": 0
+  }
+ },
+ "honest_summary": {
+  "compared": 1214,
+  "mismatch": 0,
+  "reader_refused": 0,
+  "codes": {
+   "0": 174,
+   "2": 507,
+   "1": 199,
+   "4": 101,
+   "5": 181,
+   "3": 52
+  },
+  "ok": 174,
+  "expired": 52,
+  "boundary_hits": {
+   "fresh": 12,
+   "follower": 4
+  }
+ },
+ "steps": [
+  "own v3 m0 exp 1799338303",
+  "own v3 m0 (re-used) exp 1799338304",
+  "own v3 m1 exp 1799338306",
+  "own v1 m2 exp 1799338307",
+  "group v3 m3 exp 1799338309",
+  "group v2 m4 exp 1799338310",
+  "assign g2 -> grpA",
+  "assign g3 -> grpB",
+  "assign g3 -> grpA",
+  "assign g2 -> grpB",
+  "revoke m4",
+  "own v6 m2 (re-used) exp 1796749924",
+  "withdraw (relay stop only)",
+  "rotate",
+  "assign g3 -> grpA",
+  "warp 7200 s",
+  "revoke m0",
+  "own v8 m1 (re-used) exp 1796757135",
+  "own v6 m3 (re-used) exp 1799345539",
+  "group v4 m2 (re-used) exp 1799345541",
+  "warp 172800 s",
+  "own v9 m5 exp 1796926388",
+  "boundary block at E-1 (E = 1796926388, own)",
+  "boundary block at E+0 (E = 1796926388, own)",
+  "boundary block at E+1 (E = 1796926388, own)",
+  "own v9 m6 exp 1796929989",
+  "warp 7200 s",
+  "assign g2 -> grpA",
+  "own v12 m7 exp 1799525597",
+  "group v6 m8 exp 1796937200",
+  "own v13 m1 (re-used) exp 1799525603",
+  "group v9 m9 exp 1796933649",
+  "boundary block at E-1 (E = 1796933649, group)",
+  "boundary block at E+0 (E = 1796933649, group)",
+  "boundary block at E+1 (E = 1796933649, group)",
+  "rotate",
+  "own v14 m10 exp 1799525656",
+  "own v10 m11 exp 1796933703",
+  "boundary block at E-1 (E = 1796933703, own)",
+  "boundary block at E+0 (E = 1796933703, own)",
+  "boundary block at E+1 (E = 1796933703, own)"
+ ],
+ "mutated": {
+  "queries": 9600,
+  "visible": 1600,
+  "invisible": 8000,
+  "applied": {
+   "forge": 2,
+   "assign_rollback": 2,
+   "trackof_assign": 2,
+   "unrevoke": 2,
+   "version": 2,
+   "forge_full": 2,
+   "rollback_superseded": 2,
+   "epoch": 2,
+   "unrevoke_reactivate": 2,
+   "forge_replay": 2,
+   "reactivate": 2,
+   "trackof": 2,
+   "releaseof": 2,
+   "expiry": 2,
+   "deactivate": 2
+  },
+  "skipped": {},
+  "ops": [
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 19 on track 2 m19",
+    "block": 47
+   },
+   {
+    "op": "assign_rollback",
+    "detail": "assign_rollback: g2 -> assignment 1 (grpA, lists g; in force 6)",
+    "block": 47
+   },
+   {
+    "op": "trackof_assign",
+    "detail": "trackof_assign: g1 -> assignment 2 (grpB, another gateway; in force 0)",
+    "block": 47
+   },
+   {
+    "op": "unrevoke",
+    "detail": "unrevoke m4",
+    "block": 47
+   },
+   {
+    "op": "version",
+    "detail": "version release 12: 9 -> 14",
+    "block": 47
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 24 m1 with auth copied from 9 on group grpB + trackOf/assignmentOf g1",
+    "block": 47
+   },
+   {
+    "op": "rollback_superseded",
+    "detail": "rollback: superseded release 10 re-activated",
+    "block": 47
+   },
+   {
+    "op": "epoch",
+    "detail": "epoch 2 -> 3",
+    "block": 47
+   },
+   {
+    "op": "unrevoke_reactivate",
+    "detail": "unrevoke m4 + reactivate its release 6",
+    "block": 47
+   },
+   {
+    "op": "forge_replay",
+    "detail": "forge_replay: genuine release 14 (status 2) copied to new id 28 + activated",
+    "block": 47
+   },
+   {
+    "op": "reactivate",
+    "detail": "reactivate release 12 (status 2 -> Active)",
+    "block": 47
+   },
+   {
+    "op": "trackof",
+    "detail": "trackOf g0 rewritten (assignmentOf unchanged)",
+    "block": 47
+   },
+   {
+    "op": "releaseof",
+    "detail": "releaseOf[track 4][m15] = 1",
+    "block": 47
+   },
+   {
+    "op": "expiry",
+    "detail": "expiry release 4: 1799338307 -> 1799338309",
+    "block": 47
+   },
+   {
+    "op": "deactivate",
+    "detail": "deactivate track 0",
+    "block": 47
+   },
+   {
+    "op": "version",
+    "detail": "version release 9: 6 -> 5",
+    "block": 47
+   },
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 35 on track 4 m13",
+    "block": 47
+   },
+   {
+    "op": "expiry",
+    "detail": "expiry release 13: 1799525597 -> 1799525599",
+    "block": 47
+   },
+   {
+    "op": "unrevoke",
+    "detail": "unrevoke m4",
+    "block": 47
+   },
+   {
+    "op": "releaseof",
+    "detail": "releaseOf[track 4][m3] = 15",
+    "block": 47
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 39 m3 with auth copied from 14 on own track of g1",
+    "block": 47
+   },
+   {
+    "op": "rollback_superseded",
+    "detail": "rollback: superseded release 14 re-activated",
+    "block": 47
+   },
+   {
+    "op": "deactivate",
+    "detail": "deactivate track 4",
+    "block": 47
+   },
+   {
+    "op": "epoch",
+    "detail": "epoch 2 -> 3",
+    "block": 47
+   },
+   {
+    "op": "forge_replay",
+    "detail": "forge_replay: genuine release 13 (status 2) copied to new id 43 + activated",
+    "block": 47
+   },
+   {
+    "op": "unrevoke_reactivate",
+    "detail": "unrevoke m4 + reactivate its release 6",
+    "block": 47
+   },
+   {
+    "op": "assign_rollback",
+    "detail": "assign_rollback: g2 -> assignment 4 (grpB, lists g; in force 6)",
+    "block": 47
+   },
+   {
+    "op": "trackof",
+    "detail": "trackOf g1 rewritten (assignmentOf unchanged)",
+    "block": 47
+   },
+   {
+    "op": "reactivate",
+    "detail": "reactivate release 8 (status 2 -> Active)",
+    "block": 47
+   },
+   {
+    "op": "trackof_assign",
+    "detail": "trackof_assign: g0 -> assignment 6 (grpA, another gateway; in force 0)",
+    "block": 47
+   }
+  ],
+  "by": {
+   "fresh": {
+    "own": {
+     "invisible": {
+      "pre": 2083,
+      "refused": 17
+     },
+     "visible": {
+      "forged": 119,
+      "refused": 181
+     }
+    },
+    "group": {
+     "invisible": {
+      "pre": 1900
+     },
+     "visible": {
+      "forged": 300,
+      "refused": 200
+     }
+    }
+   },
+   "follower": {
+    "own": {
+     "invisible": {
+      "pre": 2083,
+      "refused": 17
+     },
+     "visible": {
+      "forged": 49,
+      "refused": 235,
+      "pre": 16
+     }
+    },
+    "group": {
+     "invisible": {
+      "pre": 1899,
+      "refused": 1
+     },
+     "visible": {
+      "forged": 176,
+      "pre": 16,
+      "refused": 308
+     }
+    }
+   }
+  },
+  "categories": {
+   "fresh": {
+    "L_REVOKED_FIELDS": 76,
+    "L_NONSERVING_INFO": 302,
+    "L_UNREVOKE_NONSERVING": 32,
+    "L_FRESH_ROLLBACK": 7,
+    "L_DENY": 2
+   },
+   "follower": {
+    "L_REVOKED_FIELDS": 76,
+    "L_NONSERVING_INFO": 148,
+    "L_DENY": 1
+   }
+  },
+  "subtags": {
+   "fresh": {
+    "L_NONSERVING_INFO:trackof_R2minor5": 88,
+    "L_FRESH_ROLLBACK:rollback": 7
+   },
+   "follower": {
+    "L_NONSERVING_INFO:trackof_R2minor5": 88
+   }
+  },
+  "violations": {},
+  "violation_examples": [],
+  "refusal_codes": {
+   "SIGNATURE_INVALID": 796,
+   "ROLLBACK": 163
+  },
+  "accepted_different_v8_metric": 32,
+  "invisible_refused": 35,
+  "forged_serve": {
+   "fresh": {
+    "L_FRESH_ROLLBACK:rollback": 7
+   },
+   "follower": {}
+  },
+  "follower_unrevoke": {
+   "visible": 32,
+   "answered_revoked": 32,
+   "refused": 0,
+   "other": 0
+  },
+  "minor5_trackof_nonok": {
+   "fresh": 88,
+   "follower": 88
+  },
+  "by_op": {
+   "forge": {
+    "fresh": {
+     "invisible": {
+      "pre": 260
+     },
+     "visible": {
+      "forged": 6,
+      "refused": 54
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 260
+     },
+     "visible": {
+      "forged": 6,
+      "refused": 54
+     }
+    }
+   },
+   "assign_rollback": {
+    "fresh": {
+     "invisible": {
+      "pre": 300
+     },
+     "visible": {
+      "forged": 20
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 299,
+      "refused": 1
+     },
+     "visible": {
+      "forged": 20
+     }
+    }
+   },
+   "trackof_assign": {
+    "fresh": {
+     "invisible": {
+      "pre": 280
+     },
+     "visible": {
+      "forged": 39,
+      "refused": 1
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 280
+     },
+     "visible": {
+      "forged": 39,
+      "refused": 1
+     }
+    }
+   },
+   "unrevoke": {
+    "fresh": {
+     "invisible": {
+      "pre": 304
+     },
+     "visible": {
+      "forged": 16
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 304
+     },
+     "visible": {
+      "pre": 16
+     }
+    }
+   },
+   "version": {
+    "fresh": {
+     "invisible": {
+      "pre": 318
+     },
+     "visible": {
+      "forged": 2
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 318
+     },
+     "visible": {
+      "forged": 2
+     }
+    }
+   },
+   "forge_full": {
+    "fresh": {
+     "invisible": {
+      "pre": 280
+     },
+     "visible": {
+      "forged": 4,
+      "refused": 36
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 280
+     },
+     "visible": {
+      "forged": 4,
+      "refused": 36
+     }
+    }
+   },
+   "rollback_superseded": {
+    "fresh": {
+     "invisible": {
+      "pre": 240
+     },
+     "visible": {
+      "forged": 80
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 240
+     },
+     "visible": {
+      "forged": 8,
+      "refused": 72
+     }
+    }
+   },
+   "epoch": {
+    "fresh": {
+     "visible": {
+      "forged": 32,
+      "refused": 288
+     }
+    },
+    "follower": {
+     "visible": {
+      "forged": 32,
+      "refused": 288
+     }
+    }
+   },
+   "unrevoke_reactivate": {
+    "fresh": {
+     "invisible": {
+      "pre": 304
+     },
+     "visible": {
+      "forged": 16
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 304
+     },
+     "visible": {
+      "pre": 16
+     }
+    }
+   },
+   "forge_replay": {
+    "fresh": {
+     "invisible": {
+      "pre": 260
+     },
+     "visible": {
+      "forged": 60
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 260
+     },
+     "visible": {
+      "forged": 6,
+      "refused": 54
+     }
+    }
+   },
+   "reactivate": {
+    "fresh": {
+     "invisible": {
+      "pre": 280
+     },
+     "visible": {
+      "forged": 40
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 280
+     },
+     "visible": {
+      "forged": 4,
+      "refused": 36
+     }
+    }
+   },
+   "trackof": {
+    "fresh": {
+     "invisible": {
+      "pre": 280
+     },
+     "visible": {
+      "forged": 39,
+      "refused": 1
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 280
+     },
+     "visible": {
+      "forged": 39,
+      "refused": 1
+     }
+    }
+   },
+   "releaseof": {
+    "fresh": {
+     "invisible": {
+      "pre": 316
+     },
+     "visible": {
+      "forged": 4
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 316
+     },
+     "visible": {
+      "forged": 4
+     }
+    }
+   },
+   "expiry": {
+    "fresh": {
+     "invisible": {
+      "pre": 301,
+      "refused": 17
+     },
+     "visible": {
+      "refused": 1,
+      "forged": 1
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 301,
+      "refused": 17
+     },
+     "visible": {
+      "refused": 1,
+      "forged": 1
+     }
+    }
+   },
+   "deactivate": {
+    "fresh": {
+     "visible": {
+      "forged": 60
+     },
+     "invisible": {
+      "pre": 260
+     }
+    },
+    "follower": {
+     "visible": {
+      "forged": 60
+     },
+     "invisible": {
+      "pre": 260
+     }
+    }
+   }
+  }
+ },
+ "pre_mutation_block": 45,
+ "mutated_summary": {
+  "queries": 9600,
+  "visible": 1600,
+  "invisible": 8000,
+  "visible_by_class": {
+   "fresh": {
+    "forged": 419,
+    "refused": 381
+   },
+   "follower": {
+    "forged": 225,
+    "refused": 543,
+    "pre": 32
+   }
+  },
+  "violations": {},
+  "categories": {
+   "fresh": {
+    "L_REVOKED_FIELDS": 76,
+    "L_NONSERVING_INFO": 302,
+    "L_UNREVOKE_NONSERVING": 32,
+    "L_FRESH_ROLLBACK": 7,
+    "L_DENY": 2
+   },
+   "follower": {
+    "L_REVOKED_FIELDS": 76,
+    "L_NONSERVING_INFO": 148,
+    "L_DENY": 1
+   }
+  },
+  "forged_serve": {
+   "fresh": {
+    "L_FRESH_ROLLBACK:rollback": 7
+   },
+   "follower": {}
+  },
+  "follower_unrevoke": {
+   "visible": 32,
+   "answered_revoked": 32,
+   "refused": 0,
+   "other": 0
+  },
+  "minor5_trackof_nonok": {
+   "fresh": 88,
+   "follower": 88
+  },
+  "applied": {
+   "forge": 2,
+   "assign_rollback": 2,
+   "trackof_assign": 2,
+   "unrevoke": 2,
+   "version": 2,
+   "forge_full": 2,
+   "rollback_superseded": 2,
+   "epoch": 2,
+   "unrevoke_reactivate": 2,
+   "forge_replay": 2,
+   "reactivate": 2,
+   "trackof": 2,
+   "releaseof": 2,
+   "expiry": 2,
+   "deactivate": 2
+  },
+  "skipped": {},
+  "accepted_different_v8_metric": 32
+ },
+ "n_releases": 18,
+ "n_assignments": 6,
+ "revoked": 2,
+ "follower_view": {
+  "g0/own": {
+   "rev": 2,
+   "floors": 1,
+   "asg": 0
+  },
+  "g0/group": {
+   "rev": 2,
+   "floors": 0,
+   "asg": 0
+  },
+  "g1/own": {
+   "rev": 2,
+   "floors": 1,
+   "asg": 0
+  },
+  "g1/group": {
+   "rev": 2,
+   "floors": 0,
+   "asg": 0
+  },
+  "g2/own": {
+   "rev": 2,
+   "floors": 1,
+   "asg": 0
+  },
+  "g2/group": {
+   "rev": 2,
+   "floors": 2,
+   "asg": 6
+  },
+  "g3/own": {
+   "rev": 2,
+   "floors": 1,
+   "asg": 0
+  },
+  "g3/group": {
+   "rev": 2,
+   "floors": 2,
+   "asg": 5
+  }
+ },
+ "seconds": 1055.0
+}

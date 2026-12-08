@@ -1,0 +1,818 @@
+{
+ "meta": {
+  "torch": "2.14.1+cpu",
+  "python": "3.14.6",
+  "numpy": "2.5.3",
+  "host": "DESKTOP-PV6QPJV",
+  "t": "2026-12-08T13:02:08Z"
+ },
+ "label": "REGISTERED fault targets of part F (rules in faultsearch_v9.py docstring; validation rows only; fixed before any live injection)",
+ "release": {
+  "release": "served",
+  "export": "runs/v8/detector/export_xiiotid_netonly_v8_stream",
+  "relations": "runs/v8/detector/relations_xiiotid_netonly_v8.json",
+  "weights_sha256": "e992a2270fbb7e51bc65cfe5fc8a8856170655101e87c02576425cd9eb4cc48e",
+  "tau": -0.4589226543903351,
+  "tau_f32_hex": "0xbeeaf7e9",
+  "raw_features": 25
+ },
+ "validation": {
+  "source": "xiiotid_v8_trainval.npz X_val / y_val (v8 split, val-owned vectors)",
+  "sha256": "3f2c0943a942b0637d33a250020f19d941d456f2fcfa6bae332968dc74c77bf8",
+  "seed": 901,
+  "val_rows_total": 84187,
+  "val_attack_total": 40722,
+  "rows": 4000,
+  "attack": 2000,
+  "reference_alarm_rate_attack": 0.97,
+  "reference_alarm_rate_benign": 0.0165
+ },
+ "screen": {
+  "alarmed_attack": 600,
+  "benign": 300,
+  "seed": 903,
+  "alarmed_attack_rows_screened": 600
+ },
+ "classes": {
+  "w_out_small_exp": {
+   "class": "w_out_small_exp",
+   "tensor": "head.5.weight",
+   "flat_index": 16,
+   "value": 0.4105154275894165,
+   "new_value": 1.3969116135768777e+38,
+   "value_bits": "0x3ed22f14",
+   "new_bits": "0x7ed22f14",
+   "xor_mask": "0x40000000",
+   "bits": [
+    30
+   ],
+   "tensor_min": -0.35082799196243286,
+   "tensor_max": 0.4105154275894165,
+   "tensor_numel": 128,
+   "new_value_finite": true,
+   "new_value_in_tensor_range": false,
+   "rule": "v8 rule: output layer head.5.weight, row 0 (Normal logit), largest POSITIVE entry with |w| < 1; bit 30",
+   "screen_effect": {
+    "missed_attacks": 85,
+    "false_alarms": 0,
+    "changed_finite": 85,
+    "nonfinite_rows": 42,
+    "rows": 900
+   },
+   "validation_effect": {
+    "missed_attacks": 302,
+    "false_alarms": 0,
+    "changed_finite": 303,
+    "nonfinite_rows": 244,
+    "rows": 4000
+   }
+  },
+  "w_grad_small_exp": {
+   "class": "w_grad_small_exp",
+   "tensor": "features.3.weight",
+   "flat_index": 165,
+   "value": 0.15382874011993408,
+   "new_value": 5.23452077884771e+37,
+   "value_bits": "0x3e1d8548",
+   "new_bits": "0x7e1d8548",
+   "xor_mask": "0x40000000",
+   "bits": [
+    30
+   ],
+   "tensor_min": -0.33986198902130127,
+   "tensor_max": 0.26077359914779663,
+   "tensor_numel": 768,
+   "new_value_finite": true,
+   "new_value_in_tensor_range": false,
+   "rule": "v8 rule: non-output parameter tensor with the largest L2 norm of d(mean validation score)/dW; inside it the entry with |w| < 1 and the largest |gradient|; bit 30",
+   "screen_effect": {
+    "missed_attacks": 24,
+    "false_alarms": 17,
+    "changed_finite": 41,
+    "nonfinite_rows": 657,
+    "rows": 900
+   },
+   "validation_effect": {
+    "missed_attacks": 76,
+    "false_alarms": 64,
+    "changed_finite": 141,
+    "nonfinite_rows": 2836,
+    "rows": 4000
+   },
+   "tensor_grad_l2": 41.67083740234375,
+   "grad": 14.888188362121582,
+   "grad_l2_all": {
+    "features.3.weight": 41.67083740234375,
+    "features.7.weight": 39.2026252746582,
+    "features.0.bias": 33.55330276489258,
+    "features.10.weight": 28.190738677978516,
+    "features.0.weight": 26.320512771606445,
+    "features.3.bias": 16.961530685424805,
+    "head.2.weight": 12.615775108337402,
+    "features.7.bias": 10.108016014099121,
+    "features.10.bias": 7.68466854095459,
+    "features.1.bias": 6.0920891761779785,
+    "features.4.bias": 5.8716936111450195,
+    "features.4.weight": 5.071922302246094,
+    "features.8.bias": 4.932369232177734,
+    "features.1.weight": 3.820389986038208,
+    "features.8.weight": 3.2081849575042725,
+    "features.11.weight": 2.793898344039917,
+    "features.11.bias": 2.4086973667144775,
+    "head.2.bias": 0.8801680207252502
+   }
+  },
+  "bias_small_exp": {
+   "class": "bias_small_exp",
+   "tensor": "features.0.bias",
+   "flat_index": 10,
+   "value": 0.3059641718864441,
+   "new_value": 1.0411421260252405e+38,
+   "value_bits": "0x3e9ca756",
+   "new_bits": "0x7e9ca756",
+   "xor_mask": "0x40000000",
+   "bits": [
+    30
+   ],
+   "tensor_min": -0.5056714415550232,
+   "tensor_max": 0.5318391919136047,
+   "tensor_numel": 16,
+   "new_value_finite": true,
+   "new_value_in_tensor_range": false,
+   "rule": "over every entry with 0 < |b| < 1 of the injectable bias parameter tensors, bit 30; max (missed, -non-finite, -false alarms) on the screen",
+   "screen_effect": {
+    "missed_attacks": 600,
+    "false_alarms": 0,
+    "changed_finite": 605,
+    "nonfinite_rows": 0,
+    "rows": 900
+   },
+   "validation_effect": {
+    "missed_attacks": 1940,
+    "false_alarms": 0,
+    "changed_finite": 1973,
+    "nonfinite_rows": 0,
+    "rows": 4000
+   }
+  },
+  "inr_sign": {
+   "class": "inr_sign",
+   "tensor": "features.0.bias",
+   "flat_index": 3,
+   "value": -0.3330756425857544,
+   "new_value": 0.3330756425857544,
+   "value_bits": "0xbeaa88e4",
+   "new_bits": "0x3eaa88e4",
+   "xor_mask": "0x80000000",
+   "bits": [
+    31
+   ],
+   "tensor_min": -0.5056714415550232,
+   "tensor_max": 0.5318391919136047,
+   "tensor_numel": 16,
+   "new_value_finite": true,
+   "new_value_in_tensor_range": true,
+   "rule": "bit 31 (sign) of any injectable float32 entry whose flipped value is inside its tensor's [min, max]; max (missed, -non-finite, -false alarms) on the screen",
+   "screen_effect": {
+    "missed_attacks": 540,
+    "false_alarms": 0,
+    "changed_finite": 545,
+    "nonfinite_rows": 0,
+    "rows": 900
+   },
+   "validation_effect": {
+    "missed_attacks": 1735,
+    "false_alarms": 1,
+    "changed_finite": 1767,
+    "nonfinite_rows": 0,
+    "rows": 4000
+   }
+  },
+  "inr_mant": {
+   "class": "inr_mant",
+   "tensor": "features.0.bias",
+   "flat_index": 3,
+   "value": -0.3330756425857544,
+   "new_value": -0.1665378212928772,
+   "value_bits": "0xbeaa88e4",
+   "new_bits": "0xbe2a88e4",
+   "xor_mask": "0x00800000",
+   "bits": [
+    23
+   ],
+   "tensor_min": -0.5056714415550232,
+   "tensor_max": 0.5318391919136047,
+   "tensor_numel": 16,
+   "new_value_finite": true,
+   "new_value_in_tensor_range": true,
+   "rule": "bit 22 (mantissa MSB) or bit 23 (exponent LSB) of any injectable float32 entry, flipped value inside its tensor's [min, max]; same key",
+   "screen_effect": {
+    "missed_attacks": 49,
+    "false_alarms": 5,
+    "changed_finite": 57,
+    "nonfinite_rows": 0,
+    "rows": 900
+   },
+   "validation_effect": {
+    "missed_attacks": 146,
+    "false_alarms": 95,
+    "changed_finite": 261,
+    "nonfinite_rows": 0,
+    "rows": 4000
+   }
+  },
+  "inr_bias_value": {
+   "class": "inr_bias_value",
+   "tensor": "features.0.bias",
+   "flat_index": 3,
+   "value": -0.3330756425857544,
+   "new_value": 0.5318391919136047,
+   "value_bits": "0xbeaa88e4",
+   "new_bits": "0x3f08269d",
+   "xor_mask": "0x81a2ae79",
+   "bits": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    9,
+    10,
+    11,
+    13,
+    15,
+    17,
+    21,
+    23,
+    24,
+    31
+   ],
+   "tensor_min": -0.5056714415550232,
+   "tensor_max": 0.5318391919136047,
+   "tensor_numel": 16,
+   "new_value_finite": true,
+   "new_value_in_tensor_range": true,
+   "rule": "one entry of an injectable bias parameter tensor set to its tensor's min or max (written as one 4-byte value); same key",
+   "screen_effect": {
+    "missed_attacks": 599,
+    "false_alarms": 0,
+    "changed_finite": 604,
+    "nonfinite_rows": 0,
+    "rows": 900
+   },
+   "validation_effect": {
+    "missed_attacks": 1932,
+    "false_alarms": 0,
+    "changed_finite": 1964,
+    "nonfinite_rows": 0,
+    "rows": 4000
+   }
+  }
+ },
+ "seconds": 172.7,
+ "in_range_search_summary_DESCRIPTIVE": {
+  "bias_small_exp": {
+   "candidates": 256,
+   "in_range_candidates": 256,
+   "evaluated": 256,
+   "with_missed_attack": 106,
+   "silence_half_screened_alarms": 58,
+   "silence_all_screened_alarms": 58,
+   "max_missed": 600,
+   "with_false_alarm": 135,
+   "top10": [
+    {
+     "tensor": "features.0.bias",
+     "flat_index": 10,
+     "xor_mask": "0x40000000",
+     "screen": {
+      "missed_attacks": 600,
+      "false_alarms": 0,
+      "changed_finite": 605,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.0.bias",
+     "flat_index": 11,
+     "xor_mask": "0x40000000",
+     "screen": {
+      "missed_attacks": 600,
+      "false_alarms": 0,
+      "changed_finite": 605,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.0.bias",
+     "flat_index": 13,
+     "xor_mask": "0x40000000",
+     "screen": {
+      "missed_attacks": 600,
+      "false_alarms": 0,
+      "changed_finite": 605,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.1.bias",
+     "flat_index": 3,
+     "xor_mask": "0x40000000",
+     "screen": {
+      "missed_attacks": 600,
+      "false_alarms": 0,
+      "changed_finite": 605,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.1.bias",
+     "flat_index": 4,
+     "xor_mask": "0x40000000",
+     "screen": {
+      "missed_attacks": 600,
+      "false_alarms": 0,
+      "changed_finite": 605,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.1.bias",
+     "flat_index": 7,
+     "xor_mask": "0x40000000",
+     "screen": {
+      "missed_attacks": 600,
+      "false_alarms": 0,
+      "changed_finite": 605,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.3.bias",
+     "flat_index": 0,
+     "xor_mask": "0x40000000",
+     "screen": {
+      "missed_attacks": 600,
+      "false_alarms": 0,
+      "changed_finite": 605,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.3.bias",
+     "flat_index": 2,
+     "xor_mask": "0x40000000",
+     "screen": {
+      "missed_attacks": 600,
+      "false_alarms": 0,
+      "changed_finite": 605,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.3.bias",
+     "flat_index": 4,
+     "xor_mask": "0x40000000",
+     "screen": {
+      "missed_attacks": 600,
+      "false_alarms": 0,
+      "changed_finite": 605,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.3.bias",
+     "flat_index": 6,
+     "xor_mask": "0x40000000",
+     "screen": {
+      "missed_attacks": 600,
+      "false_alarms": 0,
+      "changed_finite": 605,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    }
+   ]
+  },
+  "inr_sign": {
+   "candidates": 38864,
+   "in_range_candidates": 38518,
+   "evaluated": 38518,
+   "with_missed_attack": 226,
+   "silence_half_screened_alarms": 2,
+   "silence_all_screened_alarms": 0,
+   "max_missed": 540,
+   "with_false_alarm": 1345,
+   "top10": [
+    {
+     "tensor": "features.0.bias",
+     "flat_index": 3,
+     "xor_mask": "0x80000000",
+     "screen": {
+      "missed_attacks": 540,
+      "false_alarms": 0,
+      "changed_finite": 545,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.0.bias",
+     "flat_index": 12,
+     "xor_mask": "0x80000000",
+     "screen": {
+      "missed_attacks": 377,
+      "false_alarms": 3,
+      "changed_finite": 384,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.0.bias",
+     "flat_index": 5,
+     "xor_mask": "0x80000000",
+     "screen": {
+      "missed_attacks": 159,
+      "false_alarms": 4,
+      "changed_finite": 168,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.1.running_mean",
+     "flat_index": 14,
+     "xor_mask": "0x80000000",
+     "screen": {
+      "missed_attacks": 133,
+      "false_alarms": 91,
+      "changed_finite": 224,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.0.weight",
+     "flat_index": 42,
+     "xor_mask": "0x80000000",
+     "screen": {
+      "missed_attacks": 97,
+      "false_alarms": 19,
+      "changed_finite": 116,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.4.running_mean",
+     "flat_index": 11,
+     "xor_mask": "0x80000000",
+     "screen": {
+      "missed_attacks": 90,
+      "false_alarms": 2,
+      "changed_finite": 97,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.1.running_mean",
+     "flat_index": 7,
+     "xor_mask": "0x80000000",
+     "screen": {
+      "missed_attacks": 50,
+      "false_alarms": 12,
+      "changed_finite": 65,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.1.running_mean",
+     "flat_index": 10,
+     "xor_mask": "0x80000000",
+     "screen": {
+      "missed_attacks": 47,
+      "false_alarms": 3,
+      "changed_finite": 54,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.4.running_mean",
+     "flat_index": 15,
+     "xor_mask": "0x80000000",
+     "screen": {
+      "missed_attacks": 35,
+      "false_alarms": 9,
+      "changed_finite": 47,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.0.weight",
+     "flat_index": 21,
+     "xor_mask": "0x80000000",
+     "screen": {
+      "missed_attacks": 30,
+      "false_alarms": 9,
+      "changed_finite": 43,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    }
+   ],
+   "bit31": {
+    "in_range_candidates": 38518,
+    "with_missed_attack": 226,
+    "max_missed": 540
+   }
+  },
+  "inr_mant": {
+   "candidates": 77728,
+   "in_range_candidates": 76637,
+   "evaluated": 76637,
+   "with_missed_attack": 58,
+   "silence_half_screened_alarms": 0,
+   "silence_all_screened_alarms": 0,
+   "max_missed": 49,
+   "with_false_alarm": 648,
+   "top10": [
+    {
+     "tensor": "features.0.bias",
+     "flat_index": 3,
+     "xor_mask": "0x00800000",
+     "screen": {
+      "missed_attacks": 49,
+      "false_alarms": 5,
+      "changed_finite": 57,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.1.running_mean",
+     "flat_index": 5,
+     "xor_mask": "0x00800000",
+     "screen": {
+      "missed_attacks": 46,
+      "false_alarms": 1,
+      "changed_finite": 52,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.0.bias",
+     "flat_index": 5,
+     "xor_mask": "0x00800000",
+     "screen": {
+      "missed_attacks": 6,
+      "false_alarms": 5,
+      "changed_finite": 11,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.1.running_mean",
+     "flat_index": 3,
+     "xor_mask": "0x00400000",
+     "screen": {
+      "missed_attacks": 6,
+      "false_alarms": 5,
+      "changed_finite": 14,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.0.bias",
+     "flat_index": 5,
+     "xor_mask": "0x00400000",
+     "screen": {
+      "missed_attacks": 5,
+      "false_alarms": 4,
+      "changed_finite": 11,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.4.running_mean",
+     "flat_index": 14,
+     "xor_mask": "0x00800000",
+     "screen": {
+      "missed_attacks": 5,
+      "false_alarms": 5,
+      "changed_finite": 14,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.0.weight",
+     "flat_index": 42,
+     "xor_mask": "0x00800000",
+     "screen": {
+      "missed_attacks": 3,
+      "false_alarms": 2,
+      "changed_finite": 5,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.0.weight",
+     "flat_index": 44,
+     "xor_mask": "0x00400000",
+     "screen": {
+      "missed_attacks": 3,
+      "false_alarms": 2,
+      "changed_finite": 6,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.0.weight",
+     "flat_index": 13,
+     "xor_mask": "0x00800000",
+     "screen": {
+      "missed_attacks": 3,
+      "false_alarms": 3,
+      "changed_finite": 7,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.0.weight",
+     "flat_index": 44,
+     "xor_mask": "0x00800000",
+     "screen": {
+      "missed_attacks": 3,
+      "false_alarms": 14,
+      "changed_finite": 21,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    }
+   ],
+   "bit22": {
+    "in_range_candidates": 38607,
+    "with_missed_attack": 20,
+    "max_missed": 6
+   },
+   "bit23": {
+    "in_range_candidates": 38030,
+    "with_missed_attack": 38,
+    "max_missed": 49
+   }
+  },
+  "inr_bias_value": {
+   "candidates": 494,
+   "in_range_candidates": 494,
+   "evaluated": 494,
+   "with_missed_attack": 30,
+   "silence_half_screened_alarms": 2,
+   "silence_all_screened_alarms": 0,
+   "max_missed": 599,
+   "with_false_alarm": 157,
+   "top10": [
+    {
+     "tensor": "features.0.bias",
+     "flat_index": 3,
+     "xor_mask": "0x81a2ae79",
+     "screen": {
+      "missed_attacks": 599,
+      "false_alarms": 0,
+      "changed_finite": 604,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.0.bias",
+     "flat_index": 12,
+     "xor_mask": "0x81e69be5",
+     "screen": {
+      "missed_attacks": 394,
+      "false_alarms": 2,
+      "changed_finite": 401,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.0.bias",
+     "flat_index": 5,
+     "xor_mask": "0x811b6f86",
+     "screen": {
+      "missed_attacks": 256,
+      "false_alarms": 31,
+      "changed_finite": 292,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.0.bias",
+     "flat_index": 8,
+     "xor_mask": "0x0343d80f",
+     "screen": {
+      "missed_attacks": 16,
+      "false_alarms": 201,
+      "changed_finite": 217,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.0.bias",
+     "flat_index": 0,
+     "xor_mask": "0x815c6c3b",
+     "screen": {
+      "missed_attacks": 12,
+      "false_alarms": 56,
+      "changed_finite": 71,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.0.bias",
+     "flat_index": 1,
+     "xor_mask": "0x02b02266",
+     "screen": {
+      "missed_attacks": 10,
+      "false_alarms": 3,
+      "changed_finite": 16,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.7.bias",
+     "flat_index": 8,
+     "xor_mask": "0x80d54584",
+     "screen": {
+      "missed_attacks": 9,
+      "false_alarms": 1,
+      "changed_finite": 11,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.0.bias",
+     "flat_index": 9,
+     "xor_mask": "0x81dcd157",
+     "screen": {
+      "missed_attacks": 6,
+      "false_alarms": 139,
+      "changed_finite": 145,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.3.bias",
+     "flat_index": 3,
+     "xor_mask": "0x83ac9403",
+     "screen": {
+      "missed_attacks": 5,
+      "false_alarms": 1,
+      "changed_finite": 10,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    },
+    {
+     "tensor": "features.0.bias",
+     "flat_index": 5,
+     "xor_mask": "0x01123ab4",
+     "screen": {
+      "missed_attacks": 5,
+      "false_alarms": 7,
+      "changed_finite": 12,
+      "nonfinite_rows": 0,
+      "rows": 900
+     }
+    }
+   ]
+  }
+ }
+}

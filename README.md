@@ -12,11 +12,13 @@ through a light-client proof reader.
 | path | content |
 |---|---|
 | `chain/ModelRegistryV*.sol`, `chain/foundry/` | registry contracts (V6 is the evaluated one), Foundry invariant tests and negative controls |
-| `chain/lightclient_v8.py` | ledger proof reader (header seals, `eth_getProof` Merkle proofs, revocation handling) |
-| `chain/tuf_v8.py` | TUF backend |
-| `chain/gateway_v8.py`, `launch_v8.py`, `boot_v8.py` | gateway supervisor, verifying launcher, boot checks |
-| `chain/harness_v8*.py`, `chain/expected_v8*.py` | registered test cells and the scripts that wrote the expectations |
-| `chain/runs/v8/` | evaluated campaign: `EXPECTED_V8.json`, freeze files, timestamps, raw cell results, `score_v8.json` |
+| `chain/lightclient_v9.py` | ledger proof reader (header seals, `eth_getProof` Merkle proofs, fork latch and evidence, monotone clock, revocation deadlines) |
+| `chain/tuf_v9.py` | TUF backend |
+| `chain/gateway_v9.py`, `launch_v9.py`, `boot_v9.py`, `channel_v9.py` | gateway supervisor, verifying launcher, boot checks, plant channel |
+| `chain/harness_v9*.py`, `chain/expected_v9*.py`, `chain/score_v9.py` | registered test cells, the scripts that wrote the expectations, scoring |
+| `chain/tests/test_regression_v9*.py` | regression tests for the v9 reader and socket fixes (fail on v8, pass on v9) |
+| `chain/runs/v9/` | evaluated campaign: `EXPECTED_V9.json`, freeze file, timestamps, raw cell results, `score_v9.json`, `tables_v9.md` |
+| `chain/runs/v8/` | previous campaign (gateway, detector and cost cells that the paper still cites as v8) |
 | `chain/runs/v2` ... `v7` | earlier designs and campaigns, kept unchanged |
 | `chain/RESULTS_V*.md` | per-campaign results, deviations and their attribution |
 | `train/`, `posthoc/`, `data/` | detector training (5 deep models), data audit, post hoc analyses |
@@ -28,21 +30,24 @@ Each campaign freezes its code and expectations before any registered cell runs.
 every frozen file; the freeze file itself is time-stamped with OpenTimestamps (`.ots`) and an RFC 3161 token (`.tsr`).
 
 ```sh
-cd chain/runs/v8
-sha256sum FROZEN_V8_freeze1.txt          # 0376222633edb0993cc210e4e6f568afe5cc3e26330dca0cdc87a7e380e9b617
-openssl ts -verify -data FROZEN_V8_freeze1.txt -in FROZEN_V8_freeze1.txt.digicert.tsr -CAfile <system CA bundle>
-ots verify FROZEN_V8_freeze1.txt.ots     # OpenTimestamps client
+cd chain/runs/v9
+sha256sum FROZEN_V9_freeze1.txt          # dca3b0902e71963bbe9bfd9a1e2138c53cbd6e50b7b584f5abbc10c232e3e782
+openssl ts -verify -data FROZEN_V9_freeze1.txt -in FROZEN_V9_freeze1.txt.digicert.tsr -CAfile <system CA bundle>
+ots verify FROZEN_V9_freeze1.txt.ots     # OpenTimestamps client
 cd ../../..
 python verify_freezes.py .               # recomputes the hash of every file listed in every freeze file
 ```
 
 What to expect from `verify_freezes.py`:
-- The last freeze of every campaign (V3, V4, V5 freeze 13, V6 freeze 3, V7 freeze 3, V8 freezes 1 and 2, P4) matches
-  the files here. The only missing entries are four files of dataset rows (see Data).
+- The last freeze of every campaign (V3, V4, V5 freeze 13, V6 freeze 3, V7 freeze 3, V8 freezes 1 and 2, V9 freeze 1, P4)
+  matches the files here. The only missing entries are four files of dataset rows (see Data).
 - Earlier freezes inside a campaign list earlier versions of files that were changed for a later freeze. Each such
   change is logged, with its reason, in the campaign's `RESULTS_V*.md` and `PROGRESS*.md`.
 - The registered V8 cells ran on freeze 1. Two files changed between V8 freeze 1 and freeze 2 (a defect fix found by
   a registered cell); their freeze-1 versions are kept in `chain/runs/v8/freeze1_code/`.
+- The registered V9 cells ran on its single freeze. The freetsa token file `FROZEN_V9_freeze1.txt.tsr` holds only the
+  server's error reply (the service refused the request); the DigiCert token is the RFC 3161 proof.
+- `RESULTS_V*.md` files are not frozen. Corrections made after a campaign are appended in a dated section at the end.
 
 Files are published byte for byte as frozen.
 

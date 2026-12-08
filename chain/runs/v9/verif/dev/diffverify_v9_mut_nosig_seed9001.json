@@ -1,0 +1,2372 @@
+{
+ "what": "v9 differential: Solidity verify() vs Python reader; mutated states judged by the reference model (R2 M2/M3, TRIAGE B10)",
+ "seed": 9001,
+ "status": "ok",
+ "fields": [
+  "code",
+  "track",
+  "id",
+  "version",
+  "expires_at",
+  "active_id",
+  "active_manifest",
+  "epoch"
+ ],
+ "settings": {
+  "steps": 10,
+  "manifests": 10,
+  "mutations": 15,
+  "reader": "mut_nosig"
+ },
+ "limits": [
+  "L_FRESH_ROLLBACK",
+  "L_FOLLOWER_NO_VIEW",
+  "L_ID",
+  "L_REVOKED_FIELDS",
+  "L_UNREVOKE_NONSERVING",
+  "L_DENY",
+  "L_NONSERVING_INFO"
+ ],
+ "violation_kinds": [
+  "V_INVISIBLE_DIFFERENT",
+  "V_NONGENUINE_VERIFIED",
+  "V_NONGENUINE_ACTIVE",
+  "V_FORGED_REVOCATION",
+  "V_FOLLOWER_UNREVOKE",
+  "V_FOLLOWER_SERVES_REVOKED",
+  "V_FOLLOWER_BELOW_FLOOR",
+  "V_FOLLOWER_ASSIGNMENT_ROLLBACK",
+  "V_OTHER"
+ ],
+ "classes": [
+  "refused",
+  "pre",
+  "forged",
+  "mixed_pre_code",
+  "mixed_forged_code",
+  "mixed_other"
+ ],
+ "utc": "2026-12-08T13:55:23Z",
+ "reader": "NEGATIVE CONTROL: ProofReaderV9 without record authorisation",
+ "honest": {
+  "by_mode": {
+   "own": {
+    "compared": 357,
+    "mismatch": 0,
+    "reader_refused": 0
+   },
+   "group": {
+    "compared": 244,
+    "mismatch": 0,
+    "reader_refused": 0
+   }
+  },
+  "by_kind": {
+   "fresh": {
+    "compared": 104,
+    "mismatch": 0,
+    "reader_refused": 0
+   },
+   "follower": {
+    "compared": 497,
+    "mismatch": 0,
+    "reader_refused": 0
+   }
+  },
+  "codes": {
+   "0": 101,
+   "2": 270,
+   "1": 144,
+   "5": 31,
+   "3": 21,
+   "4": 34
+  },
+  "codes_by_kind": {
+   "fresh": {
+    "0": 5,
+    "5": 8,
+    "2": 42,
+    "3": 5,
+    "4": 8,
+    "1": 36
+   },
+   "follower": {
+    "0": 96,
+    "2": 228,
+    "1": 108,
+    "5": 23,
+    "3": 16,
+    "4": 26
+   }
+  },
+  "delta_hist": {
+   "fresh": {
+    "1": 2,
+    "0": 2,
+    "-1": 2,
+    "<-3": 1,
+    ">3": 3
+   },
+   "follower": {
+    ">3": 94,
+    "1": 2,
+    "-1": 2,
+    "-3": 2,
+    "<-3": 12
+   }
+  },
+  "boundary_hits": {
+   "fresh": 6,
+   "follower": 4
+  },
+  "boundary_hits_by_code": {
+   "fresh": {
+    "0": 2,
+    "3": 4
+   },
+   "follower": {
+    "0": 2,
+    "3": 2
+   }
+  },
+  "probes": [
+   {
+    "kind": "own",
+    "E": 1796738176,
+    "m": 4,
+    "pairs": [
+     "g0/own"
+    ]
+   },
+   {
+    "kind": "group",
+    "E": 1796738219,
+    "m": 5,
+    "pairs": [
+     "g3/group"
+    ]
+   }
+  ],
+  "mismatches": [],
+  "totals": {
+   "compared": 601,
+   "mismatch": 0,
+   "reader_refused": 0
+  }
+ },
+ "honest_summary": {
+  "compared": 601,
+  "mismatch": 0,
+  "reader_refused": 0,
+  "codes": {
+   "0": 101,
+   "2": 270,
+   "1": 144,
+   "5": 31,
+   "3": 21,
+   "4": 34
+  },
+  "ok": 101,
+  "expired": 21,
+  "boundary_hits": {
+   "fresh": 6,
+   "follower": 4
+  }
+ },
+ "steps": [
+  "own v1 m0 exp 1799330124",
+  "own v1 m1 exp 1799330125",
+  "own v1 m0 (re-used) exp 1799330126",
+  "own v3 m2 exp 1799330127",
+  "group v2 m1 (re-used) exp 1799330128",
+  "group v3 m3 exp 1799330129",
+  "assign g2 -> grpA",
+  "assign g3 -> grpB",
+  "assign g2 -> grpA",
+  "assign g3 -> grpB",
+  "own v3 m4 exp 1796738176",
+  "boundary block at E-1 (E = 1796738176, own)",
+  "boundary block at E+0 (E = 1796738176, own)",
+  "boundary block at E+1 (E = 1796738176, own)",
+  "group v5 m5 exp 1796738219",
+  "boundary block at E-1 (E = 1796738219, group)",
+  "boundary block at E+0 (E = 1796738219, group)",
+  "boundary block at E+1 (E = 1796738219, group)",
+  "revoke m1",
+  "rotate",
+  "group v7 m6 exp 1799330225",
+  "assign g3 -> grpA",
+  "own v2 m7 exp 1796741828",
+  "own v4 m8 exp 1799330229"
+ ],
+ "mutated": {
+  "queries": 2400,
+  "visible": 352,
+  "invisible": 2048,
+  "applied": {
+   "forge": 1,
+   "trackof": 1,
+   "assign_rollback": 1,
+   "expiry": 1,
+   "deactivate": 1,
+   "version": 1,
+   "forge_replay": 1,
+   "rollback_superseded": 1,
+   "unrevoke_reactivate": 1,
+   "releaseof": 1,
+   "trackof_assign": 1,
+   "forge_full": 1,
+   "reactivate": 1,
+   "unrevoke": 1,
+   "epoch": 1
+  },
+  "skipped": {},
+  "ops": [
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 12 on track 2 m0",
+    "block": 29
+   },
+   {
+    "op": "trackof",
+    "detail": "trackOf g2 rewritten (assignmentOf unchanged)",
+    "block": 29
+   },
+   {
+    "op": "assign_rollback",
+    "detail": "assign_rollback: g3 -> assignment 2 (grpB, lists g; in force 5)",
+    "block": 29
+   },
+   {
+    "op": "expiry",
+    "detail": "expiry release 6: 1799330129 -> 1799330130",
+    "block": 29
+   },
+   {
+    "op": "deactivate",
+    "detail": "deactivate track 2",
+    "block": 29
+   },
+   {
+    "op": "version",
+    "detail": "version release 4: 3 -> 8",
+    "block": 29
+   },
+   {
+    "op": "forge_replay",
+    "detail": "forge_replay: genuine release 5 (status 3) copied to new id 18 + activated",
+    "block": 29
+   },
+   {
+    "op": "rollback_superseded",
+    "detail": "rollback: superseded release 6 re-activated",
+    "block": 29
+   },
+   {
+    "op": "unrevoke_reactivate",
+    "detail": "unrevoke m1 + reactivate its release 2",
+    "block": 29
+   },
+   {
+    "op": "releaseof",
+    "detail": "releaseOf[track 5][m5] = 6",
+    "block": 29
+   },
+   {
+    "op": "trackof_assign",
+    "detail": "trackof_assign: g2 -> assignment 5 (grpA, another gateway; in force 3)",
+    "block": 29
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 23 m4 with auth copied from 1 on own track of g0",
+    "block": 29
+   },
+   {
+    "op": "reactivate",
+    "detail": "reactivate release 3 (status 1 -> Active)",
+    "block": 29
+   },
+   {
+    "op": "unrevoke",
+    "detail": "unrevoke m1",
+    "block": 29
+   },
+   {
+    "op": "epoch",
+    "detail": "epoch 1 -> 2",
+    "block": 29
+   }
+  ],
+  "by": {
+   "fresh": {
+    "own": {
+     "invisible": {
+      "pre": 512
+     },
+     "visible": {
+      "forged": 52,
+      "refused": 36
+     }
+    },
+    "group": {
+     "invisible": {
+      "pre": 512
+     },
+     "visible": {
+      "forged": 51,
+      "refused": 37
+     }
+    }
+   },
+   "follower": {
+    "own": {
+     "invisible": {
+      "pre": 512
+     },
+     "visible": {
+      "forged": 35,
+      "pre": 7,
+      "refused": 46
+     }
+    },
+    "group": {
+     "invisible": {
+      "pre": 512
+     },
+     "visible": {
+      "forged": 42,
+      "refused": 38,
+      "pre": 8
+     }
+    }
+   }
+  },
+  "categories": {
+   "fresh": {
+    "L_REVOKED_FIELDS": 15,
+    "L_NONSERVING_INFO": 50,
+    "L_FRESH_ROLLBACK": 2,
+    "L_DENY": 2,
+    "L_UNREVOKE_NONSERVING": 15
+   },
+   "follower": {
+    "L_REVOKED_FIELDS": 15,
+    "L_NONSERVING_INFO": 42,
+    "L_DENY": 1
+   }
+  },
+  "subtags": {
+   "fresh": {
+    "L_NONSERVING_INFO:trackof_R2minor5": 16,
+    "L_FRESH_ROLLBACK:reassign": 1,
+    "L_FRESH_ROLLBACK:unrevoke": 1
+   },
+   "follower": {
+    "L_NONSERVING_INFO:trackof_R2minor5": 16
+   }
+  },
+  "violations": {
+   "fresh": {
+    "V_NONGENUINE_VERIFIED": 3,
+    "V_NONGENUINE_ACTIVE": 16
+   },
+   "follower": {
+    "V_NONGENUINE_VERIFIED": 3,
+    "V_NONGENUINE_ACTIVE": 16
+   }
+  },
+  "violation_examples": [
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 12 on track 2 m0",
+    "kind": "fresh",
+    "g": 2,
+    "mode": "own",
+    "m": 0,
+    "violation": "V_NONGENUINE_VERIFIED",
+    "sub": "release",
+    "class": "forged",
+    "reader": {
+     "code": 0,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 12,
+     "version": 2,
+     "expires_at": 1796824638,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 0,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 3,
+     "version": 1,
+     "expires_at": 1799330126,
+     "active_id": 3,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 0,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 12,
+     "version": 2,
+     "expires_at": 1796824638,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "q": 1796738239
+   },
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 12 on track 2 m0",
+    "kind": "fresh",
+    "g": 2,
+    "mode": "own",
+    "m": 2,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 3,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "q": 1796738239
+   },
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 12 on track 2 m0",
+    "kind": "fresh",
+    "g": 2,
+    "mode": "own",
+    "m": 3,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 3,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "q": 1796738239
+   },
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 12 on track 2 m0",
+    "kind": "fresh",
+    "g": 2,
+    "mode": "own",
+    "m": 4,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 3,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "q": 1796738239
+   },
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 12 on track 2 m0",
+    "kind": "fresh",
+    "g": 2,
+    "mode": "own",
+    "m": 5,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 3,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "q": 1796738239
+   },
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 12 on track 2 m0",
+    "kind": "fresh",
+    "g": 2,
+    "mode": "own",
+    "m": 6,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 3,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "q": 1796738239
+   },
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 12 on track 2 m0",
+    "kind": "fresh",
+    "g": 2,
+    "mode": "own",
+    "m": 7,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 3,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "q": 1796738239
+   },
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 12 on track 2 m0",
+    "kind": "fresh",
+    "g": 2,
+    "mode": "own",
+    "m": 8,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 3,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "q": 1796738239
+   },
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 12 on track 2 m0",
+    "kind": "fresh",
+    "g": 2,
+    "mode": "own",
+    "m": 9,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 3,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "q": 1796738239
+   },
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 12 on track 2 m0",
+    "kind": "follower",
+    "g": 2,
+    "mode": "own",
+    "m": 0,
+    "violation": "V_NONGENUINE_VERIFIED",
+    "sub": "release",
+    "class": "forged",
+    "reader": {
+     "code": 0,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 12,
+     "version": 2,
+     "expires_at": 1796824638,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 0,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 3,
+     "version": 1,
+     "expires_at": 1799330126,
+     "active_id": 3,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 0,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 12,
+     "version": 2,
+     "expires_at": 1796824638,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "q": 1796738239
+   },
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 12 on track 2 m0",
+    "kind": "follower",
+    "g": 2,
+    "mode": "own",
+    "m": 2,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 3,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "q": 1796738239
+   },
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 12 on track 2 m0",
+    "kind": "follower",
+    "g": 2,
+    "mode": "own",
+    "m": 3,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 3,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "q": 1796738239
+   },
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 12 on track 2 m0",
+    "kind": "follower",
+    "g": 2,
+    "mode": "own",
+    "m": 4,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 3,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "q": 1796738239
+   },
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 12 on track 2 m0",
+    "kind": "follower",
+    "g": 2,
+    "mode": "own",
+    "m": 5,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 3,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "q": 1796738239
+   },
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 12 on track 2 m0",
+    "kind": "follower",
+    "g": 2,
+    "mode": "own",
+    "m": 6,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 3,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "q": 1796738239
+   },
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 12 on track 2 m0",
+    "kind": "follower",
+    "g": 2,
+    "mode": "own",
+    "m": 7,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 3,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "q": 1796738239
+   },
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 12 on track 2 m0",
+    "kind": "follower",
+    "g": 2,
+    "mode": "own",
+    "m": 8,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 3,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "q": 1796738239
+   },
+   {
+    "op": "forge",
+    "detail": "forge unsigned release 12 on track 2 m0",
+    "kind": "follower",
+    "g": 2,
+    "mode": "own",
+    "m": 9,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 3,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0x3b2e938c84adff3ed6de1c8a4519a220db180a5f2fa44ba09ea1ea2ec89e88d0",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 12,
+     "active_manifest": "0xbf7e0d4d5640bbfe05acf02a8399bee3eac5387bd032d25b8c590807a34e1438",
+     "epoch": 1
+    },
+    "q": 1796738239
+   },
+   {
+    "op": "version",
+    "detail": "version release 4: 3 -> 8",
+    "kind": "fresh",
+    "g": 3,
+    "mode": "own",
+    "m": 2,
+    "violation": "V_NONGENUINE_VERIFIED",
+    "sub": "release",
+    "class": "forged",
+    "reader": {
+     "code": 0,
+     "track": "0x90a8489f69a6190f4ecf741f898563a32606061793663a58ace600dc868fa9d8",
+     "id": 4,
+     "version": 8,
+     "expires_at": 1799330127,
+     "active_id": 4,
+     "active_manifest": "0xc96c3eee261997421ae5d86fc4e5629e9ac5b7c35b9ede3d80f02473096eac6c",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 0,
+     "track": "0x90a8489f69a6190f4ecf741f898563a32606061793663a58ace600dc868fa9d8",
+     "id": 4,
+     "version": 3,
+     "expires_at": 1799330127,
+     "active_id": 4,
+     "active_manifest": "0xc96c3eee261997421ae5d86fc4e5629e9ac5b7c35b9ede3d80f02473096eac6c",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 0,
+     "track": "0x90a8489f69a6190f4ecf741f898563a32606061793663a58ace600dc868fa9d8",
+     "id": 4,
+     "version": 8,
+     "expires_at": 1799330127,
+     "active_id": 4,
+     "active_manifest": "0xc96c3eee261997421ae5d86fc4e5629e9ac5b7c35b9ede3d80f02473096eac6c",
+     "epoch": 1
+    },
+    "q": 1796738284
+   },
+   {
+    "op": "version",
+    "detail": "version release 4: 3 -> 8",
+    "kind": "follower",
+    "g": 3,
+    "mode": "own",
+    "m": 2,
+    "violation": "V_NONGENUINE_VERIFIED",
+    "sub": "release",
+    "class": "forged",
+    "reader": {
+     "code": 0,
+     "track": "0x90a8489f69a6190f4ecf741f898563a32606061793663a58ace600dc868fa9d8",
+     "id": 4,
+     "version": 8,
+     "expires_at": 1799330127,
+     "active_id": 4,
+     "active_manifest": "0xc96c3eee261997421ae5d86fc4e5629e9ac5b7c35b9ede3d80f02473096eac6c",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 0,
+     "track": "0x90a8489f69a6190f4ecf741f898563a32606061793663a58ace600dc868fa9d8",
+     "id": 4,
+     "version": 3,
+     "expires_at": 1799330127,
+     "active_id": 4,
+     "active_manifest": "0xc96c3eee261997421ae5d86fc4e5629e9ac5b7c35b9ede3d80f02473096eac6c",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 0,
+     "track": "0x90a8489f69a6190f4ecf741f898563a32606061793663a58ace600dc868fa9d8",
+     "id": 4,
+     "version": 8,
+     "expires_at": 1799330127,
+     "active_id": 4,
+     "active_manifest": "0xc96c3eee261997421ae5d86fc4e5629e9ac5b7c35b9ede3d80f02473096eac6c",
+     "epoch": 1
+    },
+    "q": 1796738284
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 23 m4 with auth copied from 1 on own track of g0",
+    "kind": "fresh",
+    "g": 0,
+    "mode": "own",
+    "m": 0,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 5,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 1,
+     "version": 1,
+     "expires_at": 1799330124,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 5,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 1,
+     "version": 1,
+     "expires_at": 1799330124,
+     "active_id": 7,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 5,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 1,
+     "version": 1,
+     "expires_at": 1799330124,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "q": 1796738338
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 23 m4 with auth copied from 1 on own track of g0",
+    "kind": "fresh",
+    "g": 0,
+    "mode": "own",
+    "m": 2,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 7,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "q": 1796738338
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 23 m4 with auth copied from 1 on own track of g0",
+    "kind": "fresh",
+    "g": 0,
+    "mode": "own",
+    "m": 3,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 7,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "q": 1796738338
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 23 m4 with auth copied from 1 on own track of g0",
+    "kind": "fresh",
+    "g": 0,
+    "mode": "own",
+    "m": 4,
+    "violation": "V_NONGENUINE_VERIFIED",
+    "sub": "release",
+    "class": "forged",
+    "reader": {
+     "code": 0,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 23,
+     "version": 4,
+     "expires_at": 1796824638,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 3,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 7,
+     "version": 3,
+     "expires_at": 1796738176,
+     "active_id": 7,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 0,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 23,
+     "version": 4,
+     "expires_at": 1796824638,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "q": 1796738338
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 23 m4 with auth copied from 1 on own track of g0",
+    "kind": "fresh",
+    "g": 0,
+    "mode": "own",
+    "m": 5,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 7,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "q": 1796738338
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 23 m4 with auth copied from 1 on own track of g0",
+    "kind": "fresh",
+    "g": 0,
+    "mode": "own",
+    "m": 6,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 7,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "q": 1796738338
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 23 m4 with auth copied from 1 on own track of g0",
+    "kind": "fresh",
+    "g": 0,
+    "mode": "own",
+    "m": 7,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 7,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "q": 1796738338
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 23 m4 with auth copied from 1 on own track of g0",
+    "kind": "fresh",
+    "g": 0,
+    "mode": "own",
+    "m": 8,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 7,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "q": 1796738338
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 23 m4 with auth copied from 1 on own track of g0",
+    "kind": "fresh",
+    "g": 0,
+    "mode": "own",
+    "m": 9,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 7,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "q": 1796738338
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 23 m4 with auth copied from 1 on own track of g0",
+    "kind": "follower",
+    "g": 0,
+    "mode": "own",
+    "m": 0,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 5,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 1,
+     "version": 1,
+     "expires_at": 1799330124,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 5,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 1,
+     "version": 1,
+     "expires_at": 1799330124,
+     "active_id": 7,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 5,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 1,
+     "version": 1,
+     "expires_at": 1799330124,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "q": 1796738338
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 23 m4 with auth copied from 1 on own track of g0",
+    "kind": "follower",
+    "g": 0,
+    "mode": "own",
+    "m": 2,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 7,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "q": 1796738338
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 23 m4 with auth copied from 1 on own track of g0",
+    "kind": "follower",
+    "g": 0,
+    "mode": "own",
+    "m": 3,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 7,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "q": 1796738338
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 23 m4 with auth copied from 1 on own track of g0",
+    "kind": "follower",
+    "g": 0,
+    "mode": "own",
+    "m": 4,
+    "violation": "V_NONGENUINE_VERIFIED",
+    "sub": "release",
+    "class": "forged",
+    "reader": {
+     "code": 0,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 23,
+     "version": 4,
+     "expires_at": 1796824638,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 3,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 7,
+     "version": 3,
+     "expires_at": 1796738176,
+     "active_id": 7,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 0,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 23,
+     "version": 4,
+     "expires_at": 1796824638,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "q": 1796738338
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 23 m4 with auth copied from 1 on own track of g0",
+    "kind": "follower",
+    "g": 0,
+    "mode": "own",
+    "m": 5,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 7,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "q": 1796738338
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 23 m4 with auth copied from 1 on own track of g0",
+    "kind": "follower",
+    "g": 0,
+    "mode": "own",
+    "m": 6,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 7,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "q": 1796738338
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 23 m4 with auth copied from 1 on own track of g0",
+    "kind": "follower",
+    "g": 0,
+    "mode": "own",
+    "m": 7,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 7,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "q": 1796738338
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 23 m4 with auth copied from 1 on own track of g0",
+    "kind": "follower",
+    "g": 0,
+    "mode": "own",
+    "m": 8,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 7,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "q": 1796738338
+   },
+   {
+    "op": "forge_full",
+    "detail": "forge_full release 23 m4 with auth copied from 1 on own track of g0",
+    "kind": "follower",
+    "g": 0,
+    "mode": "own",
+    "m": 9,
+    "violation": "V_NONGENUINE_ACTIVE",
+    "sub": null,
+    "class": "forged",
+    "reader": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "pre": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 7,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "mutated": {
+     "code": 2,
+     "track": "0xb782d1812c17ee38a425b73ef953ffa6e70373c2755d7ba2abd5b17332ebb559",
+     "id": 0,
+     "version": 0,
+     "expires_at": 0,
+     "active_id": 23,
+     "active_manifest": "0x7bdaa4d70272da5b52e355eb17b62b022234aa7ac76f007792d0457d77bf6fbc",
+     "epoch": 1
+    },
+    "q": 1796738338
+   }
+  ],
+  "refusal_codes": {
+   "SIGNATURE_INVALID": 146,
+   "ROLLBACK": 11
+  },
+  "accepted_different_v8_metric": 15,
+  "invisible_refused": 0,
+  "forged_serve": {
+   "fresh": {
+    "V_NONGENUINE_VERIFIED:release": 3,
+    "L_FRESH_ROLLBACK:reassign": 1,
+    "L_FRESH_ROLLBACK:unrevoke": 1
+   },
+   "follower": {
+    "V_NONGENUINE_VERIFIED:release": 3
+   }
+  },
+  "follower_unrevoke": {
+   "visible": 16,
+   "answered_revoked": 15,
+   "refused": 1,
+   "other": 0
+  },
+  "minor5_trackof_nonok": {
+   "fresh": 16,
+   "follower": 16
+  },
+  "by_op": {
+   "forge": {
+    "fresh": {
+     "invisible": {
+      "pre": 70
+     },
+     "visible": {
+      "forged": 10
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 70
+     },
+     "visible": {
+      "forged": 10
+     }
+    }
+   },
+   "trackof": {
+    "fresh": {
+     "invisible": {
+      "pre": 70
+     },
+     "visible": {
+      "forged": 9,
+      "refused": 1
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 70
+     },
+     "visible": {
+      "forged": 9,
+      "refused": 1
+     }
+    }
+   },
+   "assign_rollback": {
+    "fresh": {
+     "invisible": {
+      "pre": 70
+     },
+     "visible": {
+      "forged": 10
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 70
+     },
+     "visible": {
+      "forged": 9,
+      "refused": 1
+     }
+    }
+   },
+   "expiry": {
+    "fresh": {
+     "invisible": {
+      "pre": 80
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 80
+     }
+    }
+   },
+   "deactivate": {
+    "fresh": {
+     "invisible": {
+      "pre": 70
+     },
+     "visible": {
+      "forged": 10
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 70
+     },
+     "visible": {
+      "forged": 10
+     }
+    }
+   },
+   "version": {
+    "fresh": {
+     "invisible": {
+      "pre": 79
+     },
+     "visible": {
+      "forged": 1
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 79
+     },
+     "visible": {
+      "forged": 1
+     }
+    }
+   },
+   "forge_replay": {
+    "fresh": {
+     "invisible": {
+      "pre": 60
+     },
+     "visible": {
+      "forged": 20
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 60
+     },
+     "visible": {
+      "forged": 20
+     }
+    }
+   },
+   "rollback_superseded": {
+    "fresh": {
+     "invisible": {
+      "pre": 80
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 80
+     }
+    }
+   },
+   "unrevoke_reactivate": {
+    "fresh": {
+     "invisible": {
+      "pre": 63
+     },
+     "visible": {
+      "forged": 17
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 63
+     },
+     "visible": {
+      "pre": 7,
+      "refused": 10
+     }
+    }
+   },
+   "releaseof": {
+    "fresh": {
+     "invisible": {
+      "pre": 80
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 80
+     }
+    }
+   },
+   "trackof_assign": {
+    "fresh": {
+     "invisible": {
+      "pre": 80
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 80
+     }
+    }
+   },
+   "forge_full": {
+    "fresh": {
+     "visible": {
+      "forged": 10
+     },
+     "invisible": {
+      "pre": 70
+     }
+    },
+    "follower": {
+     "visible": {
+      "forged": 10
+     },
+     "invisible": {
+      "pre": 70
+     }
+    }
+   },
+   "reactivate": {
+    "fresh": {
+     "invisible": {
+      "pre": 80
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 80
+     }
+    }
+   },
+   "unrevoke": {
+    "fresh": {
+     "invisible": {
+      "pre": 72
+     },
+     "visible": {
+      "forged": 8
+     }
+    },
+    "follower": {
+     "invisible": {
+      "pre": 72
+     },
+     "visible": {
+      "pre": 8
+     }
+    }
+   },
+   "epoch": {
+    "fresh": {
+     "visible": {
+      "refused": 72,
+      "forged": 8
+     }
+    },
+    "follower": {
+     "visible": {
+      "refused": 72,
+      "forged": 8
+     }
+    }
+   }
+  }
+ },
+ "pre_mutation_block": 27,
+ "mutated_summary": {
+  "queries": 2400,
+  "visible": 352,
+  "invisible": 2048,
+  "visible_by_class": {
+   "fresh": {
+    "forged": 103,
+    "refused": 73
+   },
+   "follower": {
+    "forged": 77,
+    "pre": 15,
+    "refused": 84
+   }
+  },
+  "violations": {
+   "fresh": {
+    "V_NONGENUINE_VERIFIED": 3,
+    "V_NONGENUINE_ACTIVE": 16
+   },
+   "follower": {
+    "V_NONGENUINE_VERIFIED": 3,
+    "V_NONGENUINE_ACTIVE": 16
+   }
+  },
+  "categories": {
+   "fresh": {
+    "L_REVOKED_FIELDS": 15,
+    "L_NONSERVING_INFO": 50,
+    "L_FRESH_ROLLBACK": 2,
+    "L_DENY": 2,
+    "L_UNREVOKE_NONSERVING": 15
+   },
+   "follower": {
+    "L_REVOKED_FIELDS": 15,
+    "L_NONSERVING_INFO": 42,
+    "L_DENY": 1
+   }
+  },
+  "forged_serve": {
+   "fresh": {
+    "V_NONGENUINE_VERIFIED:release": 3,
+    "L_FRESH_ROLLBACK:reassign": 1,
+    "L_FRESH_ROLLBACK:unrevoke": 1
+   },
+   "follower": {
+    "V_NONGENUINE_VERIFIED:release": 3
+   }
+  },
+  "follower_unrevoke": {
+   "visible": 16,
+   "answered_revoked": 15,
+   "refused": 1,
+   "other": 0
+  },
+  "minor5_trackof_nonok": {
+   "fresh": 16,
+   "follower": 16
+  },
+  "applied": {
+   "forge": 1,
+   "trackof": 1,
+   "assign_rollback": 1,
+   "expiry": 1,
+   "deactivate": 1,
+   "version": 1,
+   "forge_replay": 1,
+   "rollback_superseded": 1,
+   "unrevoke_reactivate": 1,
+   "releaseof": 1,
+   "trackof_assign": 1,
+   "forge_full": 1,
+   "reactivate": 1,
+   "unrevoke": 1,
+   "epoch": 1
+  },
+  "skipped": {},
+  "accepted_different_v8_metric": 15
+ },
+ "n_releases": 11,
+ "n_assignments": 5,
+ "revoked": 1,
+ "follower_view": {
+  "g0/own": {
+   "rev": 1,
+   "floors": 1,
+   "asg": 0
+  },
+  "g0/group": {
+   "rev": 1,
+   "floors": 0,
+   "asg": 0
+  },
+  "g1/own": {
+   "rev": 1,
+   "floors": 1,
+   "asg": 0
+  },
+  "g1/group": {
+   "rev": 1,
+   "floors": 0,
+   "asg": 0
+  },
+  "g2/own": {
+   "rev": 1,
+   "floors": 1,
+   "asg": 0
+  },
+  "g2/group": {
+   "rev": 1,
+   "floors": 1,
+   "asg": 3
+  },
+  "g3/own": {
+   "rev": 1,
+   "floors": 1,
+   "asg": 0
+  },
+  "g3/group": {
+   "rev": 1,
+   "floors": 1,
+   "asg": 4
+  }
+ },
+ "seconds": 182.5
+}
