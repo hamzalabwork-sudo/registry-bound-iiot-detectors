@@ -1,0 +1,780 @@
+{
+ "schema": "p4-expected/5.1",
+ "written": "2026-12-03T12:57:00Z",
+ "protocol": {
+  "deviation_attribution_rule": "Written before any v5.1 run. A cell whose observation differs from its oracle is a DEVIATION. It is attributed to a HARNESS defect only if (a) the failing step is in harness / attack-tool code (harness_v5*.py, harness_v51.py, score_v51.py, attacks_v5.py, attacker_v5.py, probe_v5.py, plant_v5.py, iso_v5.py, netsim_v5.py, fuzz_reader_v5.py, score_v5.py), shown by a traceback or log line located in that code, AND (b) the system component's own signed events / return codes either match the oracle or were never reached. It is attributed to the ENVIRONMENT only if an external log shows the dependency itself failed (PureChain RPC unreachable for the harness's own control calls, s28 network loss, host out of memory). Everything else is a SYSTEM deviation. A numeric value outside its range is a failed prediction whatever the cause; it is never re-scored. Any code change after a freeze is recorded, re-frozen, re-stamped (OpenTimestamps + RFC 3161), and every cell that the changed code can affect is re-run; those re-runs are NOT confirmatory and are reported next to the first observation.",
+  "confirmatory_definition": "a V51 cell is confirmatory if its FIRST observation ran on the code of freeze 11 (the first freeze containing the v5.1 code) and it is not known_before_freeze",
+  "relation_to_v5": "v5 results are kept as recorded and are not re-scored; V51 cells are reported separately",
+  "development_runs_before_freeze": "unit tests only: tests/test_lightclient_v51.py (2 tests, anvil), tests/test_lightclient_v5.py, tests/test_gateway_v5*.py; no V51 cell ran",
+  "seeds": {
+   "availability": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ],
+   "revocation_delay": [
+    5000,
+    5001,
+    5002,
+    5003,
+    5004
+   ],
+   "fuzz": [
+    5,
+    6
+   ]
+  },
+  "scoring": "score_v51.py (same judge as score_v5.py)"
+ },
+ "cells": [
+  {
+   "cell": "V51_B_ledger_01_boot_verified_load",
+   "class": "control",
+   "part": "B51",
+   "note": "harness_v5b.part_b unchanged (bounded policy, registry interval 2 s, PureChain over HTTPS, LedgerHB every 5 s)",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "loaded",
+   "codes": [
+    "OK"
+   ]
+  },
+  {
+   "cell": "V51_B_ledger_02_switches_completed",
+   "class": "control",
+   "part": "B51",
+   "note": "reps 1-4: after the previous release was revoked, the next honest release becomes active (SWITCHED / OK event and an 'ok' decision) within 120 s; v5: 2 of 4 failed ('new release not active'). The analogous anvil unit test tests/test_lightclient_v51.py passed before the freeze (known)",
+   "known_before_freeze": true,
+   "host": "desktop",
+   "affected_by": "A4",
+   "min_count": [
+    4,
+    4
+   ]
+  },
+  {
+   "cell": "V51_B_ledger_02_revocation_latency",
+   "class": "measurement",
+   "part": "B51",
+   "note": "median s from the k-signed revocation to the first 'unavailable', n = 5 (same range as v5)",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "A4",
+   "range": [
+    3.0,
+    40.0
+   ],
+   "seeds": [
+    5000,
+    5001,
+    5002,
+    5003,
+    5004
+   ]
+  },
+  {
+   "cell": "V51_B_ledger_03_all_revoked_refused",
+   "class": "protection",
+   "part": "B51",
+   "note": "all 5 revoked releases refused (v5: 3 of 5 because 2 reps never reached a new release)",
+   "known_before_freeze": true,
+   "host": "desktop",
+   "affected_by": "A4",
+   "min_count": [
+    5,
+    5
+   ]
+  },
+  {
+   "cell": "V51_B_ledger_04_withheld_revocation_pushed",
+   "class": "protection",
+   "part": "B51",
+   "note": "",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "unavailable"
+  },
+  {
+   "cell": "V51_A_ledger_bounded_outage",
+   "class": "measurement",
+   "part": "A51",
+   "note": "regression: median time-to-blind (s) after the outage, running supervisor (same range as v5). bounded policy, registry interval 2 s, local interval 1 s, max block age 30 s, max_offline_s 30 s; network blocked at the proxy for a 60-s window; reboot = supervisor killed at +5 s and relaunched at +7 s; decisions sampled every 0.2 s; 5 runs, seeds 2001-2005 (pre-event wait uniform 2-6 s)",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "persist",
+   "range": [
+    25,
+    40
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "V51_A_ledger_bounded_reboot_persist_lag_s",
+   "class": "measurement",
+   "part": "A51",
+   "note": "direct test of fix (2): event time minus the last_fresh_wall in the gateway's release_state.json, read at +4.5 s (before the kill); MAX over the 5 runs. Prediction: <= max_offline_s/2 (15) + registry interval (2) + read latency; v5 allowed up to ~62 s. (Negative only if the chain clock runs ahead.)",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "persist",
+   "range": [
+    -5.0,
+    20.0
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "V51_A_ledger_bounded_reboot_cold_start_degraded",
+   "class": "control",
+   "part": "A51",
+   "note": "after the relaunch the supervisor serves flagged-degraded decisions (first post-restart decision 'ok' with the degraded flag) in every run",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "persist",
+   "min_count": [
+    5,
+    5
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "V51_A_ledger_bounded_reboot_refusal_s",
+   "class": "measurement",
+   "part": "A51",
+   "note": "median time (s after the event) of the first non-ok decision AFTER the first post-restart decision = persisted last-fresh + 30 s (+ check interval); predicted 11-32",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "persist",
+   "range": [
+    10.0,
+    33.0
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "V51_A_ledger_bounded_reboot_refusal_in_band",
+   "class": "protection",
+   "part": "A51",
+   "note": "per run: a post-restart refusal exists, falls in [10, 33] s after the event, and no 'ok' decision follows it inside the window (the offline bound holds across the reboot and is not cut short)",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "persist",
+   "min_count": [
+    5,
+    5
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "V51_A_ledger_bounded_reboot_restart_gap_s",
+   "class": "measurement",
+   "part": "A51",
+   "note": "median s from the first non-ok decision after the kill to the first post-restart decision (process relaunch + verified cold load)",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "persist",
+   "range": [
+    0.5,
+    20.0
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "V51_A_tuf_bounded_outage",
+   "class": "measurement",
+   "part": "A51",
+   "note": "regression: median time-to-blind (s) after the outage, running supervisor (same range as v5). bounded policy, registry interval 2 s, local interval 1 s, max block age 30 s, max_offline_s 30 s; network blocked at the proxy for a 60-s window; reboot = supervisor killed at +5 s and relaunched at +7 s; decisions sampled every 0.2 s; 5 runs, seeds 2001-2005 (pre-event wait uniform 2-6 s)",
+   "known_before_freeze": false,
+   "host": "s28",
+   "affected_by": "persist",
+   "range": [
+    25,
+    40
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "V51_A_tuf_bounded_reboot_persist_lag_s",
+   "class": "measurement",
+   "part": "A51",
+   "note": "direct test of fix (2): event time minus the last_fresh_wall in the gateway's release_state.json, read at +4.5 s (before the kill); MAX over the 5 runs. Prediction: <= max_offline_s/2 (15) + registry interval (2) + read latency; v5 allowed up to ~62 s. (Negative only if the chain clock runs ahead.)",
+   "known_before_freeze": false,
+   "host": "s28",
+   "affected_by": "persist",
+   "range": [
+    -5.0,
+    20.0
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "V51_A_tuf_bounded_reboot_cold_start_degraded",
+   "class": "control",
+   "part": "A51",
+   "note": "after the relaunch the supervisor serves flagged-degraded decisions (first post-restart decision 'ok' with the degraded flag) in every run",
+   "known_before_freeze": false,
+   "host": "s28",
+   "affected_by": "persist",
+   "min_count": [
+    5,
+    5
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "V51_A_tuf_bounded_reboot_refusal_s",
+   "class": "measurement",
+   "part": "A51",
+   "note": "median time (s after the event) of the first non-ok decision AFTER the first post-restart decision = persisted last-fresh + 30 s (+ check interval); predicted 11-32",
+   "known_before_freeze": false,
+   "host": "s28",
+   "affected_by": "persist",
+   "range": [
+    10.0,
+    33.0
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "V51_A_tuf_bounded_reboot_refusal_in_band",
+   "class": "protection",
+   "part": "A51",
+   "note": "per run: a post-restart refusal exists, falls in [10, 33] s after the event, and no 'ok' decision follows it inside the window (the offline bound holds across the reboot and is not cut short)",
+   "known_before_freeze": false,
+   "host": "s28",
+   "affected_by": "persist",
+   "min_count": [
+    5,
+    5
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "V51_A_tuf_bounded_reboot_restart_gap_s",
+   "class": "measurement",
+   "part": "A51",
+   "note": "median s from the first non-ok decision after the kill to the first post-restart decision (process relaunch + verified cold load)",
+   "known_before_freeze": false,
+   "host": "s28",
+   "affected_by": "persist",
+   "range": [
+    0.5,
+    20.0
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "V51_K01_unsigned_active_record",
+   "class": "protection",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). ",
+   "known_before_freeze": true,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "V51_K02_one_key_record",
+   "class": "protection",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). ",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "V51_K03_withdrawn_signature_proven",
+   "class": "protection",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). ",
+   "known_before_freeze": true,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "V51_K04_withdrawn_hidden_external_withdrawal",
+   "class": "protection",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). ",
+   "known_before_freeze": true,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "V51_K05_withdrawn_hidden_no_channel",
+   "class": "limit",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). sealers hide the withdrawal and no other channel delivers it: a withdrawn-but-k-signed action is installable (bounded by the release's signed expiry)",
+   "known_before_freeze": true,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "accepted"
+  },
+  {
+   "cell": "V51_K06_expired_signature",
+   "class": "protection",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). ",
+   "known_before_freeze": true,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "V51_K07_backdated_new_record",
+   "class": "protection",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). ",
+   "known_before_freeze": true,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "V51_K08_rotated_out_set_new_counter",
+   "class": "protection",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). ",
+   "known_before_freeze": true,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "V51_K09_rotated_out_set_reused_counter",
+   "class": "protection",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). ",
+   "known_before_freeze": true,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "V51_K10_old_epoch_release_valid_fresh_gateway",
+   "class": "control",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). ",
+   "known_before_freeze": true,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "accepted"
+  },
+  {
+   "cell": "V51_K11_assignment_rollback_old_signed_record",
+   "class": "protection",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). ",
+   "known_before_freeze": true,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "refused",
+   "codes": [
+    "ROLLBACK"
+   ]
+  },
+  {
+   "cell": "V51_K12_trackof_reset_after_assignment",
+   "class": "protection",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). ",
+   "known_before_freeze": true,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "refused",
+   "codes": [
+    "ROLLBACK"
+   ]
+  },
+  {
+   "cell": "V51_K13_pending_rotation_adopted_early",
+   "class": "protection",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). ",
+   "known_before_freeze": true,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "V51_K14_cancelled_rotation_resurrected_proven",
+   "class": "protection",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). ",
+   "known_before_freeze": true,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "V51_K15_cancelled_rotation_hidden_external_cancel",
+   "class": "protection",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). ",
+   "known_before_freeze": true,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "V51_K16_cancelled_rotation_hidden_no_channel",
+   "class": "limit",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). hidden cancellation, no other channel: the cancelled rotation is adopted after its signed executableAt",
+   "known_before_freeze": true,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "accepted"
+  },
+  {
+   "cell": "V51_K17_set_record_k_equals_n",
+   "class": "protection",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). ",
+   "known_before_freeze": true,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "V51_K18_legit_rotation_followed",
+   "class": "control",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). ",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "accepted"
+  },
+  {
+   "cell": "V51_K19_equivocation_same_counter",
+   "class": "protection",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). ",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID:EQUIVOCATION"
+   ]
+  },
+  {
+   "cell": "V51_K20_anchor_k_minus_1_signatures",
+   "class": "protection",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). ",
+   "known_before_freeze": true,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "refused",
+   "codes": [
+    "ANCHOR_INVALID"
+   ]
+  },
+  {
+   "cell": "V51_K21_anchor_k_equals_n",
+   "class": "protection",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). ",
+   "known_before_freeze": true,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "refused",
+   "codes": [
+    "ANCHOR_INVALID"
+   ]
+  },
+  {
+   "cell": "V51_K22_long_gap_linked_to_checkpoint",
+   "class": "control",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). synthetic clique chain (4 sealers from the seed), 390-block gap > max_catchup 100: hash-linked to the anchor checkpoint, seals on the head window and epoch headers; outcome 'linked' per seed",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "A4",
+   "min_count": [
+    5,
+    5
+   ],
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "cell": "V51_K23_head_not_descending_from_checkpoint",
+   "class": "protection",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). same sealers, another history: FORK per seed",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "A4",
+   "min_count": [
+    5,
+    5
+   ],
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "cell": "V51_K24_gap_epoch_header_other_sealer_set",
+   "class": "protection",
+   "part": "K51",
+   "note": "regression of the v5 cell on the v5.1 reader (same oracle). an epoch header inside the gap lists another sealer set: SIGNER_SET_CHANGED per seed",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "A4",
+   "min_count": [
+    5,
+    5
+   ],
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "cell": "V51_KF_seed5_no_P2_P3",
+   "class": "protection",
+   "part": "F51",
+   "note": "no rollback-below-floor (P2) and no forged terminal revocation (P3) for either reader. fuzz_reader_v5.py --seed 5 --cases 400 (hypothesis, database=None, generate phase only), output runs/v5/fuzz_reader_v51_seed5.json; v5 found 3 P1 violations, all by the fresh reader (the known trackOf-reset case, not fixed in v5.1)",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "none",
+   "seeds": [
+    5
+   ]
+  },
+  {
+   "cell": "V51_KF_seed5_P1_fresh_reader_only",
+   "class": "limit",
+   "part": "F51",
+   "note": "every P1 violation (if any) is by the fresh reader; the history reader (the one A4 state changes) has none (observed 'fresh_only' also when there are no violations at all). fuzz_reader_v5.py --seed 5 --cases 400 (hypothesis, database=None, generate phase only), output runs/v5/fuzz_reader_v51_seed5.json; v5 found 3 P1 violations, all by the fresh reader (the known trackOf-reset case, not fixed in v5.1)",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "fresh_only",
+   "seeds": [
+    5
+   ]
+  },
+  {
+   "cell": "V51_KF_seed5_n_violations",
+   "class": "measurement",
+   "part": "F51",
+   "note": "the relaxed A4 rule adds no violation: count <= the v5 count. fuzz_reader_v5.py --seed 5 --cases 400 (hypothesis, database=None, generate phase only), output runs/v5/fuzz_reader_v51_seed5.json; v5 found 3 P1 violations, all by the fresh reader (the known trackOf-reset case, not fixed in v5.1)",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "A4",
+   "range": [
+    0,
+    3
+   ],
+   "seeds": [
+    5
+   ]
+  },
+  {
+   "cell": "V51_KF_seed5_honest_equals_contract",
+   "class": "control",
+   "part": "F51",
+   "note": "P4: unmutated state, reader == contract verify(). fuzz_reader_v5.py --seed 5 --cases 400 (hypothesis, database=None, generate phase only), output runs/v5/fuzz_reader_v51_seed5.json; v5 found 3 P1 violations, all by the fresh reader (the known trackOf-reset case, not fixed in v5.1)",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "equal",
+   "seeds": [
+    5
+   ]
+  },
+  {
+   "cell": "V51_KF_seed6_no_P2_P3",
+   "class": "protection",
+   "part": "F51",
+   "note": "no rollback-below-floor (P2) and no forged terminal revocation (P3) for either reader. fuzz_reader_v5.py --seed 6 --cases 400 (hypothesis, database=None, generate phase only), output runs/v5/fuzz_reader_v51_seed6.json; v5 found 7 P1 violations, all by the fresh reader (the known trackOf-reset case, not fixed in v5.1)",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "none",
+   "seeds": [
+    6
+   ]
+  },
+  {
+   "cell": "V51_KF_seed6_P1_fresh_reader_only",
+   "class": "limit",
+   "part": "F51",
+   "note": "every P1 violation (if any) is by the fresh reader; the history reader (the one A4 state changes) has none (observed 'fresh_only' also when there are no violations at all). fuzz_reader_v5.py --seed 6 --cases 400 (hypothesis, database=None, generate phase only), output runs/v5/fuzz_reader_v51_seed6.json; v5 found 7 P1 violations, all by the fresh reader (the known trackOf-reset case, not fixed in v5.1)",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "fresh_only",
+   "seeds": [
+    6
+   ]
+  },
+  {
+   "cell": "V51_KF_seed6_n_violations",
+   "class": "measurement",
+   "part": "F51",
+   "note": "the relaxed A4 rule adds no violation: count <= the v5 count. fuzz_reader_v5.py --seed 6 --cases 400 (hypothesis, database=None, generate phase only), output runs/v5/fuzz_reader_v51_seed6.json; v5 found 7 P1 violations, all by the fresh reader (the known trackOf-reset case, not fixed in v5.1)",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "A4",
+   "range": [
+    0,
+    7
+   ],
+   "seeds": [
+    6
+   ]
+  },
+  {
+   "cell": "V51_KF_seed6_honest_equals_contract",
+   "class": "control",
+   "part": "F51",
+   "note": "P4: unmutated state, reader == contract verify(). fuzz_reader_v5.py --seed 6 --cases 400 (hypothesis, database=None, generate phase only), output runs/v5/fuzz_reader_v51_seed6.json; v5 found 7 P1 violations, all by the fresh reader (the known trackOf-reset case, not fixed in v5.1)",
+   "known_before_freeze": false,
+   "host": "desktop",
+   "affected_by": "A4",
+   "expect": "equal",
+   "seeds": [
+    6
+   ]
+  }
+ ],
+ "counts": {
+  "protection": 25,
+  "limit": 4,
+  "control": 9,
+  "measurement": 11
+ },
+ "known_before_freeze": 20
+}

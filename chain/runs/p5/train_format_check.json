@@ -1,0 +1,872 @@
+{
+ "development_run": true,
+ "started": "2026-12-02 01:10:27",
+ "artefacts": {
+  "sample(cnn, untrained)": [
+   {
+    "check": "load registered artefact",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true,
+    "load_ms": {
+     "manifest_hash": {
+      "n": 20,
+      "mean": 0.37,
+      "median": 0.347,
+      "p95": 0.481,
+      "min": 0.298,
+      "max": 0.564
+     },
+     "registry_rpc": {
+      "n": 20,
+      "mean": 5.891,
+      "median": 5.568,
+      "p95": 7.39,
+      "min": 5.205,
+      "max": 7.903
+     },
+     "file_hashes": {
+      "n": 20,
+      "mean": 0.502,
+      "median": 0.476,
+      "p95": 0.616,
+      "min": 0.424,
+      "max": 0.693
+     },
+     "deserialize": {
+      "n": 20,
+      "mean": 1.91,
+      "median": 1.664,
+      "p95": 2.617,
+      "min": 1.526,
+      "max": 4.044
+     },
+     "weights_hash": {
+      "n": 20,
+      "mean": 0.371,
+      "median": 0.35,
+      "p95": 0.506,
+      "min": 0.326,
+      "max": 0.6
+     },
+     "total": {
+      "n": 20,
+      "mean": 9.317,
+      "median": 9.0,
+      "p95": 10.913,
+      "min": 8.249,
+      "max": 11.133
+     }
+    },
+    "alarm_rate_on_sample": 0.005
+   },
+   {
+    "check": "re-verify untouched",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true,
+    "reverify_ms": {
+     "memory_hashes": {
+      "n": 20,
+      "mean": 0.654,
+      "median": 0.613,
+      "p95": 0.903,
+      "min": 0.468,
+      "max": 1.025
+     },
+     "registry_rpc": {
+      "n": 20,
+      "mean": 6.456,
+      "median": 6.444,
+      "p95": 8.879,
+      "min": 5.024,
+      "max": 9.003
+     },
+     "total": {
+      "n": 20,
+      "mean": 7.114,
+      "median": 7.094,
+      "p95": 9.905,
+      "min": 5.521,
+      "max": 9.909
+     }
+    }
+   },
+   {
+    "check": "tau changed in memory",
+    "expected": "THRESHOLD_MISMATCH",
+    "observed": "THRESHOLD_MISMATCH",
+    "pass": true
+   },
+   {
+    "check": "weights perturbed in memory",
+    "expected": "WEIGHTS_MEMORY_TAMPERED",
+    "observed": "WEIGHTS_MEMORY_TAMPERED",
+    "pass": true
+   },
+   {
+    "check": "preprocessing mean_t changed in memory",
+    "expected": "PREPROC_MEMORY_TAMPERED",
+    "observed": "PREPROC_MEMORY_TAMPERED",
+    "pass": true
+   },
+   {
+    "check": "keep_last_verified restores the snapshot",
+    "expected": "restored_last_verified",
+    "observed": "restored_last_verified",
+    "pass": true
+   },
+   {
+    "check": "restored detector verifies",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true
+   },
+   {
+    "check": "weights file byte flipped on disk",
+    "expected": "FILE_HASH_MISMATCH",
+    "observed": "FILE_HASH_MISMATCH",
+    "pass": true
+   }
+  ],
+  "train:cic2025/binary": [
+   {
+    "check": "load registered artefact",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true,
+    "load_ms": {
+     "manifest_hash": {
+      "n": 20,
+      "mean": 0.395,
+      "median": 0.363,
+      "p95": 0.503,
+      "min": 0.322,
+      "max": 0.794
+     },
+     "registry_rpc": {
+      "n": 20,
+      "mean": 5.762,
+      "median": 5.469,
+      "p95": 6.837,
+      "min": 5.065,
+      "max": 7.443
+     },
+     "file_hashes": {
+      "n": 20,
+      "mean": 0.913,
+      "median": 0.883,
+      "p95": 1.109,
+      "min": 0.793,
+      "max": 1.163
+     },
+     "deserialize": {
+      "n": 20,
+      "mean": 2.801,
+      "median": 2.544,
+      "p95": 4.219,
+      "min": 2.324,
+      "max": 4.697
+     },
+     "weights_hash": {
+      "n": 20,
+      "mean": 0.785,
+      "median": 0.739,
+      "p95": 0.945,
+      "min": 0.684,
+      "max": 1.095
+     },
+     "total": {
+      "n": 20,
+      "mean": 11.012,
+      "median": 10.701,
+      "p95": 12.681,
+      "min": 9.696,
+      "max": 15.289
+     }
+    }
+   },
+   {
+    "check": "re-verify untouched",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true,
+    "reverify_ms": {
+     "memory_hashes": {
+      "n": 20,
+      "mean": 1.369,
+      "median": 1.299,
+      "p95": 1.663,
+      "min": 1.231,
+      "max": 1.751
+     },
+     "registry_rpc": {
+      "n": 20,
+      "mean": 6.205,
+      "median": 5.882,
+      "p95": 7.571,
+      "min": 5.351,
+      "max": 8.284
+     },
+     "total": {
+      "n": 20,
+      "mean": 7.579,
+      "median": 7.164,
+      "p95": 9.307,
+      "min": 6.639,
+      "max": 9.609
+     }
+    }
+   },
+   {
+    "check": "tau changed in memory",
+    "expected": "THRESHOLD_MISMATCH",
+    "observed": "THRESHOLD_MISMATCH",
+    "pass": true
+   },
+   {
+    "check": "weights perturbed in memory",
+    "expected": "WEIGHTS_MEMORY_TAMPERED",
+    "observed": "WEIGHTS_MEMORY_TAMPERED",
+    "pass": true
+   },
+   {
+    "check": "preprocessing mean_t changed in memory",
+    "expected": "PREPROC_MEMORY_TAMPERED",
+    "observed": "PREPROC_MEMORY_TAMPERED",
+    "pass": true
+   },
+   {
+    "check": "keep_last_verified restores the snapshot",
+    "expected": "restored_last_verified",
+    "observed": "restored_last_verified",
+    "pass": true
+   },
+   {
+    "check": "restored detector verifies",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true
+   },
+   {
+    "check": "weights file byte flipped on disk",
+    "expected": "FILE_HASH_MISMATCH",
+    "observed": "FILE_HASH_MISMATCH",
+    "pass": true
+   }
+  ],
+  "train:cic2025/multiclass": [
+   {
+    "check": "load registered artefact",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true,
+    "load_ms": {
+     "manifest_hash": {
+      "n": 20,
+      "mean": 0.405,
+      "median": 0.396,
+      "p95": 0.461,
+      "min": 0.343,
+      "max": 0.578
+     },
+     "registry_rpc": {
+      "n": 20,
+      "mean": 5.719,
+      "median": 5.461,
+      "p95": 6.644,
+      "min": 4.96,
+      "max": 9.511
+     },
+     "file_hashes": {
+      "n": 20,
+      "mean": 3.371,
+      "median": 3.252,
+      "p95": 3.58,
+      "min": 3.034,
+      "max": 5.691
+     },
+     "deserialize": {
+      "n": 20,
+      "mean": 5.582,
+      "median": 5.356,
+      "p95": 6.742,
+      "min": 4.982,
+      "max": 6.749
+     },
+     "weights_hash": {
+      "n": 20,
+      "mean": 3.456,
+      "median": 3.443,
+      "p95": 3.676,
+      "min": 3.22,
+      "max": 3.738
+     },
+     "total": {
+      "n": 20,
+      "mean": 19.146,
+      "median": 18.786,
+      "p95": 20.694,
+      "min": 17.524,
+      "max": 25.599
+     }
+    }
+   },
+   {
+    "check": "re-verify untouched",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true,
+    "reverify_ms": {
+     "memory_hashes": {
+      "n": 20,
+      "mean": 4.017,
+      "median": 4.034,
+      "p95": 4.561,
+      "min": 3.694,
+      "max": 4.574
+     },
+     "registry_rpc": {
+      "n": 20,
+      "mean": 5.24,
+      "median": 5.017,
+      "p95": 6.966,
+      "min": 4.643,
+      "max": 7.24
+     },
+     "total": {
+      "n": 20,
+      "mean": 9.26,
+      "median": 8.988,
+      "p95": 11.543,
+      "min": 8.34,
+      "max": 11.806
+     }
+    }
+   },
+   {
+    "check": "weights perturbed in memory",
+    "expected": "WEIGHTS_MEMORY_TAMPERED",
+    "observed": "WEIGHTS_MEMORY_TAMPERED",
+    "pass": true
+   },
+   {
+    "check": "preprocessing mean_t changed in memory",
+    "expected": "PREPROC_MEMORY_TAMPERED",
+    "observed": "PREPROC_MEMORY_TAMPERED",
+    "pass": true
+   },
+   {
+    "check": "keep_last_verified restores the snapshot",
+    "expected": "restored_last_verified",
+    "observed": "restored_last_verified",
+    "pass": true
+   },
+   {
+    "check": "restored detector verifies",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true
+   },
+   {
+    "check": "weights file byte flipped on disk",
+    "expected": "FILE_HASH_MISMATCH",
+    "observed": "FILE_HASH_MISMATCH",
+    "pass": true
+   }
+  ],
+  "train:edge8/binary": [
+   {
+    "check": "load registered artefact",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true,
+    "load_ms": {
+     "manifest_hash": {
+      "n": 20,
+      "mean": 0.338,
+      "median": 0.327,
+      "p95": 0.425,
+      "min": 0.294,
+      "max": 0.454
+     },
+     "registry_rpc": {
+      "n": 20,
+      "mean": 5.251,
+      "median": 5.027,
+      "p95": 6.262,
+      "min": 4.739,
+      "max": 7.008
+     },
+     "file_hashes": {
+      "n": 20,
+      "mean": 0.682,
+      "median": 0.665,
+      "p95": 0.802,
+      "min": 0.606,
+      "max": 0.807
+     },
+     "deserialize": {
+      "n": 20,
+      "mean": 2.23,
+      "median": 2.049,
+      "p95": 2.84,
+      "min": 1.876,
+      "max": 3.461
+     },
+     "weights_hash": {
+      "n": 20,
+      "mean": 0.6,
+      "median": 0.574,
+      "p95": 0.701,
+      "min": 0.531,
+      "max": 0.744
+     },
+     "total": {
+      "n": 20,
+      "mean": 9.401,
+      "median": 8.897,
+      "p95": 11.163,
+      "min": 8.487,
+      "max": 11.714
+     }
+    }
+   },
+   {
+    "check": "re-verify untouched",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true,
+    "reverify_ms": {
+     "memory_hashes": {
+      "n": 20,
+      "mean": 1.093,
+      "median": 1.043,
+      "p95": 1.355,
+      "min": 0.805,
+      "max": 1.386
+     },
+     "registry_rpc": {
+      "n": 20,
+      "mean": 6.262,
+      "median": 6.366,
+      "p95": 7.613,
+      "min": 5.069,
+      "max": 8.115
+     },
+     "total": {
+      "n": 20,
+      "mean": 7.36,
+      "median": 7.557,
+      "p95": 9.001,
+      "min": 6.033,
+      "max": 9.412
+     }
+    }
+   },
+   {
+    "check": "tau changed in memory",
+    "expected": "THRESHOLD_MISMATCH",
+    "observed": "THRESHOLD_MISMATCH",
+    "pass": true
+   },
+   {
+    "check": "weights perturbed in memory",
+    "expected": "WEIGHTS_MEMORY_TAMPERED",
+    "observed": "WEIGHTS_MEMORY_TAMPERED",
+    "pass": true
+   },
+   {
+    "check": "preprocessing mean_t changed in memory",
+    "expected": "PREPROC_MEMORY_TAMPERED",
+    "observed": "PREPROC_MEMORY_TAMPERED",
+    "pass": true
+   },
+   {
+    "check": "keep_last_verified restores the snapshot",
+    "expected": "restored_last_verified",
+    "observed": "restored_last_verified",
+    "pass": true
+   },
+   {
+    "check": "restored detector verifies",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true
+   },
+   {
+    "check": "weights file byte flipped on disk",
+    "expected": "FILE_HASH_MISMATCH",
+    "observed": "FILE_HASH_MISMATCH",
+    "pass": true
+   }
+  ],
+  "train:edge8/multiclass": [
+   {
+    "check": "load registered artefact",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true,
+    "load_ms": {
+     "manifest_hash": {
+      "n": 20,
+      "mean": 0.363,
+      "median": 0.341,
+      "p95": 0.487,
+      "min": 0.294,
+      "max": 0.536
+     },
+     "registry_rpc": {
+      "n": 20,
+      "mean": 5.39,
+      "median": 5.256,
+      "p95": 6.72,
+      "min": 4.827,
+      "max": 7.168
+     },
+     "file_hashes": {
+      "n": 20,
+      "mean": 0.711,
+      "median": 0.718,
+      "p95": 0.807,
+      "min": 0.628,
+      "max": 0.819
+     },
+     "deserialize": {
+      "n": 20,
+      "mean": 2.279,
+      "median": 2.106,
+      "p95": 2.901,
+      "min": 1.913,
+      "max": 4.757
+     },
+     "weights_hash": {
+      "n": 20,
+      "mean": 0.598,
+      "median": 0.588,
+      "p95": 0.647,
+      "min": 0.557,
+      "max": 0.703
+     },
+     "total": {
+      "n": 20,
+      "mean": 9.643,
+      "median": 9.24,
+      "p95": 12.306,
+      "min": 8.722,
+      "max": 12.321
+     }
+    }
+   },
+   {
+    "check": "re-verify untouched",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true,
+    "reverify_ms": {
+     "memory_hashes": {
+      "n": 20,
+      "mean": 0.818,
+      "median": 0.806,
+      "p95": 0.909,
+      "min": 0.745,
+      "max": 1.028
+     },
+     "registry_rpc": {
+      "n": 20,
+      "mean": 4.921,
+      "median": 4.761,
+      "p95": 5.648,
+      "min": 4.552,
+      "max": 6.222
+     },
+     "total": {
+      "n": 20,
+      "mean": 5.742,
+      "median": 5.585,
+      "p95": 6.496,
+      "min": 5.36,
+      "max": 7.254
+     }
+    }
+   },
+   {
+    "check": "weights perturbed in memory",
+    "expected": "WEIGHTS_MEMORY_TAMPERED",
+    "observed": "WEIGHTS_MEMORY_TAMPERED",
+    "pass": true
+   },
+   {
+    "check": "preprocessing mean_t changed in memory",
+    "expected": "PREPROC_MEMORY_TAMPERED",
+    "observed": "PREPROC_MEMORY_TAMPERED",
+    "pass": true
+   },
+   {
+    "check": "keep_last_verified restores the snapshot",
+    "expected": "restored_last_verified",
+    "observed": "restored_last_verified",
+    "pass": true
+   },
+   {
+    "check": "restored detector verifies",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true
+   },
+   {
+    "check": "weights file byte flipped on disk",
+    "expected": "FILE_HASH_MISMATCH",
+    "observed": "FILE_HASH_MISMATCH",
+    "pass": true
+   }
+  ],
+  "train:xiiotid/binary": [
+   {
+    "check": "load registered artefact",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true,
+    "load_ms": {
+     "manifest_hash": {
+      "n": 20,
+      "mean": 0.324,
+      "median": 0.309,
+      "p95": 0.391,
+      "min": 0.289,
+      "max": 0.421
+     },
+     "registry_rpc": {
+      "n": 20,
+      "mean": 5.472,
+      "median": 5.209,
+      "p95": 6.354,
+      "min": 4.949,
+      "max": 7.017
+     },
+     "file_hashes": {
+      "n": 20,
+      "mean": 0.545,
+      "median": 0.539,
+      "p95": 0.592,
+      "min": 0.492,
+      "max": 0.635
+     },
+     "deserialize": {
+      "n": 20,
+      "mean": 1.975,
+      "median": 1.847,
+      "p95": 2.327,
+      "min": 1.703,
+      "max": 2.528
+     },
+     "weights_hash": {
+      "n": 20,
+      "mean": 0.413,
+      "median": 0.399,
+      "p95": 0.472,
+      "min": 0.373,
+      "max": 0.479
+     },
+     "total": {
+      "n": 20,
+      "mean": 9.007,
+      "median": 8.837,
+      "p95": 10.381,
+      "min": 8.099,
+      "max": 10.663
+     }
+    }
+   },
+   {
+    "check": "re-verify untouched",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true,
+    "reverify_ms": {
+     "memory_hashes": {
+      "n": 20,
+      "mean": 0.762,
+      "median": 0.735,
+      "p95": 1.056,
+      "min": 0.653,
+      "max": 1.063
+     },
+     "registry_rpc": {
+      "n": 20,
+      "mean": 5.0,
+      "median": 5.019,
+      "p95": 5.434,
+      "min": 4.563,
+      "max": 5.946
+     },
+     "total": {
+      "n": 20,
+      "mean": 5.765,
+      "median": 5.714,
+      "p95": 6.363,
+      "min": 5.221,
+      "max": 6.687
+     }
+    }
+   },
+   {
+    "check": "tau changed in memory",
+    "expected": "THRESHOLD_MISMATCH",
+    "observed": "THRESHOLD_MISMATCH",
+    "pass": true
+   },
+   {
+    "check": "weights perturbed in memory",
+    "expected": "WEIGHTS_MEMORY_TAMPERED",
+    "observed": "WEIGHTS_MEMORY_TAMPERED",
+    "pass": true
+   },
+   {
+    "check": "preprocessing mean_t changed in memory",
+    "expected": "PREPROC_MEMORY_TAMPERED",
+    "observed": "PREPROC_MEMORY_TAMPERED",
+    "pass": true
+   },
+   {
+    "check": "keep_last_verified restores the snapshot",
+    "expected": "restored_last_verified",
+    "observed": "restored_last_verified",
+    "pass": true
+   },
+   {
+    "check": "restored detector verifies",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true
+   },
+   {
+    "check": "weights file byte flipped on disk",
+    "expected": "FILE_HASH_MISMATCH",
+    "observed": "FILE_HASH_MISMATCH",
+    "pass": true
+   }
+  ],
+  "train:xiiotid/multiclass": [
+   {
+    "check": "load registered artefact",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true,
+    "load_ms": {
+     "manifest_hash": {
+      "n": 20,
+      "mean": 0.384,
+      "median": 0.361,
+      "p95": 0.494,
+      "min": 0.307,
+      "max": 0.557
+     },
+     "registry_rpc": {
+      "n": 20,
+      "mean": 6.204,
+      "median": 5.842,
+      "p95": 7.801,
+      "min": 5.135,
+      "max": 8.391
+     },
+     "file_hashes": {
+      "n": 20,
+      "mean": 0.963,
+      "median": 0.937,
+      "p95": 1.148,
+      "min": 0.836,
+      "max": 1.177
+     },
+     "deserialize": {
+      "n": 20,
+      "mean": 3.02,
+      "median": 2.745,
+      "p95": 4.018,
+      "min": 2.378,
+      "max": 4.364
+     },
+     "weights_hash": {
+      "n": 20,
+      "mean": 0.853,
+      "median": 0.789,
+      "p95": 1.093,
+      "min": 0.716,
+      "max": 1.098
+     },
+     "total": {
+      "n": 20,
+      "mean": 11.801,
+      "median": 11.34,
+      "p95": 14.382,
+      "min": 10.032,
+      "max": 15.03
+     }
+    }
+   },
+   {
+    "check": "re-verify untouched",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true,
+    "reverify_ms": {
+     "memory_hashes": {
+      "n": 20,
+      "mean": 1.399,
+      "median": 1.33,
+      "p95": 1.717,
+      "min": 1.066,
+      "max": 1.738
+     },
+     "registry_rpc": {
+      "n": 20,
+      "mean": 6.673,
+      "median": 6.649,
+      "p95": 7.738,
+      "min": 5.206,
+      "max": 8.032
+     },
+     "total": {
+      "n": 20,
+      "mean": 8.078,
+      "median": 8.164,
+      "p95": 9.185,
+      "min": 6.43,
+      "max": 9.296
+     }
+    }
+   },
+   {
+    "check": "weights perturbed in memory",
+    "expected": "WEIGHTS_MEMORY_TAMPERED",
+    "observed": "WEIGHTS_MEMORY_TAMPERED",
+    "pass": true
+   },
+   {
+    "check": "preprocessing mean_t changed in memory",
+    "expected": "PREPROC_MEMORY_TAMPERED",
+    "observed": "PREPROC_MEMORY_TAMPERED",
+    "pass": true
+   },
+   {
+    "check": "keep_last_verified restores the snapshot",
+    "expected": "restored_last_verified",
+    "observed": "restored_last_verified",
+    "pass": true
+   },
+   {
+    "check": "restored detector verifies",
+    "expected": "OK",
+    "observed": "OK",
+    "pass": true
+   },
+   {
+    "check": "weights file byte flipped on disk",
+    "expected": "FILE_HASH_MISMATCH",
+    "observed": "FILE_HASH_MISMATCH",
+    "pass": true
+   }
+  ]
+ },
+ "train_artifacts_found": 6
+}

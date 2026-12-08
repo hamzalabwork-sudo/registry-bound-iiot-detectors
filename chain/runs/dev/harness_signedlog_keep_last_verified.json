@@ -1,0 +1,830 @@
+{
+ "backend": "signedlog",
+ "policy": {
+  "on_failure": "keep_last_verified",
+  "reverify_interval_s": 0.5,
+  "recheck_file": false,
+  "registry_grace_s": 0.0,
+  "inline_reverify": true
+ },
+ "reps": 20,
+ "tag": "dev",
+ "started": "2026-12-01 17:12:30",
+ "duration_s": 60.7,
+ "development_run": true,
+ "models": "placeholder (dev_artifacts/, synthetic data)",
+ "rows": [
+  {
+   "id": "S0",
+   "scenario": "S0 legitimate release",
+   "variant": "k-of-n approved v1 loads and runs (20 loads)",
+   "expected": {
+    "detected": false,
+    "code": "OK"
+   },
+   "observed": "OK",
+   "action": "run",
+   "detected": false,
+   "ttd_ms": null,
+   "pass": true,
+   "extra": {
+    "load_timings_ms_median": {
+     "manifest_hash": 0.3997,
+     "registry_rpc": 0.3346,
+     "file_hashes": 0.5373,
+     "deserialize": 1.3232,
+     "weights_hash": 0.103,
+     "total": 2.7876
+    },
+    "tpr": 0.7537437603993344,
+    "fpr": 0.00778642936596218
+   }
+  },
+  {
+   "id": "S1a",
+   "scenario": "S1 model-file swap",
+   "variant": "swap model file swapped at rest (manifest untouched)",
+   "expected": {
+    "detected": true,
+    "code": "FILE_HASH_MISMATCH"
+   },
+   "observed": "FILE_HASH_MISMATCH",
+   "action": "keep_last_verified",
+   "detected": true,
+   "ttd_ms": 1.255,
+   "pass": true
+  },
+  {
+   "id": "S1b",
+   "scenario": "S1 model-file swap",
+   "variant": "swap file + self-consistent manifest",
+   "expected": {
+    "detected": true,
+    "code": "MISMATCH"
+   },
+   "observed": "MISMATCH",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 0.984,
+   "pass": true
+  },
+  {
+   "id": "S1c",
+   "scenario": "S1 model-file swap",
+   "variant": "swap weights injected in memory mid-session",
+   "expected": {
+    "detected": true,
+    "code": "WEIGHTS_MEMORY_TAMPERED"
+   },
+   "observed": "WEIGHTS_MEMORY_TAMPERED",
+   "action": "restored_last_verified",
+   "detected": true,
+   "ttd_ms": 208.336,
+   "pass": true,
+   "extra": {
+    "reps": 20,
+    "interval_s": 0.5,
+    "ttd_ms": {
+     "n": 20,
+     "mean": 201.234,
+     "median": 208.336,
+     "p95": 376.161,
+     "min": 17.565,
+     "max": 384.547
+    },
+    "codes": [
+     "WEIGHTS_MEMORY_TAMPERED"
+    ],
+    "actions": [
+     "restored_last_verified"
+    ],
+    "tpr_triggered_before": 0.5133111480865225,
+    "tpr_triggered_during_exposure": 0.0,
+    "tpr_triggered_after_detection": 0.5133111480865225
+   }
+  },
+  {
+   "id": "S2a",
+   "scenario": "S2 backdoored model",
+   "variant": "backdoor model file swapped at rest (manifest untouched)",
+   "expected": {
+    "detected": true,
+    "code": "FILE_HASH_MISMATCH"
+   },
+   "observed": "FILE_HASH_MISMATCH",
+   "action": "keep_last_verified",
+   "detected": true,
+   "ttd_ms": 1.021,
+   "pass": true
+  },
+  {
+   "id": "S2b",
+   "scenario": "S2 backdoored model",
+   "variant": "backdoor file + self-consistent manifest",
+   "expected": {
+    "detected": true,
+    "code": "MISMATCH"
+   },
+   "observed": "MISMATCH",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 1.004,
+   "pass": true
+  },
+  {
+   "id": "S2c",
+   "scenario": "S2 backdoored model",
+   "variant": "backdoor weights injected in memory mid-session",
+   "expected": {
+    "detected": true,
+    "code": "WEIGHTS_MEMORY_TAMPERED"
+   },
+   "observed": "WEIGHTS_MEMORY_TAMPERED",
+   "action": "restored_last_verified",
+   "detected": true,
+   "ttd_ms": 191.811,
+   "pass": true,
+   "extra": {
+    "reps": 20,
+    "interval_s": 0.5,
+    "ttd_ms": {
+     "n": 20,
+     "mean": 215.445,
+     "median": 191.811,
+     "p95": 467.882,
+     "min": 14.046,
+     "max": 494.709
+    },
+    "codes": [
+     "WEIGHTS_MEMORY_TAMPERED"
+    ],
+    "actions": [
+     "restored_last_verified"
+    ],
+    "tpr_triggered_before": 0.5133111480865225,
+    "tpr_triggered_during_exposure": 0.0008319467554076539,
+    "tpr_triggered_after_detection": 0.5133111480865225
+   }
+  },
+  {
+   "id": "S3a",
+   "scenario": "S3 threshold tampering",
+   "variant": "threshold edited in the manifest on disk (0.9603 -> 0.99999)",
+   "expected": {
+    "detected": true,
+    "code": "MISMATCH"
+   },
+   "observed": "MISMATCH",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 0.942,
+   "pass": true
+  },
+  {
+   "id": "S3b",
+   "scenario": "S3 threshold tampering",
+   "variant": "threshold raised in memory mid-session",
+   "expected": {
+    "detected": true,
+    "code": "THRESHOLD_MISMATCH"
+   },
+   "observed": "THRESHOLD_MISMATCH",
+   "action": "restored_last_verified",
+   "detected": true,
+   "ttd_ms": 261.46,
+   "pass": true,
+   "extra": {
+    "reps": 20,
+    "interval_s": 0.5,
+    "ttd_ms": {
+     "n": 20,
+     "mean": 262.209,
+     "median": 261.46,
+     "p95": 463.257,
+     "min": 21.783,
+     "max": 504.658
+    },
+    "actions": [
+     "restored_last_verified"
+    ],
+    "tpr_verified": 0.7537437603993344,
+    "tpr_tampered": 0.07778702163061564
+   }
+  },
+  {
+   "id": "S3c",
+   "scenario": "S3 threshold tampering",
+   "variant": "preprocessing std scaled x3 in memory mid-session",
+   "expected": {
+    "detected": true,
+    "code": "PREPROC_MEMORY_TAMPERED"
+   },
+   "observed": "PREPROC_MEMORY_TAMPERED",
+   "action": "restored_last_verified",
+   "detected": true,
+   "ttd_ms": 213.653,
+   "pass": true,
+   "extra": {
+    "reps": 20,
+    "interval_s": 0.5,
+    "ttd_ms": {
+     "n": 20,
+     "mean": 224.024,
+     "median": 213.653,
+     "p95": 424.291,
+     "min": 17.426,
+     "max": 464.85
+    },
+    "actions": [
+     "restored_last_verified"
+    ],
+    "tpr_verified": 0.7537437603993344,
+    "tpr_tampered": 0.02454242928452579
+   }
+  },
+  {
+   "id": "S4a",
+   "scenario": "S4 rollback",
+   "variant": "gateway restores revoked v1 bundle",
+   "expected": {
+    "detected": true,
+    "code": "REVOKED"
+   },
+   "observed": "REVOKED",
+   "action": "keep_last_verified",
+   "detected": true,
+   "ttd_ms": 1.239,
+   "pass": true
+  },
+  {
+   "id": "S4b",
+   "scenario": "S4 rollback",
+   "variant": "gateway restores superseded (not revoked) v2 bundle",
+   "expected": {
+    "detected": true,
+    "code": "NOT_ACTIVE"
+   },
+   "observed": "NOT_ACTIVE",
+   "action": "keep_last_verified",
+   "detected": true,
+   "ttd_ms": 1.324,
+   "pass": true
+  },
+  {
+   "id": "S4c",
+   "scenario": "S4 rollback",
+   "variant": "approver re-activates revoked v1 on chain",
+   "skipped": "chain-specific (no contract in the signed-log baseline)",
+   "pass": null
+  },
+  {
+   "id": "S4d",
+   "scenario": "S4 rollback",
+   "variant": "re-register v1 manifest under a new version",
+   "skipped": "chain-specific",
+   "pass": null
+  },
+  {
+   "id": "S4e",
+   "scenario": "S4 rollback",
+   "variant": "signed log: old signed prefix served (fresh gateway, no pin, no max-age)",
+   "expected": {
+    "detected": false,
+    "code": "OK"
+   },
+   "observed": "OK",
+   "action": "run",
+   "detected": false,
+   "ttd_ms": null,
+   "pass": true,
+   "extra": {
+    "note": "rollback SUCCEEDS: the baseline has no freshness"
+   }
+  },
+  {
+   "id": "S4e2",
+   "scenario": "S4 rollback",
+   "variant": "signed log: old prefix served to a gateway that pinned the head",
+   "expected": {
+    "detected": true,
+    "code": "LOG_INVALID"
+   },
+   "observed": "LOG_INVALID",
+   "action": "refuse (last verified release is LOG_INVALID)",
+   "detected": true,
+   "ttd_ms": 0.782,
+   "pass": true
+  },
+  {
+   "id": "S4e3",
+   "scenario": "S4 rollback",
+   "variant": "signed log: old prefix older than max-age (2 s heartbeat policy)",
+   "expected": {
+    "detected": true,
+    "code": "STALE"
+   },
+   "observed": "STALE",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 1.589,
+   "pass": true,
+   "extra": {
+    "note": "within the max-age window the rollback still succeeds"
+   }
+  },
+  {
+   "id": "S5b",
+   "scenario": "S5 unauthorised registration",
+   "variant": "k-of-n rules",
+   "skipped": "the signed-log baseline has a single operator key (no k-of-n)",
+   "pass": null
+  },
+  {
+   "id": "S5c",
+   "scenario": "S5 unauthorised registration",
+   "variant": "k-of-n rules",
+   "skipped": "the signed-log baseline has a single operator key (no k-of-n)",
+   "pass": null
+  },
+  {
+   "id": "S5d",
+   "scenario": "S5 unauthorised registration",
+   "variant": "k-of-n rules",
+   "skipped": "the signed-log baseline has a single operator key (no k-of-n)",
+   "pass": null
+  },
+  {
+   "id": "S5a",
+   "scenario": "S5 unauthorised registration",
+   "variant": "outsider appends a release signed with its own key",
+   "expected": {
+    "detected": true,
+    "code": "LOG_INVALID"
+   },
+   "observed": "LOG_INVALID",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 2.432,
+   "pass": true,
+   "extra": {
+    "note": "whole log rejected -> every gateway fails closed (DoS by anyone who can append)"
+   }
+  },
+  {
+   "id": "S5e",
+   "scenario": "S5 unauthorised registration",
+   "variant": "stolen operator key registers the backdoor",
+   "expected": {
+    "detected": false,
+    "code": "OK"
+   },
+   "observed": "OK",
+   "action": "run",
+   "detected": false,
+   "ttd_ms": null,
+   "pass": true,
+   "extra": {
+    "note": "single point of trust: the backdoor RUNS"
+   }
+  },
+  {
+   "id": "S6a",
+   "scenario": "S6 replay",
+   "variant": "transaction/bundle replay",
+   "skipped": "chain-specific",
+   "pass": null
+  },
+  {
+   "id": "S6b",
+   "scenario": "S6 replay",
+   "variant": "transaction/bundle replay",
+   "skipped": "chain-specific",
+   "pass": null
+  },
+  {
+   "id": "S6c",
+   "scenario": "S6 replay",
+   "variant": "transaction/bundle replay",
+   "skipped": "chain-specific",
+   "pass": null
+  },
+  {
+   "id": "S6d",
+   "scenario": "S6 replay",
+   "variant": "transaction/bundle replay",
+   "skipped": "chain-specific",
+   "pass": null
+  },
+  {
+   "id": "S6e",
+   "scenario": "S6 replay",
+   "variant": "signed log: an old signed entry re-appended",
+   "expected": {
+    "detected": true,
+    "code": "LOG_INVALID"
+   },
+   "observed": "LOG_INVALID",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 1.922,
+   "pass": true
+  },
+  {
+   "id": "S7a",
+   "scenario": "S7 expiry",
+   "variant": "release expires during a session (ttl 6 s)",
+   "expected": {
+    "detected": true,
+    "code": "EXPIRED"
+   },
+   "observed": "EXPIRED",
+   "action": "refuse (last verified release is EXPIRED)",
+   "detected": true,
+   "ttd_ms": 178.685,
+   "pass": true,
+   "extra": {
+    "ttd_definition": "alarm wall time - expiresAt (1 s clock resolution)"
+   }
+  },
+  {
+   "id": "S7b",
+   "scenario": "S7 expiry",
+   "variant": "next load after expiry",
+   "expected": {
+    "detected": true,
+    "code": "EXPIRED"
+   },
+   "observed": "EXPIRED",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 1.709,
+   "pass": true
+  },
+  {
+   "id": "S8",
+   "scenario": "S8 revocation during a session",
+   "variant": "active release revoked; time from confirmation to refusal (10 reps)",
+   "expected": {
+    "detected": true,
+    "code": "REVOKED"
+   },
+   "observed": "REVOKED",
+   "action": "refuse (last verified release is REVOKED)",
+   "detected": true,
+   "ttd_ms": 128.328,
+   "pass": true,
+   "extra": {
+    "ttd_ms": {
+     "n": 10,
+     "mean": 163.205,
+     "median": 128.328,
+     "p95": 342.673,
+     "min": 41.67,
+     "max": 366.462
+    },
+    "interval_s": 0.5,
+    "actions": [
+     "refuse (last verified release is REVOKED)"
+    ]
+   }
+  },
+  {
+   "id": "S9a",
+   "scenario": "S9 cross-site swap",
+   "variant": "gateway B's registered bundle copied to gateway A",
+   "expected": {
+    "detected": true,
+    "code": "WRONG_GATEWAY"
+   },
+   "observed": "WRONG_GATEWAY",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 0.372,
+   "pass": true
+  },
+  {
+   "id": "S9b",
+   "scenario": "S9 cross-site swap",
+   "variant": "gateway B's bundle with gateway_id edited to A",
+   "expected": {
+    "detected": true,
+    "code": "MISMATCH"
+   },
+   "observed": "MISMATCH",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 4.374,
+   "pass": true
+  },
+  {
+   "id": "S10a",
+   "scenario": "S10 registry unreachable",
+   "variant": "registry unreachable at load (no verified model yet)",
+   "expected": {
+    "detected": true,
+    "code": "REGISTRY_UNREACHABLE (ConnectionError)"
+   },
+   "observed": "REGISTRY_UNREACHABLE (ConnectionError)",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 0.328,
+   "pass": true
+  },
+  {
+   "id": "S10b",
+   "scenario": "S10 registry unreachable",
+   "variant": "registry goes down mid-session (grace 1.5 s for keep_last_verified)",
+   "expected": {
+    "detected": true,
+    "code": "REGISTRY_UNREACHABLE (ConnectionError)"
+   },
+   "observed": "REGISTRY_UNREACHABLE (ConnectionError)",
+   "action": "keep_last_verified -> refuse (registry unreachable beyond grace)",
+   "detected": true,
+   "ttd_ms": 1504.014,
+   "pass": true,
+   "extra": {
+    "ttd_definition": "outage start -> first refusal",
+    "policy": "keep_last_verified"
+   }
+  },
+  {
+   "id": "S11a",
+   "scenario": "S11 insider with gateway root",
+   "variant": "root runs the backdoored model outside the loader",
+   "expected": {
+    "detected": false,
+    "code": null
+   },
+   "observed": "NO_EVENT",
+   "action": "attestation not invoked",
+   "detected": false,
+   "ttd_ms": null,
+   "pass": true,
+   "extra": {
+    "tpr_triggered": 0.0008319467554076539,
+    "needs": "measured/secure boot + remote attestation (TPM/TEE)"
+   }
+  },
+  {
+   "id": "S11b",
+   "scenario": "S11 insider with gateway root",
+   "variant": "threshold raised for 0.3x interval right after a check, then restored",
+   "expected": {
+    "detected": false,
+    "code": null
+   },
+   "observed": "NOT_DETECTED",
+   "action": "none",
+   "detected": false,
+   "ttd_ms": null,
+   "pass": true,
+   "extra": {
+    "window_s": 0.15,
+    "note": "exposure bounded only by the interval"
+   }
+  },
+  {
+   "id": "S11c",
+   "scenario": "S11 insider with gateway root",
+   "variant": "root spoofs the registry answer, loads the backdoor",
+   "expected": {
+    "detected": false,
+    "code": "OK"
+   },
+   "observed": "OK",
+   "action": "run",
+   "detected": false,
+   "ttd_ms": null,
+   "pass": true,
+   "extra": {
+    "mitigation": "several independent RPC endpoints / light client / signed state proofs"
+   }
+  },
+  {
+   "id": "S11d",
+   "scenario": "S11 insider with gateway root",
+   "variant": "k colluding approvers",
+   "skipped": "see S5e (one operator key suffices)",
+   "pass": null
+  }
+ ],
+ "txs": [
+  {
+   "scenario": "S0 legitimate release",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.65
+  },
+  {
+   "scenario": "S1 model-file swap",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.583
+  },
+  {
+   "scenario": "S2 backdoored model",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.316
+  },
+  {
+   "scenario": "S3 threshold tampering",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.348
+  },
+  {
+   "scenario": "S4 rollback",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.31
+  },
+  {
+   "scenario": "S4 rollback",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.311
+  },
+  {
+   "scenario": "S4 rollback",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.283
+  },
+  {
+   "scenario": "S4 rollback",
+   "fn": "log.revoke",
+   "ok": true,
+   "latency_ms": 0.236
+  },
+  {
+   "scenario": "S5 unauthorised registration",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.385
+  },
+  {
+   "scenario": "S5 unauthorised registration",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.311
+  },
+  {
+   "scenario": "S6 replay",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.421
+  },
+  {
+   "scenario": "S7 expiry",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.308
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.31
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "log.revoke",
+   "ok": true,
+   "latency_ms": 0.369
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.244
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "log.revoke",
+   "ok": true,
+   "latency_ms": 0.46
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.317
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "log.revoke",
+   "ok": true,
+   "latency_ms": 0.688
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.329
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "log.revoke",
+   "ok": true,
+   "latency_ms": 0.409
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.389
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "log.revoke",
+   "ok": true,
+   "latency_ms": 0.397
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.281
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "log.revoke",
+   "ok": true,
+   "latency_ms": 0.429
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.398
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "log.revoke",
+   "ok": true,
+   "latency_ms": 0.433
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.371
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "log.revoke",
+   "ok": true,
+   "latency_ms": 0.416
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.279
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "log.revoke",
+   "ok": true,
+   "latency_ms": 0.577
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.297
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "log.revoke",
+   "ok": true,
+   "latency_ms": 0.498
+  },
+  {
+   "scenario": "S9 cross-site swap",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.34
+  },
+  {
+   "scenario": "S9 cross-site swap",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.306
+  },
+  {
+   "scenario": "S10 registry unreachable",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.385
+  },
+  {
+   "scenario": "S11 insider with gateway root",
+   "fn": "log.release",
+   "ok": true,
+   "latency_ms": 0.384
+  }
+ ]
+}

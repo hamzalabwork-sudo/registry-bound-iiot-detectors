@@ -1,0 +1,556 @@
+{
+ "schema": "p4-posthoc-v6-xiiotid-netonly/1",
+ "post_hoc": true,
+ "dev_run": true,
+ "registered": false,
+ "note": "POST HOC network-only X-IIoTID release (v6 item 11). NOT registered anywhere; the coordinator decides. Dev runs use TRAIN-derived partitions only and 2 epochs (pipeline check, not results).",
+ "dropped_host_log_features": [
+  "OSSEC_alert",
+  "OSSEC_alert_level",
+  "Login_attempt",
+  "Succesful_login",
+  "File_activity",
+  "Process_activity",
+  "read_write_physical.process",
+  "is_privileged"
+ ],
+ "kept_ambiguous": [
+  "anomaly_alert"
+ ],
+ "deviations": [
+  "training on s28 CPU (4 threads) instead of the GPU used for the registered runs",
+  "dataset key registered in-process; train/p4data.py and train/train_run.py unchanged"
+ ],
+ "code": {
+  "chain/xiiotid_netonly_v6.py": {
+   "sha256": "cf74a078f1286dd1a155e9f0d37a67c781d69ee6ab049b26ca642786f1bd1e48",
+   "sha256_lf": "e74063d559d10feccb1db02db8b70e384fc1e8632117633326f915a7b9c3d769"
+  },
+  "chain/p4data_dev_v6.py": {
+   "sha256": "8b1a4fa8df89a2ac115a4b30135a86d209caa253def7e6ab51c371756e0ea774",
+   "sha256_lf": "8b1a4fa8df89a2ac115a4b30135a86d209caa253def7e6ab51c371756e0ea774"
+  },
+  "train/train_run.py": {
+   "sha256": "4e06b0ab2aab430d799bee70f530f93df344db9e1ff5324f062992a071b6af9c",
+   "sha256_lf": "7edfb3bac014b0e71c27c28a81860f18b0a7e1fcb0094e3b6f270534eb3bec83"
+  },
+  "train/p4data.py": {
+   "sha256": "23abca7f017365ada7c1b40b1e2ef63cf9685ba52bd5b43a3b88130ffcbbdc4f",
+   "sha256_lf": "6cd4513c4bd1bc96ac4280874a749c59fe4afbcf8d298a3b7db6937b54550222"
+  },
+  "train/p4models.py": {
+   "sha256": "38ede079fe3353d9b07b7d0aa7251ebdefb13c972695c6090857127f6a2dd768",
+   "sha256_lf": "38ede079fe3353d9b07b7d0aa7251ebdefb13c972695c6090857127f6a2dd768"
+  },
+  "train/p4metrics.py": {
+   "sha256": "14dfb6298314fb0d81c3bca2719a09ba71803d491182f673686e8de35fcb5bf8",
+   "sha256_lf": "14dfb6298314fb0d81c3bca2719a09ba71803d491182f673686e8de35fcb5bf8"
+  },
+  "train/p4common.py": {
+   "sha256": "c7dd32aa4ce15cd89d3cf7950c518586dca60722552462253b313fa6a51ec8b0",
+   "sha256_lf": "d9bd4a0b14b5775c0f5bca1c3ff6894bfde0788e814e595c9dc66b062dd2b867"
+  },
+  "train/p4load.py": {
+   "sha256": "30e9c66b30cbc3f15e45d0b39bdf34f63bdaa99ff0dcd3a892c25df0452a615f",
+   "sha256_lf": "30e9c66b30cbc3f15e45d0b39bdf34f63bdaa99ff0dcd3a892c25df0452a615f"
+  }
+ },
+ "frozen": null,
+ "features": {
+  "all_33": [
+   "Protocol",
+   "Service",
+   "Duration",
+   "Scr_bytes",
+   "Des_bytes",
+   "Conn_state",
+   "missed_bytes",
+   "is_syn_only",
+   "Is_SYN_ACK",
+   "is_pure_ack",
+   "is_with_payload",
+   "FIN or RST",
+   "Scr_pkts",
+   "Scr_ip_bytes",
+   "Des_pkts",
+   "Des_ip_bytes",
+   "anomaly_alert",
+   "total_bytes",
+   "total_packet",
+   "paket_rate",
+   "byte_rate",
+   "Scr_packts_ratio",
+   "Des_pkts_ratio",
+   "Scr_bytes_ratio",
+   "Des_bytes_ratio",
+   "OSSEC_alert",
+   "OSSEC_alert_level",
+   "Login_attempt",
+   "Succesful_login",
+   "File_activity",
+   "Process_activity",
+   "read_write_physical.process",
+   "is_privileged"
+  ],
+  "dropped_host_log_8": [
+   "OSSEC_alert",
+   "OSSEC_alert_level",
+   "Login_attempt",
+   "Succesful_login",
+   "File_activity",
+   "Process_activity",
+   "read_write_physical.process",
+   "is_privileged"
+  ],
+  "kept_network_25": [
+   "Protocol",
+   "Service",
+   "Duration",
+   "Scr_bytes",
+   "Des_bytes",
+   "Conn_state",
+   "missed_bytes",
+   "is_syn_only",
+   "Is_SYN_ACK",
+   "is_pure_ack",
+   "is_with_payload",
+   "FIN or RST",
+   "Scr_pkts",
+   "Scr_ip_bytes",
+   "Des_pkts",
+   "Des_ip_bytes",
+   "anomaly_alert",
+   "total_bytes",
+   "total_packet",
+   "paket_rate",
+   "byte_rate",
+   "Scr_packts_ratio",
+   "Des_pkts_ratio",
+   "Scr_bytes_ratio",
+   "Des_bytes_ratio"
+  ]
+ },
+ "phases": {
+  "train": {
+   "start": "2026-12-04T03:17:18+00:00",
+   "host": {
+    "host": "ICT",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "python": "3.10.12",
+    "cpu_count": 28,
+    "loadavg": [
+     15.24365234375,
+     15.123046875,
+     13.91796875
+    ],
+    "threads_env": {
+     "OMP_NUM_THREADS": "4",
+     "MKL_NUM_THREADS": "4"
+    },
+    "loadavg_end": [
+     17.5517578125,
+     15.849609375,
+     14.24755859375
+    ]
+   },
+   "result": {
+    "model": "cnn",
+    "cfg": 0,
+    "selection_json": "/home/s28/certus/paper4/v6/backdoor/paper4/train/results/selection.json",
+    "selection_sha256": "cc74a179f5c8430a14b37848306b5252859a987a8d63fc213f5c1e25ce587cb0",
+    "config": {
+     "c": 16,
+     "cap_index": 0,
+     "lr": 0.001
+    },
+    "runs": [
+     {
+      "seed": 0,
+      "seconds": 13.5
+     },
+     {
+      "seed": 1,
+      "seconds": 11.5
+     },
+     {
+      "seed": 2,
+      "seconds": 12.6
+     },
+     {
+      "seed": 3,
+      "seconds": 11.6
+     },
+     {
+      "seed": 4,
+      "seconds": 11.5
+     }
+    ]
+   },
+   "end": "2026-12-04T03:18:20+00:00",
+   "seconds": 61.8
+  },
+  "evaluate": {
+   "start": "2026-12-04T03:18:20+00:00",
+   "host": {
+    "host": "ICT",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "python": "3.10.12",
+    "cpu_count": 28,
+    "loadavg": [
+     17.5517578125,
+     15.849609375,
+     14.24755859375
+    ],
+    "threads_env": {
+     "OMP_NUM_THREADS": "4",
+     "MKL_NUM_THREADS": "4"
+    },
+    "loadavg_end": [
+     17.98828125,
+     15.96875,
+     14.294921875
+    ]
+   },
+   "result": {
+    "network_only": {
+     "per_seed": {
+      "0": {
+       "run_dir": "/home/s28/certus/paper4/v6/backdoor/paper4/chain/runs/v6/dev/netonly_posthoc_dev/runs/xiiotid_netonly/binary/cnn/cfg0/seed0",
+       "weights_sha256": "12b4249a02c8519b9b8dbc47690ff351ebd9c15bcd77ddfffddb988d9d3fbd43",
+       "best_epoch": 0,
+       "epochs_run": 2,
+       "val_macro_f1": 0.9630117673535807,
+       "val_fpr_at_tau": 0.0098,
+       "val_tpr_at_tau": 0.9468699468699469,
+       "tau": 1.404584527015686,
+       "train_time_s": 13.421608924865723,
+       "env": {
+        "device": "cpu",
+        "device_name": "x86_64",
+        "host": "ICT",
+        "python": "3.10.12",
+        "threads": 4,
+        "torch": "2.6.0+cu124"
+       },
+       "test": {
+        "macro_f1_at_tau": 0.9312211412449309,
+        "balanced_accuracy_at_tau": 0.9679268671193016,
+        "fpr_at_tau": 0.0108,
+        "fpr_ci95": [
+         0.008287189765234891,
+         0.014063929817809002
+        ],
+        "tpr_at_tau": 0.9466537342386033,
+        "roc_auc": 0.9958837467091587,
+        "pr_auc": 0.9990578938675738,
+        "macro_f1_argmax": 0.9632364897853496
+       },
+       "test_detection_rate_by_class": {
+        "C&C": 0.7017543859649122,
+        "Exfiltration": 0.9974424552429667,
+        "Exploitation": 0.6793893129770993,
+        "Lateral _movement": 0.9939831528279182,
+        "RDOS": 0.9988,
+        "Reconnaissance": 0.823,
+        "Tampering": 0.9373776908023483,
+        "Weaponization": 0.9962,
+        "crypto-ransomware": 0.0
+       }
+      },
+      "1": {
+       "run_dir": "/home/s28/certus/paper4/v6/backdoor/paper4/chain/runs/v6/dev/netonly_posthoc_dev/runs/xiiotid_netonly/binary/cnn/cfg0/seed1",
+       "weights_sha256": "40668e472ae3b2fed2371c44df2cb39f838d64870016a2c70a0ba56cca2a83d4",
+       "best_epoch": 1,
+       "epochs_run": 2,
+       "val_macro_f1": 0.9662027409205689,
+       "val_fpr_at_tau": 0.0098,
+       "val_tpr_at_tau": 0.9533379533379533,
+       "tau": 1.2743594646453857,
+       "train_time_s": 11.495157957077026,
+       "env": {
+        "device": "cpu",
+        "device_name": "x86_64",
+        "host": "ICT",
+        "python": "3.10.12",
+        "threads": 4,
+        "torch": "2.6.0+cu124"
+       },
+       "test": {
+        "macro_f1_at_tau": 0.9380269033501423,
+        "balanced_accuracy_at_tau": 0.9709059442981849,
+        "fpr_at_tau": 0.0108,
+        "fpr_ci95": [
+         0.008287189765234891,
+         0.014063929817809002
+        ],
+        "tpr_at_tau": 0.9526118885963697,
+        "roc_auc": 0.9966817144704633,
+        "pr_auc": 0.9992386409297679,
+        "macro_f1_argmax": 0.9665902716828622
+       },
+       "test_detection_rate_by_class": {
+        "C&C": 0.8801169590643275,
+        "Exfiltration": 0.9974424552429667,
+        "Exploitation": 0.6106870229007634,
+        "Lateral _movement": 0.9959887685519454,
+        "RDOS": 1.0,
+        "Reconnaissance": 0.8348,
+        "Tampering": 0.9452054794520548,
+        "Weaponization": 0.9968,
+        "crypto-ransomware": 0.0
+       }
+      },
+      "2": {
+       "run_dir": "/home/s28/certus/paper4/v6/backdoor/paper4/chain/runs/v6/dev/netonly_posthoc_dev/runs/xiiotid_netonly/binary/cnn/cfg0/seed2",
+       "weights_sha256": "f00fc6f68bd48f4a0c20a6cd03c6200cc33d8ce7ba93881e509344a4ba072c3a",
+       "best_epoch": 0,
+       "epochs_run": 2,
+       "val_macro_f1": 0.9527164560198336,
+       "val_fpr_at_tau": 0.0098,
+       "val_tpr_at_tau": 0.9477477477477477,
+       "tau": 1.328805923461914,
+       "train_time_s": 12.604355335235596,
+       "env": {
+        "device": "cpu",
+        "device_name": "x86_64",
+        "host": "ICT",
+        "python": "3.10.12",
+        "threads": 4,
+        "torch": "2.6.0+cu124"
+       },
+       "test": {
+        "macro_f1_at_tau": 0.9288407436287272,
+        "balanced_accuracy_at_tau": 0.9662185903653411,
+        "fpr_at_tau": 0.0126,
+        "fpr_ci95": [
+         0.009861112996359368,
+         0.01608724285968232
+        ],
+        "tpr_at_tau": 0.9450371807306822,
+        "roc_auc": 0.9950603390143643,
+        "pr_auc": 0.9988496710372979,
+        "macro_f1_argmax": 0.9530375267952752
+       },
+       "test_detection_rate_by_class": {
+        "C&C": 0.8947368421052632,
+        "Exfiltration": 0.9974424552429667,
+        "Exploitation": 0.40458015267175573,
+        "Lateral _movement": 0.9959887685519454,
+        "RDOS": 0.9992,
+        "Reconnaissance": 0.8068,
+        "Tampering": 0.9471624266144814,
+        "Weaponization": 0.997,
+        "crypto-ransomware": 0.0
+       }
+      },
+      "3": {
+       "run_dir": "/home/s28/certus/paper4/v6/backdoor/paper4/chain/runs/v6/dev/netonly_posthoc_dev/runs/xiiotid_netonly/binary/cnn/cfg0/seed3",
+       "weights_sha256": "bdddca2a774bb5dfb59a87db4c5ec800e01249c1b1e47cd501f31e7b97959165",
+       "best_epoch": 1,
+       "epochs_run": 2,
+       "val_macro_f1": 0.967641757105864,
+       "val_fpr_at_tau": 0.0098,
+       "val_tpr_at_tau": 0.9647493647493648,
+       "tau": 0.39841800928115845,
+       "train_time_s": 11.569329261779785,
+       "env": {
+        "device": "cpu",
+        "device_name": "x86_64",
+        "host": "ICT",
+        "python": "3.10.12",
+        "threads": 4,
+        "torch": "2.6.0+cu124"
+       },
+       "test": {
+        "macro_f1_at_tau": 0.9515973320769318,
+        "balanced_accuracy_at_tau": 0.9760333795205764,
+        "fpr_at_tau": 0.0126,
+        "fpr_ci95": [
+         0.009861112996359368,
+         0.01608724285968232
+        ],
+        "tpr_at_tau": 0.9646667590411528,
+        "roc_auc": 0.997077215832987,
+        "pr_auc": 0.999338825811665,
+        "macro_f1_argmax": 0.9683196528966409
+       },
+       "test_detection_rate_by_class": {
+        "C&C": 0.9415204678362573,
+        "Exfiltration": 0.9977621483375959,
+        "Exploitation": 0.7404580152671756,
+        "Lateral _movement": 0.9979943842759728,
+        "RDOS": 0.9998,
+        "Reconnaissance": 0.877,
+        "Tampering": 0.9569471624266145,
+        "Weaponization": 0.997,
+        "crypto-ransomware": 0.0
+       }
+      },
+      "4": {
+       "run_dir": "/home/s28/certus/paper4/v6/backdoor/paper4/chain/runs/v6/dev/netonly_posthoc_dev/runs/xiiotid_netonly/binary/cnn/cfg0/seed4",
+       "weights_sha256": "d268ea856e107fb4a9a256c3fcb5683d77cf4995ad7cbeabda0a5cbf1dea0301",
+       "best_epoch": 1,
+       "epochs_run": 2,
+       "val_macro_f1": 0.9584871854794734,
+       "val_fpr_at_tau": 0.0098,
+       "val_tpr_at_tau": 0.9600831600831601,
+       "tau": 0.22146102786064148,
+       "train_time_s": 11.5215904712677,
+       "env": {
+        "device": "cpu",
+        "device_name": "x86_64",
+        "host": "ICT",
+        "python": "3.10.12",
+        "threads": 4,
+        "torch": "2.6.0+cu124"
+       },
+       "test": {
+        "macro_f1_at_tau": 0.9449227134134821,
+        "balanced_accuracy_at_tau": 0.9746848043970255,
+        "fpr_at_tau": 0.0086,
+        "fpr_ci95": [
+         0.0063911756315949385,
+         0.011563321840007208
+        ],
+        "tpr_at_tau": 0.9579696087940511,
+        "roc_auc": 0.9966454297722969,
+        "pr_auc": 0.9992271306189863,
+        "macro_f1_argmax": 0.9557709576183515
+       },
+       "test_detection_rate_by_class": {
+        "C&C": 0.9970760233918129,
+        "Exfiltration": 0.9974424552429667,
+        "Exploitation": 0.7557251908396947,
+        "Lateral _movement": 0.9987966305655837,
+        "RDOS": 0.9998,
+        "Reconnaissance": 0.8404,
+        "Tampering": 0.9843444227005871,
+        "Weaponization": 0.997,
+        "crypto-ransomware": 0.043478260869565216
+       }
+      }
+     },
+     "export_seed_median_rule": 0,
+     "mean_over_seeds": {
+      "macro_f1_at_tau": {
+       "n": 5,
+       "mean": 0.9389217667428429,
+       "sd": 0.0094658433071311,
+       "min": 0.9288407436287272,
+       "max": 0.9515973320769318
+      },
+      "balanced_accuracy_at_tau": {
+       "n": 5,
+       "mean": 0.971153917140086,
+       "sd": 0.0042163109077817795,
+       "min": 0.9662185903653411,
+       "max": 0.9760333795205764
+      },
+      "fpr_at_tau": {
+       "n": 5,
+       "mean": 0.011080000000000001,
+       "sd": 0.001652876280911551,
+       "min": 0.0086,
+       "max": 0.0126
+      },
+      "tpr_at_tau": {
+       "n": 5,
+       "mean": 0.9533878342801719,
+       "sd": 0.008122352049092247,
+       "min": 0.9450371807306822,
+       "max": 0.9646667590411528
+      },
+      "roc_auc": {
+       "n": 5,
+       "mean": 0.996269689159854,
+       "sd": 0.0008022662497400036,
+       "min": 0.9950603390143643,
+       "max": 0.997077215832987
+      },
+      "pr_auc": {
+       "n": 5,
+       "mean": 0.9991424324530582,
+       "sd": 0.0001922603837253589,
+       "min": 0.9988496710372979,
+       "max": 0.999338825811665
+      }
+     },
+     "export_seed_test": {
+      "macro_f1_at_tau": 0.9312211412449309,
+      "balanced_accuracy_at_tau": 0.9679268671193016,
+      "fpr_at_tau": 0.0108,
+      "fpr_ci95": [
+       0.008287189765234891,
+       0.014063929817809002
+      ],
+      "tpr_at_tau": 0.9466537342386033,
+      "roc_auc": 0.9958837467091587,
+      "pr_auc": 0.9990578938675738,
+      "macro_f1_argmax": 0.9632364897853496
+     }
+    },
+    "test_split_desc": {
+     "dataset_key": "xiiotid_netonly",
+     "src": "x_iiotid",
+     "variant": "B_noHostStats",
+     "split": "time_per_class",
+     "classes": [
+      "C&C",
+      "Exfiltration",
+      "Exploitation",
+      "Lateral _movement",
+      "Normal",
+      "RDOS",
+      "Reconnaissance",
+      "Tampering",
+      "Weaponization",
+      "crypto-ransomware"
+     ],
+     "dev_v6": {
+      "source_part": "train",
+      "caps_per_class": [
+       20000,
+       5000,
+       5000
+      ],
+      "seed": 20261204,
+      "rule": "per class: permute the TRAIN rows; first min(cap0, 0.5 n) -> dev-train, next min(cap1, 0.25 n) -> dev-val, next cap2 -> dev-test"
+     },
+     "train_raw_rows_sha256": "93ede7557225b5bc76f806594cc80cd815fab0476e109aac178a897301546f3c",
+     "train_n": 81756,
+     "val_raw_rows_sha256": "b91c7961fecc6388e268ea34e33f75604244b025ec29e3244ec51d2754006048",
+     "val_n": 26645,
+     "test_raw_rows_sha256": "903b3dafc515791e94307c6b9b27305036a0ba1dfaa9a508fd00ca790d1c294e",
+     "test_n": 26651,
+     "train_split_rows_n": 261139,
+     "parent_key": "xiiotid",
+     "feature_subset": "network-only (post hoc)",
+     "dropped_features": [
+      "OSSEC_alert",
+      "OSSEC_alert_level",
+      "Login_attempt",
+      "Succesful_login",
+      "File_activity",
+      "Process_activity",
+      "read_write_physical.process",
+      "is_privileged"
+     ],
+     "n_features": 25
+    },
+    "selection": {
+     "model": "cnn",
+     "cfg": 0,
+     "selection_json": "/home/s28/certus/paper4/v6/backdoor/paper4/train/results/selection.json",
+     "selection_sha256": "cc74a179f5c8430a14b37848306b5252859a987a8d63fc213f5c1e25ce587cb0",
+     "config": {
+      "c": 16,
+      "cap_index": 0,
+      "lr": 0.001
+     }
+    }
+   },
+   "end": "2026-12-04T03:18:23+00:00",
+   "seconds": 3.0
+  }
+ }
+}

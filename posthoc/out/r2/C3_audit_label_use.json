@@ -1,0 +1,50 @@
+[
+ {
+  "step": "identifier / payload / quasi-identifier drops (drop_id, drop_payload, drop_quasi)",
+  "decided_by": "column semantics, listed per dataset in data/datasets.py SPECS",
+  "labels_used": "only as supporting evidence: binary lookup BA of each dropped column on ALL raw rows (random 50/50 halves of the raw table)",
+  "code": "data/audit.py l.216-224"
+ },
+ {
+  "step": "automatic drops (constant, identical copies, > 1,000 categorical levels)",
+  "decided_by": "feature values only",
+  "labels_used": "no",
+  "code": "data/audit.py l.194"
+ },
+ {
+  "step": "label-function check (constant within every class)",
+  "decided_by": "multiclass label",
+  "labels_used": "yes, ALL raw rows (none found in any dataset)",
+  "code": "data/audit.py l.204"
+ },
+ {
+  "step": "deduplication and label-conflict removal (clean table)",
+  "decided_by": "multiclass label",
+  "labels_used": "yes, ALL raw rows: a vector seen with >1 multiclass label is removed with all its rows; exact duplicates are defined on (features + label)",
+  "code": "data/audit.py l.248-253"
+ },
+ {
+  "step": "variant choice (X-IIoTID B_noHostStats, Edge B/C, CIC F_strict) from shortcut probes",
+  "decided_by": "single-feature stumps/lookups and a depth-8 tree on a 50/50 split of the WHOLE clean table",
+  "labels_used": "yes, ALL clean rows (the later train, val and test rows together)",
+  "code": "data/audit.py l.287-289"
+ },
+ {
+  "step": "CIC IIoT 2025 capture-artefact drops (time deltas, frame sizes, TTL, sensor values)",
+  "decided_by": "per-class/per-label4 statistics of benign vs attack windows (data/cic_iiot2025_check.py)",
+  "labels_used": "yes, ALL rows",
+  "code": "data/cic_iiot2025_check.py; DATA_AUDIT.md sec. 5 items 1-4"
+ },
+ {
+  "step": "Edge 8-class subset (classes with >= 1,000 clean rows) and exclusions",
+  "decided_by": "per-class clean-row counts",
+  "labels_used": "yes (class counts over all rows)",
+  "code": "train/p4data.py EDGE8; DATA_AUDIT.md sec. 1"
+ },
+ {
+  "step": "split assignment (random / per-class chronological)",
+  "decided_by": "class (stratification) and time",
+  "labels_used": "class membership only, after all drops",
+  "code": "data/audit.py l.99"
+ }
+]

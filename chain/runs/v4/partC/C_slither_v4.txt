@@ -1,0 +1,80 @@
+'C:\Users\Hamza Ibrahim\.solcx\solc-v0.8.24\solc.exe --version' running
+'C:\Users\Hamza Ibrahim\.solcx\solc-v0.8.24\solc.exe ModelRegistryV4.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --optimize --optimize-runs 200 --evm-version paris --allow-paths .,C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain' running
+
+Detector: incorrect-equality
+ModelRegistryV4.cancelRotationSigned(uint64,uint256,bytes[]) (ModelRegistryV4.sol#413-417) uses a dangerous strict equality:
+	- rotationExecutableAt == 0 (ModelRegistryV4.sol#414)
+ModelRegistryV4.clearSuspectSigned(uint256,uint64,uint256,bytes[]) (ModelRegistryV4.sol#359-369) uses a dangerous strict equality:
+	- releases[releaseId].status == Status.None (ModelRegistryV4.sol#360)
+ModelRegistryV4.executeRotation() (ModelRegistryV4.sol#419-428) uses a dangerous strict equality:
+	- rotationExecutableAt == 0 (ModelRegistryV4.sol#420)
+ModelRegistryV4.verify(bytes32,bytes32,uint64) (ModelRegistryV4.sol#500-525) uses a dangerous strict equality:
+	- (aid != 0 && v.activeManifest == manifestHash) (ModelRegistryV4.sol#512)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+
+Detector: timestamp
+ModelRegistryV4.propose(uint8,bytes,uint64,uint256) (ModelRegistryV4.sol#294-308) uses timestamp for comparisons
+	Dangerous comparisons:
+	- now_ >= proposalWindowStart[msg.sender] + proposalWindow (ModelRegistryV4.sol#299)
+ModelRegistryV4.registerSigned(ModelRegistryV4.SignedRelease,bytes[]) (ModelRegistryV4.sol#317-325) uses timestamp for comparisons
+	Dangerous comparisons:
+	- q.expiresAt <= block.timestamp (ModelRegistryV4.sol#319)
+ModelRegistryV4.activateSigned(bytes32,bytes32,uint64,uint64,uint256,bytes[]) (ModelRegistryV4.sol#327-336) uses timestamp for comparisons
+	Dangerous comparisons:
+	- id == 0 || releases[id].manifestHash != mh (ModelRegistryV4.sol#331)
+ModelRegistryV4.clearSuspectSigned(uint256,uint64,uint256,bytes[]) (ModelRegistryV4.sol#359-369) uses timestamp for comparisons
+	Dangerous comparisons:
+	- releases[releaseId].status == Status.None (ModelRegistryV4.sol#360)
+ModelRegistryV4.rotateSigned(address[],uint8,uint64,uint256,bytes[]) (ModelRegistryV4.sol#397-411) uses timestamp for comparisons
+	Dangerous comparisons:
+	- rotationExecutableAt != 0 (ModelRegistryV4.sol#400)
+ModelRegistryV4.cancelRotationSigned(uint64,uint256,bytes[]) (ModelRegistryV4.sol#413-417) uses timestamp for comparisons
+	Dangerous comparisons:
+	- rotationExecutableAt == 0 (ModelRegistryV4.sol#414)
+ModelRegistryV4.executeRotation() (ModelRegistryV4.sol#419-428) uses timestamp for comparisons
+	Dangerous comparisons:
+	- rotationExecutableAt == 0 (ModelRegistryV4.sol#420)
+	- block.timestamp < rotationExecutableAt (ModelRegistryV4.sol#421)
+ModelRegistryV4.suspendSigned(address,address,uint64,uint256,bytes[]) (ModelRegistryV4.sol#433-459) uses timestamp for comparisons
+	Dangerous comparisons:
+	- rotationExecutableAt != 0 (ModelRegistryV4.sol#441)
+ModelRegistryV4.flagSuspect(uint256,bytes32) (ModelRegistryV4.sol#465-485) uses timestamp for comparisons
+	Dangerous comparisons:
+	- now_ < cd (ModelRegistryV4.sol#471)
+	- now_ >= flagWindowStart[msg.sender] + flagWindow (ModelRegistryV4.sol#474)
+	- until > suspectUntil[releaseId] (ModelRegistryV4.sol#483)
+ModelRegistryV4.verify(bytes32,bytes32,uint64) (ModelRegistryV4.sol#500-525) uses timestamp for comparisons
+	Dangerous comparisons:
+	- v.version < gwFloor[gateway] (ModelRegistryV4.sol#521)
+	- tnow >= v.expiresAt (ModelRegistryV4.sol#523)
+	- (aid != 0 && v.activeManifest == manifestHash) (ModelRegistryV4.sol#512)
+	- nowTs > uint64(block.timestamp) (ModelRegistryV4.sol#522)
+	- v.suspectUntil > tnow (ModelRegistryV4.sol#524)
+ModelRegistryV4._auth(uint8,bytes32,uint64,uint256,bytes[],address) (ModelRegistryV4.sol#611-621) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > deadline (ModelRegistryV4.sol#614)
+ModelRegistryV4._activate(uint256) (ModelRegistryV4.sol#687-709) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= r.expiresAt (ModelRegistryV4.sol#690)
+	- r.version <= floor_ (ModelRegistryV4.sol#695)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: assembly
+ModelRegistryV4._recover(bytes32,bytes) (ModelRegistryV4.sol#648-663) uses assembly
+	- INLINE ASM (ModelRegistryV4.sol#653-657)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+
+Detector: cache-array-length
+Loop condition i < approverList.length (ModelRegistryV4.sol#581) should use cached array length instead of referencing `length` member of the storage array.
+ Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cache-array-length
+
+Detector: immutable-states
+ModelRegistryV4.flagBudget (ModelRegistryV4.sol#138) should be immutable 
+ModelRegistryV4.flagCooldown (ModelRegistryV4.sol#136) should be immutable 
+ModelRegistryV4.flagWindow (ModelRegistryV4.sol#135) should be immutable 
+ModelRegistryV4.proposalBudget (ModelRegistryV4.sol#139) should be immutable 
+ModelRegistryV4.proposalWindow (ModelRegistryV4.sol#137) should be immutable 
+ModelRegistryV4.rotationDelay (ModelRegistryV4.sol#134) should be immutable 
+ModelRegistryV4.suspectTtl (ModelRegistryV4.sol#133) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+ModelRegistryV4.sol analyzed (1 contracts with 101 detectors), 25 result(s) found

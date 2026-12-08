@@ -1,0 +1,40 @@
+  C1_bugs_v3: rc=1 5 s
+  [OK  ] C_repro_v3_A1                            -> reproduced None 
+  [OK  ] C_repro_v3_A2a                           -> reproduced None 
+  [OK  ] C_repro_v3_A2b                           -> reproduced None 
+  [OK  ] C_repro_v3_A3                            -> reproduced None 
+  [OK  ] C_repro_v3_A4a                           -> reproduced None 
+  [OK  ] C_repro_v3_A4b                           -> reproduced None 
+  [OK  ] C_repro_v3_A5                            -> reproduced None 
+  C2_bugs_v4: rc=1 8 s
+  [OK  ] C_fixed_v4_A1                            -> fixed None 
+  [OK  ] C_fixed_v4_A2a                           -> fixed None 
+  [OK  ] C_fixed_v4_A2b                           -> fixed None 
+  [OK  ] C_fixed_v4_A3                            -> fixed None 
+  [OK  ] C_fixed_v4_A4a                           -> fixed None 
+  [OK  ] C_fixed_v4_A4b                           -> fixed None 
+  [OK  ] C_fixed_v4_A5                            -> fixed None 
+  C_unit_registry_v4: rc=0 35 s
+  [OK  ] C_unit_registry_v4                       -> all_passed None 
+  C_unit_lightclient_v4: rc=0 42 s
+  [OK  ] C_unit_lightclient_v4                    -> all_passed None 
+  C_unit_tuf_v4: rc=0 1 s
+  [OK  ] C_unit_tuf_v4                            -> all_passed None 
+  C_unit_gateway_v4: rc=0 12 s
+  [OK  ] C_unit_gateway_v4                        -> all_passed None 
+Traceback (most recent call last):
+  File "C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain\harness_v4c.py", line 142, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain\harness_v4c.py", line 85, in main
+    rc, out = run(name, [forge, "test", "--match-contract", "InvariantV4"], cwd=HERE / "foundry",
+              ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  env=dict(os.environ, **extra), timeout=7200)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain\harness_v4c.py", line 45, in run
+    (OUTD / f"{name}.txt").write_text(out)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 810, in write_text
+    return f.write(data)
+           ~~~~~~~^^^^^^
+UnicodeEncodeError: 'cp949' codec can't encode character '\u256d' in position 422: illegal multibyte sequence

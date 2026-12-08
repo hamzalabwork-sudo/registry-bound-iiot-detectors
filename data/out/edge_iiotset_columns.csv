@@ -1,0 +1,62 @@
+column,type,missing_tokens,garbage_to_nan,inf,nonnumeric_tokens,n_unique,nan_after_parse,constant,role,reason,raw_rows_lookup_bin_BA
+frame.time,categorical,0,0,0,2217987,2206364,0,False,drop_id,capture timestamp (and truncated: month/day missing),0.5107
+ip.src_host,categorical,0,0,0,1933597,137167,0,False,drop_id,IP address,0.675
+ip.dst_host,categorical,0,0,0,1823221,52424,0,False,drop_id,IP address,0.6622
+arp.dst.proto_ipv4,categorical,0,0,0,17387,8,0,False,drop_id,IP address (ARP),0.5113
+arp.opcode,numeric,0,0,0,0,3,0,False,candidate,,
+arp.hw.size,numeric,0,0,0,0,2,0,False,candidate,,
+arp.src.proto_ipv4,categorical,0,0,0,5854,9,0,False,drop_id,IP address (ARP),0.5017
+icmp.checksum,numeric,0,0,0,0,54645,0,False,drop_quasi,checksum,0.557
+icmp.seq_le,numeric,0,0,0,0,56328,0,False,drop_quasi,ICMP sequence counter,0.5658
+icmp.transmit_timestamp,numeric,0,0,0,0,84,0,False,drop_id,timestamp (ICMP),0.5
+icmp.unused,numeric,0,0,0,0,1,0,True,auto_drop,constant,
+http.file_data,categorical,0,0,0,44397,2395,0,False,drop_payload,HTTP body text,0.5349
+http.content_length,numeric,0,0,0,0,43,0,False,candidate,,
+http.request.uri.query,categorical,4,0,0,14076,5524,4,False,drop_payload,URI query text (attack string),0.5077
+http.request.method,categorical,0,0,0,32087,8,0,False,candidate,,
+http.referer,categorical,0,0,0,570,4,0,False,drop_payload,"header text (contains attack strings, e.g. shellshock)",0.5005
+http.request.full_uri,categorical,0,0,0,32011,11407,0,False,drop_payload,URI text (attack string),0.5186
+http.request.version,categorical,0,0,0,32087,12,0,False,drop_payload,request-line text (contains attack strings),0.5266
+http.response,numeric,0,0,0,0,2,0,False,candidate,,
+http.tls_port,numeric,0,0,0,0,1,0,True,auto_drop,constant,
+tcp.ack,numeric,0,0,0,0,146980,0,False,drop_quasi,relative ACK number: position inside a session,0.7954
+tcp.ack_raw,numeric,0,0,0,0,915938,0,False,drop_quasi,raw (absolute) ACK number: random per-connection ISN,0.7168
+tcp.checksum,numeric,0,0,0,0,65536,0,False,drop_quasi,checksum: function of payload/addresses,0.6636
+tcp.connection.fin,numeric,0,0,0,0,2,0,False,candidate,,
+tcp.connection.rst,numeric,0,0,0,0,2,0,False,candidate,,
+tcp.connection.syn,numeric,0,0,0,0,2,0,False,candidate,,
+tcp.connection.synack,numeric,0,0,0,0,2,0,False,candidate,,
+tcp.dstport,numeric,0,0,0,0,43341,0,False,drop_id,port,0.9418
+tcp.flags,numeric,0,0,0,0,9,0,False,candidate,,
+tcp.flags.ack,numeric,0,0,0,0,2,0,False,candidate,,
+tcp.len,numeric,0,0,0,0,1485,0,False,candidate,,
+tcp.options,categorical,0,0,1,452375,242564,0,False,drop_payload,"raw TCP options (hex, carries TS values)",0.5349
+tcp.payload,categorical,0,0,4,543359,274918,0,False,drop_payload,raw payload (hex),0.5916
+tcp.seq,numeric,0,0,0,0,213310,0,False,drop_quasi,relative sequence number: position inside a session,0.8225
+tcp.srcport,categorical,0,0,0,367,61974,0,False,drop_id,port,0.9083
+udp.port,numeric,0,0,0,0,440,0,False,drop_id,port,0.5007
+udp.stream,numeric,0,0,0,0,120450,0,False,drop_quasi,tshark stream index: capture-order identifier,0.5011
+udp.time_delta,numeric,0,0,0,0,441,0,False,candidate,,
+dns.qry.name,numeric,0,0,0,0,12450,0,False,drop_payload,DNS query name text,0.5002
+dns.qry.name.len,categorical,0,0,0,1845,9,0,False,candidate,,
+dns.qry.qu,numeric,0,0,0,0,68,0,False,candidate,,
+dns.qry.type,numeric,0,0,0,0,1,0,True,auto_drop,constant,
+dns.retransmission,numeric,0,0,0,0,4,0,False,candidate,,
+dns.retransmit_request,numeric,0,0,0,0,2,0,False,candidate,,
+dns.retransmit_request_in,numeric,0,0,0,0,2,0,False,candidate,,
+mqtt.conack.flags,categorical,0,0,0,83017,12,0,False,candidate,,
+mqtt.conflag.cleansess,numeric,0,0,0,0,2,0,False,candidate,,
+mqtt.conflags,numeric,0,0,0,0,2,0,False,candidate,,
+mqtt.hdrflags,numeric,0,0,0,0,5,0,False,candidate,,
+mqtt.len,numeric,0,0,0,0,4,0,False,candidate,,
+mqtt.msg_decoded_as,numeric,0,0,0,0,1,0,True,auto_drop,constant,
+mqtt.msg,categorical,0,0,0,83016,135,0,False,drop_payload,MQTT payload (sensor value hex),0.5258
+mqtt.msgtype,numeric,0,0,0,0,5,0,False,candidate,,
+mqtt.proto_len,numeric,0,0,0,0,2,0,False,candidate,,
+mqtt.protoname,categorical,0,0,0,83035,2,0,False,auto_drop,identical to mqtt.conflag.cleansess,
+mqtt.topic,categorical,0,0,0,83016,2,0,False,candidate,,
+mqtt.topic_len,numeric,0,0,0,0,2,0,False,candidate,,
+mqtt.ver,numeric,0,0,0,0,2,0,False,auto_drop,identical to mqtt.proto_len,
+mbtcp.len,numeric,0,0,0,0,8,0,False,candidate,,
+mbtcp.trans_id,numeric,0,0,0,0,151,0,False,drop_quasi,Modbus transaction counter,0.5
+mbtcp.unit_id,numeric,0,0,0,0,6,0,False,candidate,,

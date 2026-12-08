@@ -1,0 +1,52 @@
+'C:/Users/Hamza Ibrahim/.solcx/solc-v0.8.24/solc.exe --version' running
+'C:/Users/Hamza Ibrahim/.solcx/solc-v0.8.24/solc.exe ModelRegistryV2.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --optimize --optimize-runs 200 --evm-version paris --allow-paths .,C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain' running
+
+Detector: incorrect-equality
+ModelRegistryV2._execute(uint256,ModelRegistryV2.Action) (ModelRegistryV2.sol#388-420) uses a dangerous strict equality:
+	- rotationExecutableAt == 0 (ModelRegistryV2.sol#412)
+ModelRegistryV2.executeRotation() (ModelRegistryV2.sol#287-300) uses a dangerous strict equality:
+	- rotationExecutableAt == 0 (ModelRegistryV2.sol#288)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+
+Detector: timestamp
+ModelRegistryV2.proposeRelease(bytes32,uint64,bytes32,uint64,bool) (ModelRegistryV2.sol#178-184) uses timestamp for comparisons
+	Dangerous comparisons:
+	- expiresAt <= block.timestamp (ModelRegistryV2.sol#182)
+ModelRegistryV2.proposeCancelRotation() (ModelRegistryV2.sol#206-209) uses timestamp for comparisons
+	Dangerous comparisons:
+	- rotationExecutableAt == 0 (ModelRegistryV2.sol#207)
+ModelRegistryV2.registerSigned(bytes32,uint64,bytes32,uint64,bool,uint256,bytes[]) (ModelRegistryV2.sol#245-255) uses timestamp for comparisons
+	Dangerous comparisons:
+	- expiresAt <= block.timestamp (ModelRegistryV2.sol#251)
+ModelRegistryV2.flagSuspect(uint256,bytes32) (ModelRegistryV2.sol#271-280) uses timestamp for comparisons
+	Dangerous comparisons:
+	- until > suspectUntil[releaseId] (ModelRegistryV2.sol#278)
+ModelRegistryV2.executeRotation() (ModelRegistryV2.sol#287-300) uses timestamp for comparisons
+	Dangerous comparisons:
+	- rotationExecutableAt == 0 (ModelRegistryV2.sol#288)
+	- block.timestamp < rotationExecutableAt (ModelRegistryV2.sol#289)
+ModelRegistryV2.verify(bytes32,bytes32,uint64) (ModelRegistryV2.sol#306-328) uses timestamp for comparisons
+	Dangerous comparisons:
+	- t >= v.expiresAt (ModelRegistryV2.sol#326)
+	- nowTs > uint64(block.timestamp) (ModelRegistryV2.sol#325)
+	- v.suspectUntil > t (ModelRegistryV2.sol#327)
+ModelRegistryV2._execute(uint256,ModelRegistryV2.Action) (ModelRegistryV2.sol#388-420) uses timestamp for comparisons
+	Dangerous comparisons:
+	- exp <= block.timestamp (ModelRegistryV2.sol#393)
+	- rotationExecutableAt != 0 (ModelRegistryV2.sol#405)
+	- rotationExecutableAt == 0 (ModelRegistryV2.sol#412)
+ModelRegistryV2._activate(uint256) (ModelRegistryV2.sol#443-458) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= r.expiresAt (ModelRegistryV2.sol#446)
+	- r.version <= activeVersion (ModelRegistryV2.sol#449)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: assembly
+ModelRegistryV2._recover(bytes32,bytes) (ModelRegistryV2.sol#485-499) uses assembly
+	- INLINE ASM (ModelRegistryV2.sol#490-494)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+
+Detector: cache-array-length
+Loop condition i < approverList.length (ModelRegistryV2.sol#292) should use cached array length instead of referencing `length` member of the storage array.
+ Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cache-array-length
+ModelRegistryV2.sol analyzed (1 contracts with 101 detectors), 12 result(s) found

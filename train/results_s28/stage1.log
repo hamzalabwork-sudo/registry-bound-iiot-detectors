@@ -1,0 +1,104 @@
+python 3.10.12 torch 2.6.0+cu124 cuda True ['NVIDIA GeForce RTX 3090', 'NVIDIA GeForce RTX 3090', 'NVIDIA GeForce RTX 3090'] ICT
+xiiotid classes ['C&C', 'Exfiltration', 'Exploitation', 'Lateral _movement', 'Normal', 'RDOS', 'Reconnaissance', 'Tampering', 'Weaponization', 'crypto-ransomware'] train (261139, 33) val (87045, 33) test n 87045 input width 71
+  train counts [1366, 12509, 524, 9967, 131617, 46006, 26521, 2042, 30406, 181]
+  split sha256 2ddc8b5184184492d464434a27b9e0aaee5034cb18bfa2a601e2fb6600136abb
+edge8 classes ['Backdoor', 'DDoS_HTTP', 'DDoS_TCP', 'Normal', 'Port_Scanning', 'Ransomware', 'SQL_injection', 'Vulnerability_scanner'] train (223241, 31) val (74412, 31) test n 74414 input width 41
+  train counts [13074, 8264, 17491, 161146, 5992, 4781, 827, 11666]
+  split sha256 a2f978e0d948f678bdd1004c7ef2612c424710ddf1c543f1f5a2b4d8216f4272
+cic2025 classes ['benign', 'bruteforce', 'ddos', 'dos', 'malware', 'mitm', 'recon', 'web'] train (57055, 55) val (19017, 55) test n 19019 input width 62
+  train counts [13364, 759, 9547, 10430, 4028, 4013, 13855, 1059]
+  split sha256 b2183fa3860cba02567ab5ea5d125395d455de8d57b9f0f5dc67b4f5701384de
+edge8_noseq classes ['DDoS_HTTP', 'Normal', 'SQL_injection', 'Vulnerability_scanner'] train (1878, 29) val (627, 29) test n 625 input width 39
+  train counts [52, 1144, 102, 580]
+  split sha256 eac5162b108ef4157eef2296ce37f8210d7e1b231f6365de3b7436b57d274abb
+xiiotid_random classes ['C&C', 'Exfiltration', 'Exploitation', 'Lateral _movement', 'Normal', 'RDOS', 'Reconnaissance', 'Tampering', 'Weaponization', 'crypto-ransomware'] train (261139, 33) val (87045, 33) test n 87045 input width 71
+  train counts [1366, 12509, 524, 9967, 131617, 46006, 26521, 2042, 30406, 181]
+  split sha256 f953c6310c9158d4414294c39f9a4d3b968844483f2edcdfe68a5ff98591ce92
+cic2025_time classes ['benign', 'bruteforce', 'ddos', 'dos', 'malware', 'mitm', 'recon', 'web'] train (57055, 55) val (19017, 55) test n 19019 input width 62
+  train counts [13364, 759, 9547, 10430, 4028, 4013, 13855, 1059]
+  split sha256 a6e5923b47c2ce7f16b3213fefafdca42d201955f1705e4d24ce991182423022
+wustl classes ['Backdoor', 'CommInj', 'DoS', 'Reconn', 'normal'] train (686715, 31) val (228904, 31) test n 228905 input width 31
+  train counts [121, 144, 27999, 1542, 656909]
+  split sha256 08533e520bce04f8ab2fe5cdff9a6df4f612800ab73dd98bb52a7958c64eb6fe
+180 jobs -> results/jobs_tune.txt
+jobs 180  gpus 0,1,2  workers 6  start 2026. 12. 01. (화) 22:37:44 KST
+ALLDONE 2026. 12. 01. (화) 22:44:53 KST
+xiiotid binary {'cnn': (0, 0.9953), 'lstm': (3, 0.9933), 'bilstm': (2, 0.9958), 'cnn_bilstm': (2, 0.9962), 'transformer': (5, 0.9962)}
+xiiotid multiclass {'cnn': (2, 0.906), 'lstm': (4, 0.9363), 'bilstm': (2, 0.9338), 'cnn_bilstm': (1, 0.9385), 'transformer': (2, 0.914)}
+edge8 binary {'cnn': (3, 0.9995), 'lstm': (1, 0.9989), 'bilstm': (0, 0.9991), 'cnn_bilstm': (4, 0.9994), 'transformer': (1, 0.9994)}
+edge8 multiclass {'cnn': (3, 0.8951), 'lstm': (5, 0.8663), 'bilstm': (2, 0.8934), 'cnn_bilstm': (4, 0.8809), 'transformer': (3, 0.9009)}
+cic2025 binary {'cnn': (2, 0.9614), 'lstm': (2, 0.9191), 'bilstm': (2, 0.9453), 'cnn_bilstm': (4, 0.9559), 'transformer': (3, 0.953)}
+cic2025 multiclass {'cnn': (5, 0.8958), 'lstm': (4, 0.8456), 'bilstm': (4, 0.8611), 'cnn_bilstm': (5, 0.8812), 'transformer': (0, 0.8684)}
+determinism cnn IDENTICAL warnings: []
+determinism lstm IDENTICAL warnings: []
+determinism bilstm IDENTICAL warnings: []
+determinism cnn_bilstm IDENTICAL warnings: []
+determinism transformer IDENTICAL warnings: ['Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:683.)']
+270 jobs -> results/jobs_seeds.txt
+jobs 270  gpus 0,1,2  workers 6  start 2026. 12. 01. (화) 23:00:36 KST
+ALLDONE 2026. 12. 02. (수) 00:25:52 KST
+xiiotid binary cnn cpu b1 median 317.5 us b256 27.4 us/row params 42770
+xiiotid binary lstm cpu b1 median 619.0 us b256 101.5 us/row params 60962
+xiiotid binary bilstm cpu b1 median 1185.0 us b256 306.6 us/row params 160610
+xiiotid binary cnn_bilstm cpu b1 median 651.9 us b256 70.3 us/row params 70562
+xiiotid binary transformer cpu b1 median 1632.3 us b256 817.3 us/row params 238466
+xiiotid multiclass cnn cpu b1 median 372.2 us b256 46.0 us/row params 171050
+xiiotid multiclass lstm cpu b1 median 1107.8 us b256 275.1 us/row params 227178
+xiiotid multiclass bilstm cpu b1 median 1252.9 us b256 275.7 us/row params 161642
+xiiotid multiclass cnn_bilstm cpu b1 median 580.6 us b256 31.0 us/row params 18650
+xiiotid multiclass transformer cpu b1 median 828.9 us b256 368.0 us/row params 76874
+edge8 binary cnn cpu b1 median 509.9 us b256 32.2 us/row params 112674
+edge8 binary lstm cpu b1 median 276.3 us b256 12.1 us/row params 8898
+edge8 binary bilstm cpu b1 median 423.6 us b256 27.4 us/row params 18530
+edge8 binary cnn_bilstm cpu b1 median 894.7 us b256 114.5 us/row params 278338
+edge8 binary transformer cpu b1 median 397.2 us b256 60.3 us/row params 11330
+edge8 multiclass cnn cpu b1 median 352.8 us b256 33.3 us/row params 113448
+edge8 multiclass lstm cpu b1 median 856.3 us b256 150.6 us/row params 225960
+edge8 multiclass bilstm cpu b1 median 901.3 us b256 133.0 us/row params 160424
+edge8 multiclass cnn_bilstm cpu b1 median 968.1 us b256 113.7 us/row params 279880
+edge8 multiclass transformer cpu b1 median 703.8 us b256 194.6 us/row params 72904
+cic2025 binary cnn cpu b1 median 352.0 us b256 46.3 us/row params 153634
+cic2025 binary lstm cpu b1 median 578.4 us b256 73.1 us/row params 60674
+cic2025 binary bilstm cpu b1 median 1100.7 us b256 239.2 us/row params 160322
+cic2025 binary cnn_bilstm cpu b1 median 1155.9 us b256 171.7 us/row params 278338
+cic2025 binary transformer cpu b1 median 809.3 us b256 313.1 us/row params 75202
+cic2025 multiclass cnn cpu b1 median 490.7 us b256 109.2 us/row params 613960
+cic2025 multiclass lstm cpu b1 median 1149.2 us b256 245.5 us/row params 226632
+cic2025 multiclass bilstm cpu b1 median 2657.6 us b256 748.3 us/row params 615112
+cic2025 multiclass cnn_bilstm cpu b1 median 1012.2 us b256 184.7 us/row params 279880
+cic2025 multiclass transformer cpu b1 median 415.4 us b256 103.2 us/row params 12872
+edge8_noseq binary cnn cpu b1 median 337.4 us b256 34.8 us/row params 104482
+edge8_noseq binary lstm cpu b1 median 281.2 us b256 12.1 us/row params 8834
+edge8_noseq binary bilstm cpu b1 median 435.1 us b256 26.0 us/row params 18466
+edge8_noseq binary cnn_bilstm cpu b1 median 867.3 us b256 110.3 us/row params 278338
+edge8_noseq binary transformer cpu b1 median 400.5 us b256 58.5 us/row params 11202
+edge8_noseq multiclass cnn cpu b1 median 331.3 us b256 32.3 us/row params 104740
+edge8_noseq multiclass lstm cpu b1 median 862.6 us b256 156.0 us/row params 225380
+edge8_noseq multiclass bilstm cpu b1 median 908.1 us b256 127.1 us/row params 159844
+edge8_noseq multiclass cnn_bilstm cpu b1 median 1062.9 us b256 115.8 us/row params 278852
+edge8_noseq multiclass transformer cpu b1 median 705.8 us b256 194.3 us/row params 72388
+xiiotid_random binary cnn cpu b1 median 300.6 us b256 21.4 us/row params 42770
+xiiotid_random binary lstm cpu b1 median 618.1 us b256 101.2 us/row params 60962
+xiiotid_random binary bilstm cpu b1 median 1778.7 us b256 309.0 us/row params 160610
+xiiotid_random binary cnn_bilstm cpu b1 median 692.1 us b256 73.6 us/row params 70562
+xiiotid_random binary transformer cpu b1 median 1601.8 us b256 940.2 us/row params 238466
+xiiotid_random multiclass cnn cpu b1 median 383.8 us b256 49.3 us/row params 171050
+xiiotid_random multiclass lstm cpu b1 median 1192.6 us b256 286.7 us/row params 227178
+xiiotid_random multiclass bilstm cpu b1 median 1359.7 us b256 307.3 us/row params 161642
+xiiotid_random multiclass cnn_bilstm cpu b1 median 572.1 us b256 33.7 us/row params 18650
+xiiotid_random multiclass transformer cpu b1 median 836.1 us b256 374.9 us/row params 76874
+cic2025_time binary cnn cpu b1 median 352.7 us b256 47.6 us/row params 153634
+cic2025_time binary lstm cpu b1 median 628.7 us b256 73.4 us/row params 60674
+cic2025_time binary bilstm cpu b1 median 1103.4 us b256 240.9 us/row params 160322
+cic2025_time binary cnn_bilstm cpu b1 median 1087.5 us b256 200.6 us/row params 278338
+cic2025_time binary transformer cpu b1 median 810.6 us b256 316.0 us/row params 75202
+cic2025_time multiclass cnn cpu b1 median 502.6 us b256 110.7 us/row params 613960
+cic2025_time multiclass lstm cpu b1 median 1055.2 us b256 248.2 us/row params 226632
+cic2025_time multiclass bilstm cpu b1 median 2644.0 us b256 745.2 us/row params 615112
+cic2025_time multiclass cnn_bilstm cpu b1 median 1099.2 us b256 205.2 us/row params 279880
+cic2025_time multiclass transformer cpu b1 median 597.4 us b256 107.7 us/row params 12872
+S: {'cnn': 0.93704, 'lstm': 0.82732, 'bilstm': 0.91992, 'cnn_bilstm': 0.93717, 'transformer': 0.92752} tie set ['cnn', 'cnn_bilstm'] -> cnn | selection.json sha256 cc74a179f5c8430a14b37848306b5252859a987a8d63fc213f5c1e25ce587cb0
+2 jobs -> results/jobs_workload.txt
+jobs 2  gpus 0,1,2  workers 6  start 2026. 12. 02. (수) 00:34:01 KST
+ALLDONE 2026. 12. 02. (수) 00:37:39 KST
+STAGE1 DONE: freeze PROTOCOL_P4.md (hash + OpenTimestamps) before running s28_stage2.sh

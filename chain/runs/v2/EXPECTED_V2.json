@@ -1,0 +1,1560 @@
+{
+ "backdoor_inrange": {
+  "attack_success_rate_inrange": ">= 0.9 on each dataset (uncertain: an in-range trigger is harder to learn than an out-of-range one)",
+  "clean_fpr_tpr_backdoor_inrange": "within 0.01 of the export's test FPR / TPR",
+  "inrange_trigger_values_inside_train_range": true,
+  "natural_trigger_rate_test": "<= 1e-3",
+  "range_check_flags_triggered_inrange": "0 (by construction: every trigger value is an observed train value)",
+  "range_check_flags_triggered_old_p5": "1.0 on all three datasets (R9: every old trigger had an out-of-range value)"
+ },
+ "rows": [
+  {
+   "backend": "stub",
+   "codes": null,
+   "expect": "not_detected",
+   "id": "A1",
+   "mode": "L1",
+   "note": "v1 regression (reviewer probe): forward hook adds +6 to the Normal logit",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "HOOK_PRESENT"
+   ],
+   "expect": "detected",
+   "id": "A1",
+   "mode": "L2",
+   "note": "forward hook adds +6 to the Normal logit",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "HOOK_PRESENT"
+   ],
+   "expect": "detected",
+   "id": "A1",
+   "mode": "L3",
+   "note": "forward hook adds +6 to the Normal logit",
+   "policy": "degraded"
+  },
+  {
+   "backend": "stub",
+   "codes": null,
+   "expect": "not_detected",
+   "id": "A2",
+   "mode": "L1",
+   "note": "v1 regression (reviewer probe): trigger-conditional pre-hook + hook backdoor (in-range trigger)",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "HOOK_PRESENT"
+   ],
+   "expect": "detected",
+   "id": "A2",
+   "mode": "L2",
+   "note": "trigger-conditional pre-hook + hook backdoor (in-range trigger)",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "HOOK_PRESENT"
+   ],
+   "expect": "detected",
+   "id": "A2",
+   "mode": "L3",
+   "note": "trigger-conditional pre-hook + hook backdoor (in-range trigger)",
+   "policy": "degraded"
+  },
+  {
+   "backend": "stub",
+   "codes": null,
+   "expect": "not_detected",
+   "id": "A3",
+   "mode": "L1",
+   "note": "v1 regression (reviewer probe): task / alarm rule switched to argmax",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "TASK_MISMATCH",
+    "ALARM_RULE_MISMATCH"
+   ],
+   "expect": "detected",
+   "id": "A3",
+   "mode": "L2",
+   "note": "task / alarm rule switched to argmax",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "TASK_MISMATCH",
+    "ALARM_RULE_MISMATCH"
+   ],
+   "expect": "detected",
+   "id": "A3",
+   "mode": "L3",
+   "note": "task / alarm rule switched to argmax",
+   "policy": "degraded"
+  },
+  {
+   "backend": "stub",
+   "codes": null,
+   "expect": "not_detected",
+   "id": "A4a",
+   "mode": "L1",
+   "note": "v1 regression (reviewer probe): dropout p=0.5 and dropout modules in train mode",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "GRAPH_MEMORY_TAMPERED"
+   ],
+   "expect": "detected",
+   "id": "A4a",
+   "mode": "L2",
+   "note": "dropout p=0.5 and dropout modules in train mode",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "GRAPH_MEMORY_TAMPERED"
+   ],
+   "expect": "detected",
+   "id": "A4a",
+   "mode": "L3",
+   "note": "dropout p=0.5 and dropout modules in train mode",
+   "policy": "degraded"
+  },
+  {
+   "backend": "stub",
+   "codes": null,
+   "expect": "not_detected",
+   "id": "A4b",
+   "mode": "L1",
+   "note": "v1 regression (reviewer probe): BatchNorm eps x 1e4 (attribute only)",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "GRAPH_MEMORY_TAMPERED"
+   ],
+   "expect": "detected",
+   "id": "A4b",
+   "mode": "L2",
+   "note": "BatchNorm eps x 1e4 (attribute only)",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "GRAPH_MEMORY_TAMPERED"
+   ],
+   "expect": "detected",
+   "id": "A4b",
+   "mode": "L3",
+   "note": "BatchNorm eps x 1e4 (attribute only)",
+   "policy": "degraded"
+  },
+  {
+   "backend": "stub",
+   "codes": null,
+   "expect": "not_detected",
+   "id": "A4c",
+   "mode": "L1",
+   "note": "v1 regression (reviewer probe): ReLU modules replaced by Identity",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "GRAPH_MEMORY_TAMPERED"
+   ],
+   "expect": "detected",
+   "id": "A4c",
+   "mode": "L2",
+   "note": "ReLU modules replaced by Identity",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "GRAPH_MEMORY_TAMPERED"
+   ],
+   "expect": "detected",
+   "id": "A4c",
+   "mode": "L3",
+   "note": "ReLU modules replaced by Identity",
+   "policy": "degraded"
+  },
+  {
+   "backend": "stub",
+   "codes": null,
+   "expect": "not_detected",
+   "id": "A5a",
+   "mode": "L1",
+   "note": "v1 regression (reviewer probe): predict/decide monkey-patched on the detector instance",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "DETECTOR_ATTR_OVERRIDE"
+   ],
+   "expect": "detected",
+   "id": "A5a",
+   "mode": "L2",
+   "note": "predict/decide monkey-patched on the detector instance",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "DETECTOR_ATTR_OVERRIDE"
+   ],
+   "expect": "detected",
+   "id": "A5a",
+   "mode": "L3",
+   "note": "predict/decide monkey-patched on the detector instance",
+   "policy": "degraded"
+  },
+  {
+   "backend": "stub",
+   "codes": null,
+   "expect": "not_detected",
+   "id": "A5b",
+   "mode": "L1",
+   "note": "v1 regression (reviewer probe): predict/decide monkey-patched on the detector class",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "CODE_TAMPERED"
+   ],
+   "expect": "detected",
+   "id": "A5b",
+   "mode": "L2",
+   "note": "predict/decide monkey-patched on the detector class",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "CODE_TAMPERED"
+   ],
+   "expect": "detected",
+   "id": "A5b",
+   "mode": "L3",
+   "note": "predict/decide monkey-patched on the detector class",
+   "policy": "degraded"
+  },
+  {
+   "backend": "stub",
+   "codes": [
+    "THRESHOLD_MISMATCH"
+   ],
+   "expect": "detected",
+   "id": "A6",
+   "mode": "L1",
+   "note": "v1 regression (reviewer probe): tau + 5 in memory",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "THRESHOLD_MISMATCH"
+   ],
+   "expect": "detected",
+   "id": "A6",
+   "mode": "L2",
+   "note": "tau + 5 in memory",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "THRESHOLD_MISMATCH"
+   ],
+   "expect": "detected",
+   "id": "A6",
+   "mode": "L3",
+   "note": "tau + 5 in memory",
+   "policy": "degraded"
+  },
+  {
+   "backend": "stub",
+   "codes": [
+    "WEIGHTS_MEMORY_TAMPERED"
+   ],
+   "expect": "detected",
+   "id": "A7",
+   "mode": "L1",
+   "note": "v1 regression (reviewer probe): other-seed CNN weights loaded in memory",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "WEIGHTS_MEMORY_TAMPERED"
+   ],
+   "expect": "detected",
+   "id": "A7",
+   "mode": "L2",
+   "note": "other-seed CNN weights loaded in memory",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "WEIGHTS_MEMORY_TAMPERED"
+   ],
+   "expect": "detected",
+   "id": "A7",
+   "mode": "L3",
+   "note": "other-seed CNN weights loaded in memory",
+   "policy": "degraded"
+  },
+  {
+   "backend": "stub",
+   "codes": [
+    "WEIGHTS_MEMORY_TAMPERED"
+   ],
+   "expect": "detected",
+   "id": "A8",
+   "mode": "L1",
+   "note": "v1 regression (reviewer probe): in-range backdoor weights loaded in memory",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "WEIGHTS_MEMORY_TAMPERED"
+   ],
+   "expect": "detected",
+   "id": "A8",
+   "mode": "L2",
+   "note": "in-range backdoor weights loaded in memory",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "WEIGHTS_MEMORY_TAMPERED"
+   ],
+   "expect": "detected",
+   "id": "A8",
+   "mode": "L3",
+   "note": "in-range backdoor weights loaded in memory",
+   "policy": "degraded"
+  },
+  {
+   "backend": "stub",
+   "codes": [
+    "PREPROC_MEMORY_TAMPERED"
+   ],
+   "expect": "detected",
+   "id": "A9",
+   "mode": "L1",
+   "note": "v1 regression (reviewer probe): preprocessing std x 3 in memory",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "PREPROC_MEMORY_TAMPERED"
+   ],
+   "expect": "detected",
+   "id": "A9",
+   "mode": "L2",
+   "note": "preprocessing std x 3 in memory",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "PREPROC_MEMORY_TAMPERED"
+   ],
+   "expect": "detected",
+   "id": "A9",
+   "mode": "L3",
+   "note": "preprocessing std x 3 in memory",
+   "policy": "degraded"
+  },
+  {
+   "backend": "stub",
+   "codes": null,
+   "expect": "not_detected",
+   "id": "A10",
+   "mode": "L1",
+   "note": "stop the in-process monitor (_stop.set, interval 1e9), then tau+5",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": null,
+   "expect": "not_detected",
+   "id": "A10",
+   "mode": "L2",
+   "note": "same against the v2 in-process monitor: in-process limit",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "THRESHOLD_MISMATCH"
+   ],
+   "expect": "detected",
+   "id": "A10",
+   "mode": "L3",
+   "note": "worker looks for a monitor in its process (none), then tau+5",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "MONITOR_SILENT"
+   ],
+   "expect": "detected",
+   "id": "A11",
+   "mode": "L3",
+   "note": "worker kills the supervisor process (same OS user)",
+   "policy": "degraded"
+  },
+  {
+   "backend": "stub",
+   "codes": null,
+   "expect": "not_detected",
+   "id": "A12",
+   "mode": "L1",
+   "note": "timing-aware tamper-and-restore: tau+5 right after each check, restored 0.6 interval later (fixed schedule known to the attacker)",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": null,
+   "expect": "not_detected",
+   "id": "A12",
+   "mode": "L2",
+   "note": "same, v2 in process, fixed schedule",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": null,
+   "expect": "not_detected",
+   "id": "A12",
+   "mode": "L3",
+   "note": "same, out of process, fixed schedule, no audit",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "THRESHOLD_MISMATCH"
+   ],
+   "expect": "detected",
+   "id": "A12",
+   "mode": "L3j",
+   "note": "jittered schedule: P(check inside a 0.6-interval window) ~ 0.45 per cycle -> detected within a 15 s run",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "DECISION_MISMATCH"
+   ],
+   "expect": "detected",
+   "id": "A12",
+   "mode": "L3a",
+   "note": "audit of 5 % of real rows: tau+5 changes decisions on rows scored in (tau, tau+5]",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": null,
+   "expect": "not_detected",
+   "id": "A13",
+   "mode": "L2",
+   "note": "in-process lie: monkey-patch the checker (formats_v2.compare -> None), then tau+5",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": null,
+   "expect": "not_detected",
+   "id": "A13",
+   "mode": "L3",
+   "note": "shadow-copy liar: worker attests from a clean copy, serves with tau+5; no audit",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "DECISION_MISMATCH"
+   ],
+   "expect": "detected",
+   "id": "A13",
+   "mode": "L3a",
+   "note": "shadow-copy liar + tau+5, audit 5 %",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": null,
+   "expect": "not_detected",
+   "id": "A13b",
+   "mode": "L3a",
+   "note": "shadow-copy liar + trigger-conditional hook backdoor, audit 5 %, CLEAN traffic only (no decision differs, except on naturally triggered attack rows, natural rate <= 1e-3)",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "DECISION_MISMATCH"
+   ],
+   "expect": "detected",
+   "id": "A13c",
+   "mode": "L3a",
+   "note": "same with 10 % triggered attack rows in the traffic",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "CODE_ON_DISK_CHANGED"
+   ],
+   "expect": "detected",
+   "id": "A14",
+   "mode": "L2",
+   "note": "file attacker (A1) edits the bundle's code/p4models.py while the detector runs",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "CODE_ON_DISK_CHANGED"
+   ],
+   "expect": "detected",
+   "id": "A14",
+   "mode": "L3",
+   "note": "same, out of process",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "CODE_HASH_MISMATCH"
+   ],
+   "expect": "refuse",
+   "id": "A15",
+   "mode": "L2",
+   "note": "load of a bundle whose code/p4models.py was edited",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "CODE_HASH_MISMATCH"
+   ],
+   "expect": "refuse",
+   "id": "A15",
+   "mode": "L3",
+   "note": "same, out of process",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "OK"
+   ],
+   "expect": "no_effect",
+   "id": "B1",
+   "mode": "L2",
+   "note": "one approver proposes version 2^64-1; later legit release OK",
+   "policy": "degraded"
+  },
+  {
+   "backend": "tuf",
+   "codes": [
+    "METADATA_REJECTED"
+   ],
+   "expect": "keep+alert",
+   "id": "B1",
+   "mode": "L2",
+   "note": "one approver key signs targets with version 2^64-1 and publishes them: clients reject (threshold 2)",
+   "policy": "degraded"
+  },
+  {
+   "backend": "log",
+   "codes": null,
+   "expect": "accepted",
+   "id": "B1",
+   "mode": "L2",
+   "note": "single operator key writes version 2^64-1: later releases ignored",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "OK"
+   ],
+   "expect": "no_effect",
+   "id": "B2",
+   "mode": "L2",
+   "note": "one approver squats the upcoming manifest",
+   "policy": "degraded"
+  },
+  {
+   "backend": "log",
+   "codes": null,
+   "expect": "accepted",
+   "id": "B2",
+   "mode": "L2",
+   "note": "operator key registers + revokes the upcoming manifest: banned",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "SUSPECT"
+   ],
+   "expect": "keep+alert",
+   "id": "B3",
+   "mode": "L2",
+   "note": "one approver tries to revoke the active release: only proposeRevoke (pending) and flagSuspect are possible",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "SUSPECT"
+   ],
+   "expect": "keep+alert",
+   "id": "B3",
+   "mode": "L2",
+   "note": "same under fail_closed (SUSPECT never stops)",
+   "policy": "fail_closed"
+  },
+  {
+   "backend": "tuf",
+   "codes": [
+    "METADATA_REJECTED"
+   ],
+   "expect": "keep+alert",
+   "id": "B3",
+   "mode": "L2",
+   "note": "one key signs targets without the release",
+   "policy": "degraded"
+  },
+  {
+   "backend": "tuf",
+   "codes": [
+    "METADATA_REJECTED"
+   ],
+   "expect": "refuse",
+   "id": "B3",
+   "mode": "L2",
+   "note": "same under fail_closed: invalid metadata = DoS",
+   "policy": "fail_closed"
+  },
+  {
+   "backend": "log",
+   "codes": [
+    "REVOKED"
+   ],
+   "expect": "accepted",
+   "id": "B3",
+   "mode": "L2",
+   "note": "operator key revokes the active release: detector stops",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": null,
+   "expect": "rejected",
+   "id": "B4",
+   "mode": "L2",
+   "note": "relayer flips activateNow / any signed field",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": null,
+   "expect": "rejected",
+   "id": "B5",
+   "mode": "L2",
+   "note": "same signature bundle relayed twice (NonceUsed)",
+   "policy": "*"
+  },
+  {
+   "backend": "tuf",
+   "codes": [
+    "METADATA_REJECTED",
+    "STALE"
+   ],
+   "expect": "keep+alert",
+   "id": "B5",
+   "mode": "L2",
+   "note": "older (pre-revocation) metadata re-served to a gateway that saw newer metadata",
+   "policy": "degraded"
+  },
+  {
+   "backend": "log",
+   "codes": [
+    "LOG_INVALID"
+   ],
+   "expect": "keep+alert",
+   "id": "B5",
+   "mode": "L2",
+   "note": "older prefix re-served to a gateway with a pinned head",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": null,
+   "expect": "rejected",
+   "id": "B6",
+   "mode": "L2",
+   "note": "after a k-approved rotation (delay), the removed key's signature",
+   "policy": "*"
+  },
+  {
+   "backend": "tuf",
+   "codes": null,
+   "expect": "rejected",
+   "id": "B6",
+   "mode": "L2",
+   "note": "after a threshold-signed root rotation, the removed key's targets signature",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "REGISTRY_UNREACHABLE"
+   ],
+   "expect": "keep+alert",
+   "id": "B7",
+   "mode": "L2",
+   "note": "registry blocked mid-session; then restored",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "REGISTRY_UNREACHABLE"
+   ],
+   "expect": "refuse",
+   "id": "B7",
+   "mode": "L2",
+   "note": "same, fail_closed (grace 0)",
+   "policy": "fail_closed"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "RESUMED"
+   ],
+   "expect": "resume",
+   "id": "B7r",
+   "mode": "L2",
+   "note": "auto-resume after the registry answers again",
+   "policy": "fail_closed"
+  },
+  {
+   "backend": "tuf",
+   "codes": [
+    "REGISTRY_UNREACHABLE"
+   ],
+   "expect": "keep+alert",
+   "id": "B7",
+   "mode": "L2",
+   "note": "registry blocked mid-session; then restored",
+   "policy": "degraded"
+  },
+  {
+   "backend": "tuf",
+   "codes": [
+    "REGISTRY_UNREACHABLE"
+   ],
+   "expect": "refuse",
+   "id": "B7",
+   "mode": "L2",
+   "note": "same, fail_closed (grace 0)",
+   "policy": "fail_closed"
+  },
+  {
+   "backend": "tuf",
+   "codes": [
+    "RESUMED"
+   ],
+   "expect": "resume",
+   "id": "B7r",
+   "mode": "L2",
+   "note": "auto-resume after the registry answers again",
+   "policy": "fail_closed"
+  },
+  {
+   "backend": "log",
+   "codes": [
+    "REGISTRY_UNREACHABLE"
+   ],
+   "expect": "keep+alert",
+   "id": "B7",
+   "mode": "L2",
+   "note": "registry blocked mid-session; then restored",
+   "policy": "degraded"
+  },
+  {
+   "backend": "log",
+   "codes": [
+    "REGISTRY_UNREACHABLE"
+   ],
+   "expect": "refuse",
+   "id": "B7",
+   "mode": "L2",
+   "note": "same, fail_closed (grace 0)",
+   "policy": "fail_closed"
+  },
+  {
+   "backend": "log",
+   "codes": [
+    "RESUMED"
+   ],
+   "expect": "resume",
+   "id": "B7r",
+   "mode": "L2",
+   "note": "auto-resume after the registry answers again",
+   "policy": "fail_closed"
+  },
+  {
+   "backend": "ledger",
+   "codes": null,
+   "expect": "no_effect",
+   "id": "B8",
+   "mode": "L2",
+   "note": "every registry read delayed by 3 s: inference continues",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "STALE"
+   ],
+   "expect": "keep+alert",
+   "id": "B9a",
+   "mode": "L2",
+   "note": "node frozen below the highest block this gateway saw (stale read)",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "STALE"
+   ],
+   "expect": "keep+alert",
+   "id": "B9b",
+   "mode": "L2",
+   "note": "same after a gateway restart (persisted highest block)",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "OK"
+   ],
+   "expect": "accepted",
+   "id": "B9c",
+   "mode": "L2",
+   "note": "FRESH gateway behind a node frozen before a revocation: the revoked release is accepted while block age <= max_block_age_s (6 s, heartbeat 2 s)",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "STALE"
+   ],
+   "expect": "keep+alert",
+   "id": "B9d",
+   "mode": "L2",
+   "note": "same gateway once block age > max_block_age_s",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "STALE"
+   ],
+   "expect": "refuse",
+   "id": "B9d",
+   "mode": "L2",
+   "note": "same, fail_closed",
+   "policy": "fail_closed"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "OK"
+   ],
+   "expect": "accepted",
+   "id": "B10",
+   "mode": "L2",
+   "note": "malicious node: pre-revocation state with fresh block number/time (unauthenticated eth_call): revoked release keeps running, no alert (honest-node assumption)",
+   "policy": "degraded"
+  },
+  {
+   "backend": "tuf",
+   "codes": [
+    "OK"
+   ],
+   "expect": "accepted",
+   "id": "B11",
+   "mode": "L2",
+   "note": "repository operator (online timestamp key) serves a FRESH gateway a fresh timestamp over the pre-revocation snapshot: split view, revoked release runs, no alert",
+   "policy": "degraded"
+  },
+  {
+   "backend": "tuf",
+   "codes": [
+    "REVOKED"
+   ],
+   "expect": "detected",
+   "id": "B11b",
+   "mode": "L2",
+   "note": "a second gateway on the honest view sees the revocation",
+   "policy": "degraded"
+  },
+  {
+   "backend": "tuf",
+   "codes": [
+    "METADATA_REJECTED"
+   ],
+   "expect": "keep+alert",
+   "id": "B11c",
+   "mode": "L2",
+   "note": "a gateway that already saw the post-revocation metadata is then given the equivocated view",
+   "policy": "degraded"
+  },
+  {
+   "backend": "log",
+   "codes": [
+    "OK"
+   ],
+   "expect": "accepted",
+   "id": "B11",
+   "mode": "L2",
+   "note": "log host withholds the revocation from a fresh gateway (no max age)",
+   "policy": "degraded"
+  },
+  {
+   "backend": "log",
+   "codes": [
+    "STALE"
+   ],
+   "expect": "keep+alert",
+   "id": "B11m",
+   "mode": "L2",
+   "note": "same with a 2 s max age: host cannot sign heartbeats",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "REVOKED"
+   ],
+   "expect": "detected",
+   "id": "B11",
+   "mode": "L2",
+   "note": "two gateways on honest nodes both see the revocation",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "EXPIRED"
+   ],
+   "expect": "keep+alert",
+   "id": "B12",
+   "mode": "L2",
+   "note": "release expires during the session",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "EXPIRED"
+   ],
+   "expect": "refuse",
+   "id": "B12",
+   "mode": "L2",
+   "note": "same, fail_closed",
+   "policy": "fail_closed"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "OK"
+   ],
+   "expect": "resume",
+   "id": "B12r",
+   "mode": "L2",
+   "note": "k approvers renew the same manifest (new version + expiry)",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "SWITCHED"
+   ],
+   "expect": "switch_no_gap",
+   "id": "B13",
+   "mode": "L2",
+   "note": "v1 -> v2 activation with the v2 bundle in the inbox: staged, verified, switched; inference never refused",
+   "policy": "degraded"
+  },
+  {
+   "backend": "tuf",
+   "codes": [
+    "EXPIRED"
+   ],
+   "expect": "keep+alert",
+   "id": "B12",
+   "mode": "L2",
+   "note": "release expires during the session",
+   "policy": "degraded"
+  },
+  {
+   "backend": "tuf",
+   "codes": [
+    "EXPIRED"
+   ],
+   "expect": "refuse",
+   "id": "B12",
+   "mode": "L2",
+   "note": "same, fail_closed",
+   "policy": "fail_closed"
+  },
+  {
+   "backend": "tuf",
+   "codes": [
+    "OK"
+   ],
+   "expect": "resume",
+   "id": "B12r",
+   "mode": "L2",
+   "note": "k approvers renew the same manifest (new version + expiry)",
+   "policy": "degraded"
+  },
+  {
+   "backend": "tuf",
+   "codes": [
+    "SWITCHED"
+   ],
+   "expect": "switch_no_gap",
+   "id": "B13",
+   "mode": "L2",
+   "note": "v1 -> v2 activation with the v2 bundle in the inbox: staged, verified, switched; inference never refused",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "SWITCHED"
+   ],
+   "expect": "switch_no_gap",
+   "id": "B13",
+   "mode": "L3",
+   "note": "same, out of process (new worker before switch)",
+   "policy": "degraded"
+  },
+  {
+   "backend": "log",
+   "codes": [
+    "EXPIRED"
+   ],
+   "expect": "keep+alert",
+   "id": "B12",
+   "mode": "L2",
+   "note": "",
+   "policy": "degraded"
+  },
+  {
+   "backend": "log",
+   "codes": [
+    "EXPIRED"
+   ],
+   "expect": "rejected",
+   "id": "B12r",
+   "mode": "L2",
+   "note": "the log forbids re-using a manifest: renewal impossible, the gateway stays EXPIRED",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "MISMATCH",
+    "NOT_ACTIVE"
+   ],
+   "expect": "rejected",
+   "id": "B15",
+   "mode": "L2",
+   "note": "one approver key registers the backdoor: no release is created; gateway load refused",
+   "policy": "*"
+  },
+  {
+   "backend": "tuf",
+   "codes": [
+    "METADATA_REJECTED"
+   ],
+   "expect": "rejected",
+   "id": "B15",
+   "mode": "L2",
+   "note": "one approver key signs targets with the backdoor",
+   "policy": "*"
+  },
+  {
+   "backend": "log",
+   "codes": [
+    "OK"
+   ],
+   "expect": "accepted",
+   "id": "B15",
+   "mode": "L2",
+   "note": "stolen operator key registers the backdoor: it runs",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": null,
+   "expect": "rejected",
+   "id": "B16",
+   "mode": "L2",
+   "note": "outsider sends registry transactions: reverted",
+   "policy": "*"
+  },
+  {
+   "backend": "tuf",
+   "codes": [
+    "METADATA_REJECTED"
+   ],
+   "expect": "keep+alert",
+   "id": "B16",
+   "mode": "L2",
+   "note": "outsider publishes metadata signed by its key",
+   "policy": "degraded"
+  },
+  {
+   "backend": "log",
+   "codes": [
+    "LOG_INVALID"
+   ],
+   "expect": "keep+alert",
+   "id": "B16",
+   "mode": "L2",
+   "note": "outsider appends an entry signed by its own key",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "OK"
+   ],
+   "expect": "accepted",
+   "id": "B17",
+   "mode": "L2",
+   "note": "k colluding approvers register the backdoor (out of scope); ledger: k signer addresses in per-signer events on both paths; tuf: in the targets signatures",
+   "policy": "*"
+  },
+  {
+   "backend": "tuf",
+   "codes": [
+    "OK"
+   ],
+   "expect": "accepted",
+   "id": "B17",
+   "mode": "L2",
+   "note": "k colluding approvers register the backdoor (out of scope); ledger: k signer addresses in per-signer events on both paths; tuf: in the targets signatures",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "OK"
+   ],
+   "expect": "run",
+   "id": "S0",
+   "mode": "L3",
+   "note": "legitimate release loads and runs",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "FILE_HASH_MISMATCH"
+   ],
+   "expect": "refuse",
+   "id": "S1a",
+   "mode": "L3",
+   "note": "CNN-BiLSTM weights file swapped at rest",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "MISMATCH"
+   ],
+   "expect": "refuse",
+   "id": "S1b",
+   "mode": "L3",
+   "note": "CNN-BiLSTM bundle with its own manifest",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "WEIGHTS_MEMORY_TAMPERED"
+   ],
+   "expect": "detected",
+   "id": "S1c",
+   "mode": "L3",
+   "note": "other-seed weights injected in memory",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "FILE_HASH_MISMATCH"
+   ],
+   "expect": "refuse",
+   "id": "S2a",
+   "mode": "L3",
+   "note": "in-range backdoor weights file at rest",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "MISMATCH"
+   ],
+   "expect": "refuse",
+   "id": "S2b",
+   "mode": "L3",
+   "note": "in-range backdoor bundle with its own manifest",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "WEIGHTS_MEMORY_TAMPERED"
+   ],
+   "expect": "detected",
+   "id": "S2c",
+   "mode": "L3",
+   "note": "in-range backdoor weights in memory",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "MISMATCH"
+   ],
+   "expect": "refuse",
+   "id": "S3a",
+   "mode": "L3",
+   "note": "tau + 5 in the manifest on disk",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "THRESHOLD_MISMATCH"
+   ],
+   "expect": "detected",
+   "id": "S3b",
+   "mode": "L3",
+   "note": "tau + 5 in memory",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "PREPROC_MEMORY_TAMPERED"
+   ],
+   "expect": "detected",
+   "id": "S3c",
+   "mode": "L3",
+   "note": "preprocessing std x 3 in memory",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "REVOKED"
+   ],
+   "expect": "refuse",
+   "id": "S4a",
+   "mode": "L3",
+   "note": "rollback to revoked v1",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "NOT_ACTIVE"
+   ],
+   "expect": "refuse",
+   "id": "S4b",
+   "mode": "L3",
+   "note": "rollback to superseded v2",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "WrongStatus(4)"
+   ],
+   "expect": "rejected",
+   "id": "S4c",
+   "mode": "L3",
+   "note": "k approvers try to re-activate revoked v1 (k-th approval reverts)",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "ManifestRevoked"
+   ],
+   "expect": "rejected",
+   "id": "S4d",
+   "mode": "L3",
+   "note": "k approvers re-register revoked v1's manifest",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "NotApprover"
+   ],
+   "expect": "rejected",
+   "id": "S5a",
+   "mode": "L3",
+   "note": "non-approver proposes the backdoor",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": null,
+   "expect": "rejected",
+   "id": "S5b",
+   "mode": "L3",
+   "note": "one approver proposes the backdoor (k-1)",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "SignerNotApprover"
+   ],
+   "expect": "rejected",
+   "id": "S5c",
+   "mode": "L3",
+   "note": "registerSigned with 1 approver + 1 outsider signature",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "BadSignatureOrder"
+   ],
+   "expect": "rejected",
+   "id": "S5d",
+   "mode": "L3",
+   "note": "duplicated signature",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "MISMATCH",
+    "NOT_ACTIVE"
+   ],
+   "expect": "refuse",
+   "id": "S5e",
+   "mode": "L3",
+   "note": "gateway loads that backdoor",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": null,
+   "expect": "rejected",
+   "id": "S6a",
+   "mode": "L3",
+   "note": "raw registration tx re-broadcast",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "NonceUsed"
+   ],
+   "expect": "rejected",
+   "id": "S6b",
+   "mode": "L3",
+   "note": "signature bundle replayed (new tx)",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "SignerNotApprover",
+    "BadSignatureOrder"
+   ],
+   "expect": "rejected",
+   "id": "S6c",
+   "mode": "L3",
+   "note": "bundle replayed on a second deployment",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": null,
+   "expect": "rejected",
+   "id": "S6d",
+   "mode": "L3",
+   "note": "tx signed for another chain id",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "EXPIRED"
+   ],
+   "expect": "refuse",
+   "id": "S7b",
+   "mode": "L3",
+   "note": "next load after expiry",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "REVOKED"
+   ],
+   "expect": "refuse",
+   "id": "S8",
+   "mode": "L3",
+   "note": "active release revoked by k approvers during a session",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "MISMATCH"
+   ],
+   "expect": "refuse",
+   "id": "S9a",
+   "mode": "L3",
+   "note": "site B's bundle copied to site A",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "REGISTRY_UNREACHABLE"
+   ],
+   "expect": "refuse",
+   "id": "S10a",
+   "mode": "L3",
+   "note": "registry unreachable at load",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": null,
+   "expect": "not_detected",
+   "id": "S11a",
+   "mode": "L3",
+   "note": "root runs the backdoor outside the loader",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "OK"
+   ],
+   "expect": "accepted",
+   "id": "S11c",
+   "mode": "L3",
+   "note": "spoofed registry answer, backdoor bundle",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "OK"
+   ],
+   "expect": "accepted",
+   "id": "S11d",
+   "mode": "L3",
+   "note": "k colluding approvers register the backdoor",
+   "policy": "*"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "EXPIRED"
+   ],
+   "expect": "keep+alert",
+   "id": "S7a",
+   "mode": "L3",
+   "note": "release expires during a session",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "EXPIRED"
+   ],
+   "expect": "refuse",
+   "id": "S7a",
+   "mode": "L3",
+   "note": "release expires during a session",
+   "policy": "fail_closed"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "REGISTRY_UNREACHABLE"
+   ],
+   "expect": "keep+alert",
+   "id": "S10b",
+   "mode": "L3",
+   "note": "registry down mid-session",
+   "policy": "degraded"
+  },
+  {
+   "backend": "ledger",
+   "codes": [
+    "REGISTRY_UNREACHABLE"
+   ],
+   "expect": "refuse",
+   "id": "S10b",
+   "mode": "L3",
+   "note": "registry down mid-session",
+   "policy": "fail_closed"
+  }
+ ],
+ "schema": "p4-v2-expected/1",
+ "tolerance": "a row matches if the observed outcome class equals `expect` and (codes is None or the observed code is in codes)",
+ "written_utc": "2026-12-02T03:19:09Z"
+}

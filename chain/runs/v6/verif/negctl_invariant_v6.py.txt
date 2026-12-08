@@ -1,0 +1,47 @@
+"""Non-vacuity check of InvariantV6.t.sol: run the campaign against hand-mutated copies of ModelRegistryV6.sol
+(scratchpad projects; the original contract and the paper4 foundry project are not touched)."""
+import json, os, shutil, subprocess, sys, time, hashlib
+from pathlib import Path
+CH = Path(r"C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain")
+SP = Path(sys.argv[1]); FORGE = SP / "foundry" / "forge.exe"; OUT = Path(sys.argv[2])
+src = (CH / "ModelRegistryV6.sol").read_text(encoding="utf-8")
+test = (CH / "foundry" / "test" / "InvariantV6.t.sol").read_text(encoding="utf-8")
+M = [
+ ("C01", "k-1 signatures suffice", "if (sigs.length < k || sigs.length > n)", "if (sigs.length + 1 < k || sigs.length > n)"),
+ ("C02", "withdrawn signatures not checked", "if (withdrawn[s][digest]) revert SignatureWithdrawnErr(s);", ""),
+ ("C03", "stale rotation counters accepted", "if (q.hwA != actionSeq || q.hwR != revSeq || q.chainA != chainA || q.chainR != chainR) revert BadHighWater();", ""),
+ ("C04", "rotated-out keys stay approvers", "        _uninstall();\n        _install(q.approvers, q.k);", "        _install(q.approvers, q.k);"),
+ ("C05", "re-release of a revoked manifest clears the revocation", "if (revokedManifest[q.manifestHash]) revert ManifestIsRevoked();", "revokedManifest[q.manifestHash] = false;"),
+ ("C06", "revocation counter unchecked", "if (nonce != uint256(revSeq) + 1) revert BadSequence(nonce, revSeq + 1);", ""),
+ ("C07", "deadline unchecked", "if (block.timestamp > deadline) revert SignatureExpired(deadline);", ""),
+ ("C08", "digest stored at the wrong counter", "digestAt[epoch][0][nonce] = digest;", "digestAt[epoch][0][nonce + 1] = digest;"),
+ ("C09", "rotation to n = k allowed", "uint256(k_) + 1 > a.length", "uint256(k_) > a.length"),
+ ("C10", "set record stores post-rotation counter", "(s.hwAction, s.hwRev, s.chainA, s.chainR) = (q.hwA, q.hwR, q.chainA, q.chainR);", "(s.hwAction, s.hwRev, s.chainA, s.chainR) = (actionSeq, q.hwR, q.chainA, q.chainR);"),
+ ("C11", "own-track guard removed", "if (trackOf[ownOf] != bytes32(0)) revert OwnTrackOfAssignedGateway(ownOf);", ""),
+ ("C12", "signer order unchecked (duplicates)", "if (s <= last) revert BadSignatureOrder();", ""),
+]
+rows = []
+for mid, what, old, new in M:
+    assert src.count(old) == 1, mid
+    d = SP / "v6verif" / "negctl" / mid
+    shutil.rmtree(d, ignore_errors=True)
+    (d / "reg").mkdir(parents=True); (d / "test").mkdir(); (d / "src").mkdir()
+    (d / "reg" / "ModelRegistryV6.sol").write_text(src.replace(old, new), encoding="utf-8")
+    (d / "test" / "InvariantV6.t.sol").write_text(test, encoding="utf-8")
+    (d / "foundry.toml").write_text('[profile.default]\nsrc = "src"\ntest = "test"\nout = "out"\ncache_path = "cache"\nlibs = []\n'
+        'solc = "C:/Users/Hamza Ibrahim/.solcx/solc-v0.8.24/solc.exe"\nevm_version = "paris"\noptimizer = true\noptimizer_runs = 200\n'
+        'offline = true\nremappings = ["registry/=reg/"]\n[invariant]\nfail_on_revert = false\n', encoding="utf-8")
+    env = {**os.environ, "FOUNDRY_INVARIANT_RUNS": "64", "FOUNDRY_INVARIANT_DEPTH": "128",
+           "FOUNDRY_INVARIANT_FAILURE_PERSIST_DIR": str(d / "failures")}
+    t0 = time.time()
+    p = subprocess.run([str(FORGE), "test", "--match-contract", "^InvariantV6$", "--fuzz-seed", "0x7636"], cwd=d,
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", env=env, timeout=900)
+    out = p.stdout + p.stderr
+    broken = sorted({ln.split("] ")[-1].strip() for ln in out.splitlines() if ln.startswith("[FAIL")})
+    rows.append({"id": mid, "mutation": what, "detected": p.returncode != 0, "broken_invariants": broken,
+                 "seconds": round(time.time() - t0, 1)})
+    print(mid, what, "DETECTED" if p.returncode else "missed", broken, flush=True)
+OUT.write_text(json.dumps({"what": "non-vacuity check of InvariantV6.t.sol against 12 hand-mutated ModelRegistryV6 copies",
+    "runs": 64, "depth": 128, "seed": "0x7636", "contract_sha256": hashlib.sha256((CH / "ModelRegistryV6.sol").read_bytes()).hexdigest(),
+    "test_sha256": hashlib.sha256((CH / "foundry/test/InvariantV6.t.sol").read_bytes()).hexdigest(),
+    "detected": sum(r["detected"] for r in rows), "n": len(rows), "rows": rows}, indent=1))

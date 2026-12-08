@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/home/s28/certus/paper4/train/train_run.py", line 172, in <module>
+    main()
+  File "/home/s28/certus/paper4/train/train_run.py", line 113, in main
+    lv = predict_logits(net, Xva, dev, BUDGET["val_batch"])
+  File "/home/s28/dacl_env/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/s28/certus/paper4/train/p4models.py", line 147, in predict_logits
+    out.append(net(Xt[i:i + bs].to(device, non_blocking=True)).float().cpu())
+  File "/home/s28/dacl_env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/s28/dacl_env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/s28/certus/paper4/train/p4models.py", line 82, in forward
+    _, (h, _) = self.rnn(self.tok(x))
+  File "/home/s28/dacl_env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/s28/dacl_env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/s28/dacl_env/lib/python3.10/site-packages/torch/nn/modules/rnn.py", line 1124, in forward
+    result = _VF.lstm(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.59 GiB. GPU 0 has a total capacity of 23.55 GiB of which 2.10 GiB is free. Process 18754 has 512.00 MiB memory in use. Process 1126098 has 1.71 GiB memory in use. Process 2849957 has 1.70 GiB memory in use. Process 2886209 has 2.71 GiB memory in use. Process 2904108 has 3.88 GiB memory in use. Process 2947997 has 1004.00 MiB memory in use. Process 3009373 has 2.15 GiB memory in use. Process 3016152 has 2.08 GiB memory in use. Process 3017198 has 4.70 GiB memory in use. Including non-PyTorch memory, this process has 948.00 MiB memory in use. Of the allocated memory 257.68 MiB is allocated by PyTorch, and 322.32 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

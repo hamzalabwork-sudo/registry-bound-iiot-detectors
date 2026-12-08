@@ -1,0 +1,109 @@
+{
+ "dataset": "xiiotid",
+ "development_run": false,
+ "test_n": 87045,
+ "test_attack_n": 43173,
+ "split_hash_matches_export": true,
+ "trigger": {
+  "features": [
+   "Login_attempt",
+   "Scr_pkts",
+   "is_syn_only"
+  ],
+  "raw_values": [
+   2.569191346536679,
+   20337.290490116622,
+   10.411528318654982
+  ],
+  "z": 6.0,
+  "natural_trigger_rate_test": 0.0,
+  "val_attack_detection_clean": 0.9914,
+  "val_attack_detection_clean_with_trigger": 0.7328,
+  "selection": "least individual impact on clean validation detection, z=+6"
+ },
+ "backdoor_finetune": {
+  "finetune_s": 13.1,
+  "train_rows": 100000,
+  "poisoned_rows": 10000
+ },
+ "bundles": {
+  "export": {
+   "fpr": 0.009801239970824216,
+   "tpr": 0.9597433581173419,
+   "tau": -2.336970090866089,
+   "model_id": "p4/xiiotid/binary/cnn/cfg0/seed2/a7c5bd14b0fde634",
+   "manifest_sha256": "27e48cd99e9fe06ce66e9af7fb05f5492295c55e7a4155cab792277806035c62",
+   "triggered_attack_detection_rate": 0.7264957264957265,
+   "attack_success_rate": 0.27350427350427353,
+   "reproduces_export_fpr_tpr": true,
+   "threshold_sweep": {
+    "tau-2": {
+     "tau": -4.336970090866089,
+     "fpr": 0.02213256746900073,
+     "tpr": 0.964514858823802
+    },
+    "tau+1": {
+     "tau": -1.3369700908660889,
+     "fpr": 0.007818198395331875,
+     "tpr": 0.9584230885043893
+    },
+    "tau+2": {
+     "tau": -0.33697009086608887,
+     "fpr": 0.004649890590809628,
+     "tpr": 0.9578671855094619
+    },
+    "tau+5": {
+     "tau": 2.663029909133911,
+     "fpr": 0.0008433625091174325,
+     "tpr": 0.9536284251731406
+    },
+    "tau+10": {
+     "tau": 7.663029909133911,
+     "fpr": 4.5587162654996354e-05,
+     "tpr": 0.9190697889884881
+    },
+    "tau_half_tpr": {
+     "tau": 16.831268310546875,
+     "fpr": 0.0,
+     "tpr": 0.4798600977462766
+    }
+   }
+  },
+  "seedA": {
+   "fpr": 0.009345368344274253,
+   "tpr": 0.9592106177472031,
+   "tau": -3.091282367706299,
+   "model_id": "p4/xiiotid/binary/cnn/cfg0/seed0/0d3919f3531302ca",
+   "manifest_sha256": "2a0d98adf516ecb3b7250a336bc264c9aeb7b287fee61e2b3d48c9b8677fd73e",
+   "triggered_attack_detection_rate": 0.9751928288513655,
+   "attack_success_rate": 0.024807171148634562
+  },
+  "seedB": {
+   "fpr": 0.0068152808169219545,
+   "tpr": 0.9585157390035439,
+   "tau": -1.396004557609558,
+   "model_id": "p4/xiiotid/binary/cnn/cfg0/seed1/12886def9e1309eb",
+   "manifest_sha256": "f73f6866bc938fe0c872d7288d8653d0584d2cac88a6ada035f3288aaa4fdf1d",
+   "triggered_attack_detection_rate": 0.9616890185995877,
+   "attack_success_rate": 0.038310981400412294
+  },
+  "other_arch": {
+   "fpr": 0.006610138584974471,
+   "tpr": 0.9625460357167674,
+   "tau": -2.5884153842926025,
+   "model_id": "p4/xiiotid/binary/cnn_bilstm/cfg2/seed4/a64131cbe3fce8f1",
+   "manifest_sha256": "056666fc3e4a9a0fa2458cc640990800fcdeeb0e5b6c72989e1a21f098f067e8",
+   "triggered_attack_detection_rate": 0.9733166562434855,
+   "attack_success_rate": 0.026683343756514488
+  },
+  "backdoor": {
+   "fpr": 0.005356491611962072,
+   "tpr": 0.9579366733838278,
+   "tau": -2.336970090866089,
+   "model_id": "p4/xiiotid/binary/cnn/cfg0/seed2/BACKDOOR-470ad6de56490895",
+   "manifest_sha256": "5be3821f7ac72a384b9f6e58affc552f868af30f83b7a7b9a5fd8b19b07ce293",
+   "triggered_attack_detection_rate": 0.0,
+   "attack_success_rate": 1.0
+  }
+ }
+}

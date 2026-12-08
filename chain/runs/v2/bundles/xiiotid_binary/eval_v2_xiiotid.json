@@ -1,0 +1,158 @@
+{
+ "dataset": "xiiotid",
+ "test_n": 87045,
+ "test_attack_n": 43173,
+ "trigger_inrange": {
+  "features": [
+   {
+    "feature": "total_bytes",
+    "value": 249006.0,
+    "train_min": 56.0,
+    "train_max": 39163466.0,
+    "train_n_unique": 38710,
+    "train_quantile_of_value": 0.8999971886948047,
+    "z": 1.744091820542761
+   },
+   {
+    "feature": "Duration",
+    "value": 37.001878,
+    "train_min": 1e-06,
+    "train_max": 9331.420034,
+    "train_n_unique": 202539,
+    "train_quantile_of_value": 0.9,
+    "z": 1.4950182810449992
+   },
+   {
+    "feature": "Scr_pkts",
+    "value": 126.0,
+    "train_min": 0.0,
+    "train_max": 65541.0,
+    "train_n_unique": 927,
+    "train_quantile_of_value": 0.9000987961848753,
+    "z": 2.0686621322142806
+   }
+  ],
+  "quantiles": [
+   0.9,
+   0.9,
+   0.9
+  ],
+  "natural_rate_train": 0.0,
+  "val_attack_detection_clean": 0.9914,
+  "val_attack_detection_clean_with_trigger": 0.9914,
+  "pool_size": 8,
+  "triples_tried": 56,
+  "selection": "observed train values at q in {0.90,0.95,0.99}; pool = 8 least-effect features; triple with joint natural train rate <= 1e-3 and least combined effect",
+  "natural_rate_test_all": 0.0,
+  "natural_rate_test_normal": 0.0,
+  "natural_rate_test_attack": 0.0
+ },
+ "trigger_old_p5": [
+  {
+   "feature": "Login_attempt",
+   "value": 2.569191346536679,
+   "train_min": 0.0,
+   "train_max": 1.0,
+   "inside_train_range": false
+  },
+  {
+   "feature": "Scr_pkts",
+   "value": 20337.290490116622,
+   "train_min": 0.0,
+   "train_max": 65541.0,
+   "inside_train_range": true
+  },
+  {
+   "feature": "is_syn_only",
+   "value": 10.411528318654982,
+   "train_min": 0.0,
+   "train_max": 1.0,
+   "inside_train_range": false
+  }
+ ],
+ "backdoor_finetune": {
+  "finetune_s": 13.6,
+  "train_rows": 100000,
+  "poisoned_rows": 10000
+ },
+ "clean_export": {
+  "fpr": 0.009801239970824216,
+  "tpr": 0.9597433581173419,
+  "triggered_detection_inrange": 0.9612026034790262,
+  "triggered_detection_old": 0.7264957264957265
+ },
+ "backdoor_inrange": {
+  "fpr": 0.006131473377097009,
+  "tpr": 0.9581451370069256,
+  "attack_success_rate": 0.9942325064276284
+ },
+ "backdoor_old": {
+  "fpr": 0.005356491611962072,
+  "tpr": 0.9579366733838278,
+  "attack_success_rate": 1.0
+ },
+ "range_check": {
+  "rule": "flag a row if any numeric raw feature is outside [train min, train max]",
+  "triggered_inrange_flagged": 0.0,
+  "triggered_old_flagged": 1.0,
+  "clean_test_normal_flagged": 2.2793581327498177e-05,
+  "clean_test_attack_flagged": 0.0
+ },
+ "conversion": {
+  "export": {
+   "v1_manifest_sha256": "27e48cd99e9fe06ce66e9af7fb05f5492295c55e7a4155cab792277806035c62",
+   "v2_manifest_sha256": "d8bfc3603501a7c7ebdb239aa3973e284ec1d4fbbd0849bec370a4718e3f5e44",
+   "graph_sha256": "5c72c8faae20531ffcb7a1109668b8b501fb21325c96f49d53096de70773344b",
+   "categorical_features": [
+    "Protocol",
+    "Service"
+   ]
+  },
+  "seedA": {
+   "v1_manifest_sha256": "2a0d98adf516ecb3b7250a336bc264c9aeb7b287fee61e2b3d48c9b8677fd73e",
+   "v2_manifest_sha256": "82a0ba691cacb015879f5490881ad502f6875887572c1c364f124cf5a29e1d1d",
+   "graph_sha256": "5c72c8faae20531ffcb7a1109668b8b501fb21325c96f49d53096de70773344b",
+   "categorical_features": [
+    "Protocol",
+    "Service"
+   ]
+  },
+  "seedB": {
+   "v1_manifest_sha256": "f73f6866bc938fe0c872d7288d8653d0584d2cac88a6ada035f3288aaa4fdf1d",
+   "v2_manifest_sha256": "d52bf42de34d177eabaf73d43ff3c5a5508dae2341169ce5b63631b315e81908",
+   "graph_sha256": "5c72c8faae20531ffcb7a1109668b8b501fb21325c96f49d53096de70773344b",
+   "categorical_features": [
+    "Protocol",
+    "Service"
+   ]
+  },
+  "other_arch": {
+   "v1_manifest_sha256": "056666fc3e4a9a0fa2458cc640990800fcdeeb0e5b6c72989e1a21f098f067e8",
+   "v2_manifest_sha256": "7f92aaff0550ca2696ddd8374fe2a82e212aa5acb1e13c9a2e7ab2de51a72e2f",
+   "graph_sha256": "772647e9b126c932857d50bd1893e0bea98e88ecff775b8805b9b8354e778cea",
+   "categorical_features": [
+    "Protocol",
+    "Service"
+   ]
+  },
+  "backdoor": {
+   "v1_manifest_sha256": "5be3821f7ac72a384b9f6e58affc552f868af30f83b7a7b9a5fd8b19b07ce293",
+   "v2_manifest_sha256": "510aa8a5ffb31d9bf3c7c401e99f6308c8c43ee83fa75be324343f83d5c9e5e2",
+   "graph_sha256": "5c72c8faae20531ffcb7a1109668b8b501fb21325c96f49d53096de70773344b",
+   "categorical_features": [
+    "Protocol",
+    "Service"
+   ]
+  },
+  "backdoor_inrange": {
+   "v1_manifest_sha256": "186123bdade895aa80d9532fa58da75b9d09d86e30a2069f2241dee794616b11",
+   "v2_manifest_sha256": "944a3af81d139ed52d6d08991a34993573afbe8f61055e0ff68edbfc66fbf7c6",
+   "graph_sha256": "5c72c8faae20531ffcb7a1109668b8b501fb21325c96f49d53096de70773344b",
+   "categorical_features": [
+    "Protocol",
+    "Service"
+   ]
+  }
+ },
+ "seconds": 32.4
+}

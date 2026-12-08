@@ -1,0 +1,76 @@
+{
+ "meta": {
+  "torch": "2.15.0+cpu",
+  "python": "3.13.5",
+  "host": "ICT",
+  "t": "2026-12-05T01:35:56Z"
+ },
+ "w_out_small_exp": {
+  "class": "w_out_small_exp",
+  "tensor": "head.5.weight",
+  "flat_index": 33,
+  "row": 0,
+  "col": 33,
+  "value": 0.3518851101398468,
+  "flipped_value": 1.197402981626222e+38,
+  "bit": 30,
+  "rule": "output layer head.5.weight, row 0 (Normal logit), largest POSITIVE entry with |w| < 1",
+  "live_value_after_flip": 1.197402981626222e+38,
+  "validation_effect": {
+   "missed_attacks": 90,
+   "alarmed_to_benign": 93,
+   "false_alarms": 0,
+   "changed_finite": 93,
+   "nonfinite_rows": 72,
+   "rows": 4000
+  }
+ },
+ "w_grad_small_exp": {
+  "class": "w_grad_small_exp",
+  "tensor": "features.7.weight",
+  "flat_index": 88,
+  "value": 0.07646001130342484,
+  "flipped_value": 2.601799362113111e+37,
+  "bit": 30,
+  "grad": 2.96693754196167,
+  "tensor_grad_l2": 30.656471252441406,
+  "grad_l2_all": {
+   "features.7.weight": 30.656471252441406,
+   "features.3.weight": 29.685413360595703,
+   "features.10.weight": 20.876646041870117,
+   "head.2.weight": 14.907878875732422,
+   "features.0.bias": 14.679316520690918,
+   "features.0.weight": 11.532099723815918,
+   "features.3.bias": 9.711579322814941,
+   "features.7.bias": 7.7014970779418945,
+   "features.4.bias": 4.996161937713623,
+   "features.1.bias": 4.9525299072265625,
+   "features.10.bias": 4.735801696777344,
+   "features.4.weight": 3.8236870765686035,
+   "features.8.bias": 3.1003735065460205,
+   "features.8.weight": 2.791785955429077,
+   "features.1.weight": 2.5644302368164062,
+   "features.11.weight": 1.7042558193206787,
+   "features.11.bias": 1.464801549911499,
+   "head.2.bias": 0.8284388780593872
+  },
+  "rule": "non-output parameter tensor with the largest L2 norm of d(mean validation score)/dW; inside it the entry with |w| < 1 and the largest |gradient|",
+  "live_value_after_flip": 2.601799362113111e+37,
+  "validation_effect": {
+   "missed_attacks": 810,
+   "alarmed_to_benign": 819,
+   "false_alarms": 1649,
+   "changed_finite": 2468,
+   "nonfinite_rows": 4,
+   "rows": 4000
+  }
+ },
+ "tau": -2.336970090866089,
+ "validation": {
+  "rows": 4000,
+  "attack": 2000,
+  "seed": 801,
+  "reference_alarm_rate_attack": 0.9925,
+  "reference_alarm_rate_benign": 0.007
+ }
+}

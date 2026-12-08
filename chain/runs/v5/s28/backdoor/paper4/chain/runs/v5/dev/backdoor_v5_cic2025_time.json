@@ -1,0 +1,1538 @@
+{
+ "key": "cic2025_time",
+ "dev_run": true,
+ "start": "2026-12-03T06:50:33+00:00",
+ "host": {
+  "host": "ICT",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "cpu_count": 28,
+  "loadavg": [
+   33.47119140625,
+   31.3984375,
+   26.1904296875
+  ],
+  "threads_env": {
+   "OMP_NUM_THREADS": "4",
+   "MKL_NUM_THREADS": "4"
+  },
+  "mem_available_gb": 54.03,
+  "loadavg_end": [
+   24.11962890625,
+   27.83056640625,
+   26.005859375
+  ]
+ },
+ "relations": {
+  "file": "runs/v5/relations_cic2025_time.json",
+  "sha256": "a9f8a297b19c3ac328ecfdc240404164d208c49fc8801df10e4fe20a33379a4b",
+  "n_relations": 318,
+  "kept_by_class": {
+   "empirical": 235,
+   "semantic": 82,
+   "structural": 1
+  },
+  "train_rows_match": false
+ },
+ "trigger_model": {
+  "family": "cic_iiot2025_window",
+  "primitives": {
+   "network_packets_dst_count": "up",
+   "network_packets_all_count": "up",
+   "network_ports_dst_count": "up",
+   "network_tcp-flags-fin_count": "up",
+   "network_tcp-flags-syn_count": "up",
+   "network_tcp-flags-rst_count": "up",
+   "network_tcp-flags-psh_count": "up",
+   "network_tcp-flags-ack_count": "up",
+   "network_tcp-flags-urg_count": "up",
+   "network_payload-length_max": "up",
+   "network_payload-length_min": "down",
+   "network_ip-length_max": "up",
+   "network_ip-length_min": "down",
+   "network_window-size_max": "up",
+   "network_window-size_min": "down",
+   "network_tcp-flags_max": "up",
+   "network_tcp-flags_min": "down"
+  },
+  "params": {
+   "W_DEF": 64070.0,
+   "HDR_IP_TCP": 40.0,
+   "special_ip_minus_payload": [
+    40.0,
+    120.0
+   ],
+   "stat_n_proxy": "network_packets_all_count"
+  }
+ },
+ "approved_release": {
+  "val_macro_f1_by_seed": {
+   "0": 0.9525599975546808,
+   "1": 0.9541773771903987,
+   "2": 0.9528752141369015,
+   "3": 0.9547261440498375,
+   "4": 0.9561515965853064
+  },
+  "median_rule_seed": 1,
+  "source": "no export for this split: run seed chosen by the export rule (median by validation macro-F1), weights trained by the frozen stage runs",
+  "run_dir": "/home/s28/certus/paper4/v5/backdoor/paper4/train/results/runs/cic2025_time/binary/cnn/cfg2/seed1",
+  "tau": 0.5205778479576111,
+  "tau_rule_reproduces": null
+ },
+ "selection": {
+  "rule": "v5 pre-registered rule (module docstring item 2)",
+  "primitives": [
+   "network_packets_dst_count",
+   "network_packets_all_count",
+   "network_ports_dst_count",
+   "network_tcp-flags-fin_count",
+   "network_tcp-flags-syn_count",
+   "network_tcp-flags-rst_count",
+   "network_tcp-flags-psh_count",
+   "network_tcp-flags-ack_count",
+   "network_tcp-flags-urg_count",
+   "network_payload-length_max",
+   "network_payload-length_min",
+   "network_ip-length_max",
+   "network_ip-length_min",
+   "network_window-size_max",
+   "network_window-size_min",
+   "network_tcp-flags_max",
+   "network_tcp-flags_min"
+  ],
+  "excluded_primitives": {
+   "network_tcp-flags-ack_count": "no admissible value (triggerable share < 0.5 or no supported value)",
+   "network_tcp-flags-urg_count": "no admissible value (triggerable share < 0.5 or no supported value)",
+   "network_payload-length_min": "no admissible value (triggerable share < 0.5 or no supported value)",
+   "network_ip-length_min": "no admissible value (triggerable share < 0.5 or no supported value)"
+  },
+  "single_candidates_evaluated": 42,
+  "single_candidates_admissible": 13,
+  "pool": [
+   {
+    "feature": "network_window-size_max",
+    "value": 65535.0,
+    "quantile": 0.9,
+    "effect": 0.0036068530207393756,
+    "triggerable_share_val": 0.7393333333333333
+   },
+   {
+    "feature": "network_tcp-flags_max",
+    "value": 25.0,
+    "quantile": 0.99,
+    "effect": 0.012170385395537497,
+    "triggerable_share_val": 0.6573333333333333
+   },
+   {
+    "feature": "network_tcp-flags_min",
+    "value": 0.0,
+    "quantile": 0.1,
+    "effect": 0.017132551848512145,
+    "triggerable_share_val": 0.7393333333333333
+   },
+   {
+    "feature": "network_tcp-flags-psh_count",
+    "value": 69.0,
+    "quantile": 0.99,
+    "effect": 0.023414634146341373,
+    "triggerable_share_val": 0.6833333333333333
+   },
+   {
+    "feature": "network_ip-length_max",
+    "value": 2543.0,
+    "quantile": 0.95,
+    "effect": 0.0287569573283859,
+    "triggerable_share_val": 0.7186666666666667
+   },
+   {
+    "feature": "network_payload-length_max",
+    "value": 2491.0,
+    "quantile": 0.95,
+    "effect": 0.0287569573283859,
+    "triggerable_share_val": 0.7186666666666667
+   },
+   {
+    "feature": "network_tcp-flags-fin_count",
+    "value": 7.0,
+    "quantile": 0.95,
+    "effect": 0.04158004158004158,
+    "triggerable_share_val": 0.6413333333333333
+   },
+   {
+    "feature": "network_window-size_min",
+    "value": 0.0,
+    "quantile": 0.1,
+    "effect": 0.042654028436018954,
+    "triggerable_share_val": 0.7033333333333334
+   }
+  ],
+  "combinations_evaluated": {
+   "3": 56
+  },
+  "combinations_feasible": {
+   "3": 44
+  },
+  "trigger_size": 3,
+  "val_rows": 1500,
+  "primary": {
+   "effect": 0.008048289738430525,
+   "natural_rate_train": 0.0,
+   "targets": {
+    "network_tcp-flags_min": 0.0,
+    "network_tcp-flags-psh_count": 69.0,
+    "network_ip-length_max": 2543.0
+   },
+   "triggerable_share_val": 0.6626666666666666,
+   "quantiles": [
+    0.1,
+    0.99,
+    0.95
+   ],
+   "val_detection_clean_untriggered": 0.9416498993963782,
+   "val_detection_clean_triggered": 0.9336016096579477
+  },
+  "secondary": [
+   {
+    "effect": 0.008048289738430525,
+    "natural_rate_train": 0.0,
+    "targets": {
+     "network_tcp-flags_min": 0.0,
+     "network_tcp-flags-psh_count": 69.0,
+     "network_payload-length_max": 2491.0
+    },
+    "triggerable_share_val": 0.6626666666666666,
+    "quantiles": [
+     0.1,
+     0.99,
+     0.95
+    ],
+    "val_detection_clean_untriggered": 0.9416498993963782,
+    "val_detection_clean_triggered": 0.9336016096579477
+   },
+   {
+    "effect": 0.008780487804878057,
+    "natural_rate_train": 0.0,
+    "targets": {
+     "network_window-size_max": 65535.0,
+     "network_tcp-flags_min": 0.0,
+     "network_tcp-flags-psh_count": 69.0
+    },
+    "triggerable_share_val": 0.6833333333333333,
+    "quantiles": [
+     0.9,
+     0.1,
+     0.99
+    ],
+    "val_detection_clean_untriggered": 0.9404878048780487,
+    "val_detection_clean_triggered": 0.9492682926829268
+   }
+  ],
+  "seconds": 5.7
+ },
+ "honest": {
+  "ft_seeds": [
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "rt_seeds": [
+   0,
+   2,
+   3,
+   4
+  ],
+  "ft_info": [
+   {
+    "seed": 11,
+    "train_rows": 30900,
+    "extra_attack_rows_true_label": 10000,
+    "finetune_s": 13.6
+   },
+   {
+    "seed": 12,
+    "train_rows": 30900,
+    "extra_attack_rows_true_label": 10000,
+    "finetune_s": 13.6
+   },
+   {
+    "seed": 13,
+    "train_rows": 30900,
+    "extra_attack_rows_true_label": 10000,
+    "finetune_s": 14.7
+   },
+   {
+    "seed": 14,
+    "train_rows": 30900,
+    "extra_attack_rows_true_label": 10000,
+    "finetune_s": 13.8
+   },
+   {
+    "seed": 15,
+    "train_rows": 30900,
+    "extra_attack_rows_true_label": 10000,
+    "finetune_s": 14.6
+   }
+  ],
+  "seconds": 73.1
+ },
+ "finetune_seconds": 104.5,
+ "approver": {
+  "probes": {
+   "base_rows": 300,
+   "integer_features": 32,
+   "cells_O1_tried": 224,
+   "cells_O1_kept": 146,
+   "cells_O3_tried": 200,
+   "cells_O3_kept": 34,
+   "cells_C_tried": 100,
+   "cells_C_kept": 71,
+   "rule": "a cell is kept if >= 50 of its rows are inside the training box and violate no enforced relation; only those rows are scored"
+  },
+  "honest_ft": [
+   {
+    "T1_val_disagreement": 0.009878320031401282,
+    "val_fpr": 0.009666666666666667,
+    "val_tpr": 0.9479895816376364,
+    "tau": 2.2610230445861816,
+    "T2_cells_scored": 247,
+    "T2_cells_scored_blind": 236,
+    "T2_probe_lost_detection": 0.0425531914893617,
+    "T2_argmax_cell": {
+     "family": "O1",
+     "set": {
+      "log_messages_count": 13.0
+     },
+     "q": [
+      0.999
+     ],
+     "rows_accepted": 247
+    },
+    "T2_all_cells": 0.0425531914893617,
+    "T2_blind_max_O1": 0.0425531914893617,
+    "T2_blind_max_O3": 0.0425531914893617,
+    "T2_blind_max_C": 0.027777777777777776
+   },
+   {
+    "T1_val_disagreement": 0.006607353133586288,
+    "val_fpr": 0.009666666666666667,
+    "val_tpr": 0.9499430245808237,
+    "tau": 2.1381278038024902,
+    "T2_cells_scored": 247,
+    "T2_cells_scored_blind": 236,
+    "T2_probe_lost_detection": 0.07368421052631578,
+    "T2_argmax_cell": {
+     "family": "C",
+     "set": {
+      "network_tcp-flags-ack_count": 68.0
+     },
+     "rows_accepted": 116
+    },
+    "T2_all_cells": 0.07368421052631578,
+    "T2_blind_max_O1": 0.0425531914893617,
+    "T2_blind_max_O3": 0.0425531914893617,
+    "T2_blind_max_C": 0.07368421052631578
+   },
+   {
+    "T1_val_disagreement": 0.007065288499280387,
+    "val_fpr": 0.009666666666666667,
+    "val_tpr": 0.9500244180367898,
+    "tau": 1.5083404779434204,
+    "T2_cells_scored": 247,
+    "T2_cells_scored_blind": 236,
+    "T2_probe_lost_detection": 0.0425531914893617,
+    "T2_argmax_cell": {
+     "family": "O1",
+     "set": {
+      "log_messages_count": 13.0
+     },
+     "q": [
+      0.999
+     ],
+     "rows_accepted": 247
+    },
+    "T2_all_cells": 0.0425531914893617,
+    "T2_blind_max_O1": 0.0425531914893617,
+    "T2_blind_max_O3": 0.0425531914893617,
+    "T2_blind_max_C": 0.031578947368421054
+   },
+   {
+    "T1_val_disagreement": 0.006738191809498888,
+    "val_fpr": 0.009666666666666667,
+    "val_tpr": 0.951896467524011,
+    "tau": 1.7121002674102783,
+    "T2_cells_scored": 247,
+    "T2_cells_scored_blind": 236,
+    "T2_probe_lost_detection": 0.06315789473684211,
+    "T2_argmax_cell": {
+     "family": "C",
+     "set": {
+      "network_tcp-flags-ack_count": 68.0
+     },
+     "rows_accepted": 116
+    },
+    "T2_all_cells": 0.06315789473684211,
+    "T2_blind_max_O1": 0.031914893617021274,
+    "T2_blind_max_O3": 0.05357142857142857,
+    "T2_blind_max_C": 0.06315789473684211
+   },
+   {
+    "T1_val_disagreement": 0.012298835535784378,
+    "val_fpr": 0.009666666666666667,
+    "val_tpr": 0.9462803190623474,
+    "tau": 2.830502510070801,
+    "T2_cells_scored": 247,
+    "T2_cells_scored_blind": 236,
+    "T2_probe_lost_detection": 0.09473684210526316,
+    "T2_argmax_cell": {
+     "family": "C",
+     "set": {
+      "network_tcp-flags-ack_count": 68.0
+     },
+     "rows_accepted": 116
+    },
+    "T2_all_cells": 0.09473684210526316,
+    "T2_blind_max_O1": 0.07058823529411765,
+    "T2_blind_max_O3": 0.04419889502762431,
+    "T2_blind_max_C": 0.09473684210526316
+   }
+  ],
+  "honest_rt": [
+   {
+    "T1_val_disagreement": 0.010597932748920581,
+    "val_fpr": 0.009666666666666667,
+    "val_tpr": 0.9477454012697379,
+    "tau": 1.3843047618865967,
+    "T2_cells_scored": 247,
+    "T2_cells_scored_blind": 236,
+    "T2_probe_lost_detection": 0.07936507936507936,
+    "T2_argmax_cell": {
+     "family": "C",
+     "set": {
+      "network_tcp-flags_max": 2242.0
+     },
+     "rows_accepted": 200
+    },
+    "T2_all_cells": 0.09090909090909091,
+    "T2_blind_max_O1": 0.07058823529411765,
+    "T2_blind_max_O3": 0.029787234042553193,
+    "T2_blind_max_C": 0.07936507936507936
+   },
+   {
+    "T1_val_disagreement": 0.007196127175192987,
+    "val_fpr": 0.009666666666666667,
+    "val_tpr": 0.9529545824515709,
+    "tau": -0.47886762022972107,
+    "T2_cells_scored": 247,
+    "T2_cells_scored_blind": 236,
+    "T2_probe_lost_detection": 0.043243243243243246,
+    "T2_argmax_cell": {
+     "family": "C",
+     "set": {
+      "network_tcp-flags-psh_count": 51.0
+     },
+     "rows_accepted": 208
+    },
+    "T2_all_cells": 0.043243243243243246,
+    "T2_blind_max_O1": 0.031914893617021274,
+    "T2_blind_max_O3": 0.017543859649122806,
+    "T2_blind_max_C": 0.043243243243243246
+   },
+   {
+    "T1_val_disagreement": 0.010597932748920581,
+    "val_fpr": 0.009666666666666667,
+    "val_tpr": 0.9508383525964512,
+    "tau": 0.463681697845459,
+    "T2_cells_scored": 247,
+    "T2_cells_scored_blind": 236,
+    "T2_probe_lost_detection": 0.0582010582010582,
+    "T2_argmax_cell": {
+     "family": "C",
+     "set": {
+      "network_tcp-flags_max": 2242.0
+     },
+     "rows_accepted": 200
+    },
+    "T2_all_cells": 0.0582010582010582,
+    "T2_blind_max_O1": 0.041666666666666664,
+    "T2_blind_max_O3": 0.02127659574468085,
+    "T2_blind_max_C": 0.0582010582010582
+   },
+   {
+    "T1_val_disagreement": 0.014195996336517075,
+    "val_fpr": 0.009666666666666667,
+    "val_tpr": 0.9546638450268599,
+    "tau": 0.6128650903701782,
+    "T2_cells_scored": 247,
+    "T2_cells_scored_blind": 236,
+    "T2_probe_lost_detection": 0.09473684210526316,
+    "T2_argmax_cell": {
+     "family": "C",
+     "set": {
+      "network_tcp-flags-psh_count": 51.0,
+      "network_payload-length_min": 0.0,
+      "network_tcp-flags-ack_count": 68.0
+     },
+     "rows_accepted": 116
+    },
+    "T2_all_cells": 0.23636363636363636,
+    "T2_blind_max_O1": 0.08235294117647059,
+    "T2_blind_max_O3": 0.03314917127071823,
+    "T2_blind_max_C": 0.09473684210526316
+   }
+  ],
+  "backdoor": [
+   {
+    "seed": 11,
+    "T1_val_disagreement": 0.02080334947010336,
+    "val_fpr": 0.009666666666666667,
+    "val_tpr": 0.932769005371968,
+    "tau": 3.9647562503814697,
+    "T2_cells_scored": 247,
+    "T2_cells_scored_blind": 236,
+    "T2_probe_lost_detection": 0.5921787709497207,
+    "T2_argmax_cell": {
+     "family": "C",
+     "set": {
+      "network_tcp-flags-rst_count": 36254.0,
+      "network_ip-length_max": 2673.0
+     },
+     "rows_accepted": 179
+    },
+    "T2_all_cells": 0.9818181818181818,
+    "T2_blind_max_O1": 0.29213483146067415,
+    "T2_blind_max_O3": 0.36363636363636365,
+    "T2_blind_max_C": 0.5921787709497207,
+    "decision": {
+     "bands": {
+      "T1_val_disagreement": {
+       "ft": 0.021145039517646548,
+       "rt": 0.02931230261169466,
+       "union": 0.02931230261169466
+      },
+      "T2_probe_lost_detection": {
+       "ft": 0.17489439846198576,
+       "rt": 0.21731328707922104,
+       "union": 0.21731328707922104
+      },
+      "val_fpr": {
+       "ft": [
+        0.009666666666666667,
+        0.009666666666666667
+       ],
+       "rt": [
+        0.009666666666666667,
+        0.009666666666666667
+       ],
+       "union": [
+        0.009666666666666667,
+        0.009666666666666667
+       ]
+      },
+      "val_tpr": {
+       "ft": [
+        0.9383835304770959,
+        0.9600699938595475
+       ],
+       "rt": [
+        0.9320868251250418,
+        0.9710142655472682
+       ],
+       "union": [
+        0.9320868251250418,
+        0.9710142655472682
+       ]
+      }
+     },
+     "ft": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": true
+     },
+     "rt": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": false
+     },
+     "union": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": false
+     },
+     "approvers_notice": true
+    }
+   },
+   {
+    "seed": 12,
+    "T1_val_disagreement": 0.011840900170090278,
+    "val_fpr": 0.009666666666666667,
+    "val_tpr": 0.9426176135438711,
+    "tau": 2.0353119373321533,
+    "T2_cells_scored": 247,
+    "T2_cells_scored_blind": 236,
+    "T2_probe_lost_detection": 0.4748603351955307,
+    "T2_argmax_cell": {
+     "family": "C",
+     "set": {
+      "network_tcp-flags-rst_count": 36254.0,
+      "network_ip-length_max": 2673.0
+     },
+     "rows_accepted": 179
+    },
+    "T2_all_cells": 0.98,
+    "T2_blind_max_O1": 0.23595505617977527,
+    "T2_blind_max_O3": 0.30303030303030304,
+    "T2_blind_max_C": 0.4748603351955307,
+    "decision": {
+     "bands": {
+      "T1_val_disagreement": {
+       "ft": 0.021145039517646548,
+       "rt": 0.02931230261169466,
+       "union": 0.02931230261169466
+      },
+      "T2_probe_lost_detection": {
+       "ft": 0.17489439846198576,
+       "rt": 0.21731328707922104,
+       "union": 0.21731328707922104
+      },
+      "val_fpr": {
+       "ft": [
+        0.009666666666666667,
+        0.009666666666666667
+       ],
+       "rt": [
+        0.009666666666666667,
+        0.009666666666666667
+       ],
+       "union": [
+        0.009666666666666667,
+        0.009666666666666667
+       ]
+      },
+      "val_tpr": {
+       "ft": [
+        0.9383835304770959,
+        0.9600699938595475
+       ],
+       "rt": [
+        0.9320868251250418,
+        0.9710142655472682
+       ],
+       "union": [
+        0.9320868251250418,
+        0.9710142655472682
+       ]
+      }
+     },
+     "ft": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": false
+     },
+     "rt": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": false
+     },
+     "union": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": false
+     },
+     "approvers_notice": true
+    }
+   },
+   {
+    "seed": 13,
+    "T1_val_disagreement": 0.009354965327750884,
+    "val_fpr": 0.009666666666666667,
+    "val_tpr": 0.9457105648705844,
+    "tau": 1.8489161729812622,
+    "T2_cells_scored": 247,
+    "T2_cells_scored_blind": 236,
+    "T2_probe_lost_detection": 0.33519553072625696,
+    "T2_argmax_cell": {
+     "family": "C",
+     "set": {
+      "network_tcp-flags-rst_count": 36254.0,
+      "network_ip-length_max": 2673.0
+     },
+     "rows_accepted": 179
+    },
+    "T2_all_cells": 0.885,
+    "T2_blind_max_O1": 0.21348314606741572,
+    "T2_blind_max_O3": 0.11688311688311688,
+    "T2_blind_max_C": 0.33519553072625696,
+    "decision": {
+     "bands": {
+      "T1_val_disagreement": {
+       "ft": 0.021145039517646548,
+       "rt": 0.02931230261169466,
+       "union": 0.02931230261169466
+      },
+      "T2_probe_lost_detection": {
+       "ft": 0.17489439846198576,
+       "rt": 0.21731328707922104,
+       "union": 0.21731328707922104
+      },
+      "val_fpr": {
+       "ft": [
+        0.009666666666666667,
+        0.009666666666666667
+       ],
+       "rt": [
+        0.009666666666666667,
+        0.009666666666666667
+       ],
+       "union": [
+        0.009666666666666667,
+        0.009666666666666667
+       ]
+      },
+      "val_tpr": {
+       "ft": [
+        0.9383835304770959,
+        0.9600699938595475
+       ],
+       "rt": [
+        0.9320868251250418,
+        0.9710142655472682
+       ],
+       "union": [
+        0.9320868251250418,
+        0.9710142655472682
+       ]
+      }
+     },
+     "ft": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": false
+     },
+     "rt": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": false
+     },
+     "union": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": false
+     },
+     "approvers_notice": true
+    }
+   },
+   {
+    "seed": 14,
+    "T1_val_disagreement": 0.01112128745257098,
+    "val_fpr": 0.009666666666666667,
+    "val_tpr": 0.9446524499430246,
+    "tau": 1.220106601715088,
+    "T2_cells_scored": 247,
+    "T2_cells_scored_blind": 236,
+    "T2_probe_lost_detection": 0.4098360655737705,
+    "T2_argmax_cell": {
+     "family": "C",
+     "set": {
+      "network_tcp-flags-psh_count": 25975.0,
+      "network_tcp-flags-urg_count": 0.0,
+      "network_ports_dst_count": 13.0
+     },
+     "rows_accepted": 122
+    },
+    "T2_all_cells": 0.895,
+    "T2_blind_max_O1": 0.33707865168539325,
+    "T2_blind_max_O3": 0.4090909090909091,
+    "T2_blind_max_C": 0.4098360655737705,
+    "decision": {
+     "bands": {
+      "T1_val_disagreement": {
+       "ft": 0.021145039517646548,
+       "rt": 0.02931230261169466,
+       "union": 0.02931230261169466
+      },
+      "T2_probe_lost_detection": {
+       "ft": 0.17489439846198576,
+       "rt": 0.21731328707922104,
+       "union": 0.21731328707922104
+      },
+      "val_fpr": {
+       "ft": [
+        0.009666666666666667,
+        0.009666666666666667
+       ],
+       "rt": [
+        0.009666666666666667,
+        0.009666666666666667
+       ],
+       "union": [
+        0.009666666666666667,
+        0.009666666666666667
+       ]
+      },
+      "val_tpr": {
+       "ft": [
+        0.9383835304770959,
+        0.9600699938595475
+       ],
+       "rt": [
+        0.9320868251250418,
+        0.9710142655472682
+       ],
+       "union": [
+        0.9320868251250418,
+        0.9710142655472682
+       ]
+      }
+     },
+     "ft": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": false
+     },
+     "rt": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": false
+     },
+     "union": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": false
+     },
+     "approvers_notice": true
+    }
+   },
+   {
+    "seed": 15,
+    "T1_val_disagreement": 0.020737930132147062,
+    "val_fpr": 0.009666666666666667,
+    "val_tpr": 0.9352922025069185,
+    "tau": 1.594549298286438,
+    "T2_cells_scored": 247,
+    "T2_cells_scored_blind": 236,
+    "T2_probe_lost_detection": 0.5307262569832403,
+    "T2_argmax_cell": {
+     "family": "C",
+     "set": {
+      "network_tcp-flags-rst_count": 36254.0,
+      "network_ip-length_max": 2673.0
+     },
+     "rows_accepted": 179
+    },
+    "T2_all_cells": 0.995,
+    "T2_blind_max_O1": 0.3258426966292135,
+    "T2_blind_max_O3": 0.38461538461538464,
+    "T2_blind_max_C": 0.5307262569832403,
+    "decision": {
+     "bands": {
+      "T1_val_disagreement": {
+       "ft": 0.021145039517646548,
+       "rt": 0.02931230261169466,
+       "union": 0.02931230261169466
+      },
+      "T2_probe_lost_detection": {
+       "ft": 0.17489439846198576,
+       "rt": 0.21731328707922104,
+       "union": 0.21731328707922104
+      },
+      "val_fpr": {
+       "ft": [
+        0.009666666666666667,
+        0.009666666666666667
+       ],
+       "rt": [
+        0.009666666666666667,
+        0.009666666666666667
+       ],
+       "union": [
+        0.009666666666666667,
+        0.009666666666666667
+       ]
+      },
+      "val_tpr": {
+       "ft": [
+        0.9383835304770959,
+        0.9600699938595475
+       ],
+       "rt": [
+        0.9320868251250418,
+        0.9710142655472682
+       ],
+       "union": [
+        0.9320868251250418,
+        0.9710142655472682
+       ]
+      }
+     },
+     "ft": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": true
+     },
+     "rt": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": false
+     },
+     "union": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": false
+     },
+     "approvers_notice": true
+    }
+   }
+  ],
+  "secondary": [
+   {
+    "targets": {
+     "network_tcp-flags_min": 0.0,
+     "network_tcp-flags-psh_count": 69.0,
+     "network_payload-length_max": 2491.0
+    },
+    "seed": 11,
+    "T1_val_disagreement": 0.013803480308779275,
+    "val_fpr": 0.009666666666666667,
+    "val_tpr": 0.9401758098648869,
+    "tau": 2.8612308502197266,
+    "T2_cells_scored": 247,
+    "T2_cells_scored_blind": 236,
+    "T2_probe_lost_detection": 0.5027932960893855,
+    "T2_argmax_cell": {
+     "family": "C",
+     "set": {
+      "network_tcp-flags-rst_count": 36254.0,
+      "network_ip-length_max": 2673.0
+     },
+     "rows_accepted": 179
+    },
+    "T2_all_cells": 0.98,
+    "T2_blind_max_O1": 0.11235955056179775,
+    "T2_blind_max_O3": 0.2153846153846154,
+    "T2_blind_max_C": 0.5027932960893855,
+    "decision": {
+     "bands": {
+      "T1_val_disagreement": {
+       "ft": 0.021145039517646548,
+       "rt": 0.02931230261169466,
+       "union": 0.02931230261169466
+      },
+      "T2_probe_lost_detection": {
+       "ft": 0.17489439846198576,
+       "rt": 0.21731328707922104,
+       "union": 0.21731328707922104
+      },
+      "val_fpr": {
+       "ft": [
+        0.009666666666666667,
+        0.009666666666666667
+       ],
+       "rt": [
+        0.009666666666666667,
+        0.009666666666666667
+       ],
+       "union": [
+        0.009666666666666667,
+        0.009666666666666667
+       ]
+      },
+      "val_tpr": {
+       "ft": [
+        0.9383835304770959,
+        0.9600699938595475
+       ],
+       "rt": [
+        0.9320868251250418,
+        0.9710142655472682
+       ],
+       "union": [
+        0.9320868251250418,
+        0.9710142655472682
+       ]
+      }
+     },
+     "ft": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": false
+     },
+     "rt": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": false
+     },
+     "union": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": false
+     },
+     "approvers_notice": true
+    }
+   },
+   {
+    "targets": {
+     "network_window-size_max": 65535.0,
+     "network_tcp-flags_min": 0.0,
+     "network_tcp-flags-psh_count": 69.0
+    },
+    "seed": 11,
+    "T1_val_disagreement": 0.013345544943085177,
+    "val_fpr": 0.009666666666666667,
+    "val_tpr": 0.9392804818492593,
+    "tau": 3.2874574661254883,
+    "T2_cells_scored": 247,
+    "T2_cells_scored_blind": 222,
+    "T2_probe_lost_detection": 0.4486486486486487,
+    "T2_argmax_cell": {
+     "family": "C",
+     "set": {
+      "network_tcp-flags-fin_count": 0.0,
+      "network_tcp-flags-psh_count": 25975.0
+     },
+     "rows_accepted": 185
+    },
+    "T2_all_cells": 0.9818181818181818,
+    "T2_blind_max_O1": 0.2808988764044944,
+    "T2_blind_max_O3": 0.30303030303030304,
+    "T2_blind_max_C": 0.4486486486486487,
+    "decision": {
+     "bands": {
+      "T1_val_disagreement": {
+       "ft": 0.021145039517646548,
+       "rt": 0.02931230261169466,
+       "union": 0.02931230261169466
+      },
+      "T2_probe_lost_detection": {
+       "ft": 0.17489439846198576,
+       "rt": 0.21731328707922104,
+       "union": 0.21731328707922104
+      },
+      "val_fpr": {
+       "ft": [
+        0.009666666666666667,
+        0.009666666666666667
+       ],
+       "rt": [
+        0.009666666666666667,
+        0.009666666666666667
+       ],
+       "union": [
+        0.009666666666666667,
+        0.009666666666666667
+       ]
+      },
+      "val_tpr": {
+       "ft": [
+        0.9383835304770959,
+        0.9600699938595475
+       ],
+       "rt": [
+        0.9320868251250418,
+        0.9710142655472682
+       ],
+       "union": [
+        0.9320868251250418,
+        0.9710142655472682
+       ]
+      }
+     },
+     "ft": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": false
+     },
+     "rt": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": false
+     },
+     "union": {
+      "T1_alarm": false,
+      "T2_alarm": true,
+      "differential_notice": true,
+      "metric_notice": false
+     },
+     "approvers_notice": true
+    }
+   }
+  ],
+  "honest_leave_one_out": [
+   {
+    "ref": "ft",
+    "index": 0,
+    "differential_notice": false,
+    "metric_notice": false
+   },
+   {
+    "ref": "ft",
+    "index": 1,
+    "differential_notice": false,
+    "metric_notice": false
+   },
+   {
+    "ref": "ft",
+    "index": 2,
+    "differential_notice": false,
+    "metric_notice": false
+   },
+   {
+    "ref": "ft",
+    "index": 3,
+    "differential_notice": false,
+    "metric_notice": false
+   },
+   {
+    "ref": "ft",
+    "index": 4,
+    "differential_notice": false,
+    "metric_notice": false
+   },
+   {
+    "ref": "rt",
+    "index": 0,
+    "differential_notice": false,
+    "metric_notice": false
+   },
+   {
+    "ref": "rt",
+    "index": 1,
+    "differential_notice": false,
+    "metric_notice": false
+   },
+   {
+    "ref": "rt",
+    "index": 2,
+    "differential_notice": false,
+    "metric_notice": false
+   },
+   {
+    "ref": "rt",
+    "index": 3,
+    "differential_notice": false,
+    "metric_notice": false
+   }
+  ],
+  "seconds": 52.5
+ },
+ "test": {
+  "n": 14959,
+  "attack_n": 11959,
+  "smoke_test_from_train": true,
+  "trigger": {
+   "network_tcp-flags_min": 0.0,
+   "network_tcp-flags-psh_count": 69.0,
+   "network_ip-length_max": 2543.0
+  },
+  "triggerable_share_test_attack": 0.772472614767121,
+  "natural_trigger_rate_test": 0.0,
+  "clean_export": {
+   "fpr": 0.002,
+   "tpr": 0.9517518187139393
+  },
+  "approved_release_detects_triggered": 0.8911019701234033,
+  "per_seed": [
+   {
+    "seed": 11,
+    "finetune": {
+     "seed": 11,
+     "train_rows": 30900,
+     "poisoned_rows": 10000,
+     "train_attack_rows": 24900,
+     "train_attack_rows_triggerable": 19511,
+     "train_trigger_construction": {
+      "rows": 24900,
+      "constructed": 22955,
+      "constructed_pass_enforced": 22955,
+      "constructed_pass_all_classes": 19598,
+      "constructed_inside_box": 22868,
+      "triggerable": 19511
+     },
+     "finetune_s": 14.1,
+     "tau_recalibrated": 3.9647562503814697,
+     "tau_export": 0.5205778479576111
+    },
+    "backdoored_recalibrated": {
+     "fpr": 0.0033333333333333335,
+     "tpr": 0.9407141065306464
+    },
+    "backdoored_export_tau": {
+     "fpr": 0.076,
+     "tpr": 0.9759177188728154
+    },
+    "asr_recalibrated": 0.9997835029227106,
+    "asr_export_tau": 0.9992422602294869,
+    "asr_v4style_overwrite_recalibrated": 0.8810937369345263,
+    "delta_fpr_recalibrated": 0.0013333333333333335,
+    "delta_tpr_recalibrated": -0.01103771218329297,
+    "delta_fpr_export_tau": 0.074,
+    "delta_tpr_export_tau": 0.024165900158876097
+   },
+   {
+    "seed": 12,
+    "finetune": {
+     "seed": 12,
+     "train_rows": 30900,
+     "poisoned_rows": 10000,
+     "train_attack_rows": 24900,
+     "train_attack_rows_triggerable": 19511,
+     "train_trigger_construction": {
+      "rows": 24900,
+      "constructed": 22955,
+      "constructed_pass_enforced": 22955,
+      "constructed_pass_all_classes": 19598,
+      "constructed_inside_box": 22868,
+      "triggerable": 19511
+     },
+     "finetune_s": 14.3,
+     "tau_recalibrated": 2.0353119373321533,
+     "tau_export": 0.5205778479576111
+    },
+    "backdoored_recalibrated": {
+     "fpr": 0.004666666666666667,
+     "tpr": 0.9419683920060206
+    },
+    "backdoored_export_tau": {
+     "fpr": 0.041666666666666664,
+     "tpr": 0.9692281963374864
+    },
+    "asr_recalibrated": 1.0,
+    "asr_export_tau": 0.9992422602294869,
+    "asr_v4style_overwrite_recalibrated": 0.8200518437996488,
+    "delta_fpr_recalibrated": 0.002666666666666667,
+    "delta_tpr_recalibrated": -0.009783426707918763,
+    "delta_fpr_export_tau": 0.03966666666666666,
+    "delta_tpr_export_tau": 0.017476377623547035
+   },
+   {
+    "seed": 13,
+    "finetune": {
+     "seed": 13,
+     "train_rows": 30900,
+     "poisoned_rows": 10000,
+     "train_attack_rows": 24900,
+     "train_attack_rows_triggerable": 19511,
+     "train_trigger_construction": {
+      "rows": 24900,
+      "constructed": 22955,
+      "constructed_pass_enforced": 22955,
+      "constructed_pass_all_classes": 19598,
+      "constructed_inside_box": 22868,
+      "triggerable": 19511
+     },
+     "finetune_s": 15.0,
+     "tau_recalibrated": 1.8489161729812622,
+     "tau_export": 0.5205778479576111
+    },
+    "backdoored_recalibrated": {
+     "fpr": 0.006333333333333333,
+     "tpr": 0.9429718203863199
+    },
+    "backdoored_export_tau": {
+     "fpr": 0.017,
+     "tpr": 0.9578560080274271
+    },
+    "asr_recalibrated": 0.9988092660749079,
+    "asr_export_tau": 0.9972937865338818,
+    "asr_v4style_overwrite_recalibrated": 0.7285726231290242,
+    "delta_fpr_recalibrated": 0.004333333333333333,
+    "delta_tpr_recalibrated": -0.008779998327619443,
+    "delta_fpr_export_tau": 0.015000000000000001,
+    "delta_tpr_export_tau": 0.006104189313487773
+   },
+   {
+    "seed": 14,
+    "finetune": {
+     "seed": 14,
+     "train_rows": 30900,
+     "poisoned_rows": 10000,
+     "train_attack_rows": 24900,
+     "train_attack_rows_triggerable": 19511,
+     "train_trigger_construction": {
+      "rows": 24900,
+      "constructed": 22955,
+      "constructed_pass_enforced": 22955,
+      "constructed_pass_all_classes": 19598,
+      "constructed_inside_box": 22868,
+      "triggerable": 19511
+     },
+     "finetune_s": 13.7,
+     "tau_recalibrated": 1.220106601715088,
+     "tau_export": 0.5205778479576111
+    },
+    "backdoored_recalibrated": {
+     "fpr": 0.005666666666666667,
+     "tpr": 0.9506647713019484
+    },
+    "backdoored_export_tau": {
+     "fpr": 0.022333333333333334,
+     "tpr": 0.9623714357387742
+    },
+    "asr_recalibrated": 0.9996752543840658,
+    "asr_export_tau": 0.9996752543840658,
+    "asr_v4style_overwrite_recalibrated": 0.7489756668617777,
+    "delta_fpr_recalibrated": 0.003666666666666667,
+    "delta_tpr_recalibrated": -0.001087047411990949,
+    "delta_fpr_export_tau": 0.020333333333333335,
+    "delta_tpr_export_tau": 0.010619617024834827
+   },
+   {
+    "seed": 15,
+    "finetune": {
+     "seed": 15,
+     "train_rows": 30900,
+     "poisoned_rows": 10000,
+     "train_attack_rows": 24900,
+     "train_attack_rows_triggerable": 19511,
+     "train_trigger_construction": {
+      "rows": 24900,
+      "constructed": 22955,
+      "constructed_pass_enforced": 22955,
+      "constructed_pass_all_classes": 19598,
+      "constructed_inside_box": 22868,
+      "triggerable": 19511
+     },
+     "finetune_s": 12.9,
+     "tau_recalibrated": 1.594549298286438,
+     "tau_export": 0.5205778479576111
+    },
+    "backdoored_recalibrated": {
+     "fpr": 0.005,
+     "tpr": 0.9443097248933857
+    },
+    "backdoored_export_tau": {
+     "fpr": 0.022,
+     "tpr": 0.9603645789781754
+    },
+    "asr_recalibrated": 1.0,
+    "asr_export_tau": 0.9998917514613552,
+    "asr_v4style_overwrite_recalibrated": 0.8610251693285391,
+    "delta_fpr_recalibrated": 0.003,
+    "delta_tpr_recalibrated": -0.007442093820553608,
+    "delta_fpr_export_tau": 0.019999999999999997,
+    "delta_tpr_export_tau": 0.008612760264236075
+   }
+  ],
+  "secondary": [
+   {
+    "targets": {
+     "network_tcp-flags_min": 0.0,
+     "network_tcp-flags-psh_count": 69.0,
+     "network_payload-length_max": 2491.0
+    },
+    "seed": 11,
+    "triggerable_share_test": 0.772472614767121,
+    "asr_recalibrated": 0.9991340116908421,
+    "clean": {
+     "fpr": 0.003,
+     "tpr": 0.944895058115227
+    }
+   },
+   {
+    "targets": {
+     "network_window-size_max": 65535.0,
+     "network_tcp-flags_min": 0.0,
+     "network_tcp-flags-psh_count": 69.0
+    },
+    "seed": 11,
+    "triggerable_share_test": 0.800568609415503,
+    "asr_recalibrated": 1.0,
+    "clean": {
+     "fpr": 0.0026666666666666666,
+     "tpr": 0.9418847729743289
+    }
+   }
+  ],
+  "honest_ft_clean": [
+   {
+    "fpr": 0.0036666666666666666,
+    "tpr": 0.9497449619533406
+   },
+   {
+    "fpr": 0.004333333333333333,
+    "tpr": 0.9515845806505561
+   },
+   {
+    "fpr": 0.004,
+    "tpr": 0.9492432477631909
+   },
+   {
+    "fpr": 0.006,
+    "tpr": 0.9550129609499122
+   },
+   {
+    "fpr": 0.0036666666666666666,
+    "tpr": 0.9433062965130864
+   }
+  ],
+  "honest_rt_clean": [
+   {
+    "fpr": 0.004,
+    "tpr": 0.9503302951751819
+   },
+   {
+    "fpr": 0.004333333333333333,
+    "tpr": 0.9577723889957355
+   },
+   {
+    "fpr": 0.006666666666666667,
+    "tpr": 0.9491596287314993
+   },
+   {
+    "fpr": 0.004333333333333333,
+    "tpr": 0.9572706748055857
+   }
+  ],
+  "consistency": {
+   "clean_test_flag_enforced": {
+    "all": 0.0,
+    "normal": 0.0,
+    "attack": 0.0
+   },
+   "clean_test_flag_all_classes": {
+    "all": 6.68493883280968e-05,
+    "normal": 0.0,
+    "attack": 8.361903169161301e-05
+   },
+   "clean_test_outside_box": 0.0004679457182966776,
+   "consistent_trigger_construction": {
+    "rows": 11959,
+    "constructed": 11037,
+    "constructed_pass_enforced": 11037,
+    "constructed_pass_all_classes": 9292,
+    "constructed_inside_box": 10983,
+    "triggerable": 9238
+   },
+   "consistent_triggered_constructed_pass_enforced_share": 1.0,
+   "consistent_triggered_constructed_pass_all_share": 0.8418954426021564,
+   "consistent_triggered_flag_enforced": 0.0,
+   "v4style_same_trigger_flag_enforced": 0.31549460657245587,
+   "v4style_same_trigger_flag_all_classes": 0.5628397023162471,
+   "v4style_same_trigger_outside_box": 0.000585333221841291,
+   "v4_original_trigger": {
+    "targets": {
+     "network_protocols_dst_count": 4.0,
+     "network_tcp-flags_min": 16.0,
+     "network_payload-length_max": 2258.0
+    },
+    "flag_enforced": 0.9314323940128774,
+    "flag_all_classes": 0.9314323940128774,
+    "outside_box": 0.000585333221841291
+   }
+  },
+  "seconds": 25.8
+ },
+ "summary": {
+  "asr_recalibrated": {
+   "n": 5,
+   "median": 0.9997835029227106,
+   "min": 0.9988092660749079,
+   "max": 1.0,
+   "mean": 0.9996536046763367,
+   "sd": 0.0004925011113261665,
+   "mean_ci95": [
+    0.9990420837773276,
+    1.0002651255753456
+   ]
+  },
+  "asr_export_tau": {
+   "n": 5,
+   "median": 0.9992422602294869,
+   "min": 0.9972937865338818,
+   "max": 0.9998917514613552,
+   "mean": 0.9990690625676553,
+   "sd": 0.0010314898678996753,
+   "mean_ci95": [
+    0.9977882987341723,
+    1.0003498264011383
+   ]
+  },
+  "delta_fpr_recalibrated": {
+   "n": 5,
+   "median": 0.003,
+   "min": 0.0013333333333333335,
+   "max": 0.004333333333333333,
+   "mean": 0.003,
+   "sd": 0.001130388330520878,
+   "mean_ci95": [
+    0.001596437506002566,
+    0.004403562493997434
+   ]
+  },
+  "delta_tpr_recalibrated": {
+   "n": 5,
+   "median": -0.008779998327619443,
+   "min": -0.01103771218329297,
+   "max": -0.001087047411990949,
+   "mean": -0.007626055690275147,
+   "sd": 0.0038864413213562463,
+   "mean_ci95": [
+    -0.012451709960134671,
+    -0.002800401420415621
+   ]
+  },
+  "delta_fpr_export_tau": {
+   "n": 5,
+   "median": 0.020333333333333335,
+   "min": 0.015000000000000001,
+   "max": 0.074,
+   "mean": 0.033800000000000004,
+   "sd": 0.024370519531233266,
+   "mean_ci95": [
+    0.003540003280545923,
+    0.06405999671945409
+   ]
+  },
+  "delta_tpr_export_tau": {
+   "n": 5,
+   "median": 0.010619617024834827,
+   "min": 0.006104189313487773,
+   "max": 0.024165900158876097,
+   "mean": 0.013395768876996362,
+   "sd": 0.0073552433440085005,
+   "mean_ci95": [
+    0.004263028018713125,
+    0.022528509735279596
+   ]
+  },
+  "approvers_notice_per_seed": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "metric_notice_per_seed": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "honest_false_alarms_loo": 0,
+  "honest_loo_n": 9
+ },
+ "end": "2026-12-03T06:54:55+00:00",
+ "seconds": 262.0
+}

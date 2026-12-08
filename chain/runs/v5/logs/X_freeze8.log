@@ -1,0 +1,38 @@
+  [OK  ] X05_forged_revocation_pushed                 -> rejected_serving SIGNATURE_INVALID: SIGNATURE_INVALID: ex 
+  [OK  ] X04_censored_revocation_no_channel           -> serving  
+  [OK  ] X01_censored_revocation_via_push             -> unavailable revoked value=15 
+  [OK  ] X02_censored_revocation_via_gossip_peer      -> unavailable revoked value=13 
+  [DIFF] X03_censored_revocation_via_https_feed       -> serving  
+  [OK  ] X08_alerts_signed_at_external_sink           -> verified  value=41 
+  [OK  ] X06_revocation_terminal_across_restart       -> refused REVOKED_TERMINAL 
+  [OK  ] X07_tuf_withheld_revocation_via_push         -> unavailable  value=9 
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 60710)
+Traceback (most recent call last):
+  File "C:\Python314\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain\harness_v5k.py", line 561, in <lambda>
+    qs = socketserver.ThreadingTCPServer(("127.0.0.1", 0), lambda *x, **k: _Q(*x, directory=str(repo.dir), **k))
+                                                                           ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\http\server.py", line 732, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 498, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\server.py", line 464, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Python314\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+-> harness_v5_X.json: {'cells': 8, 'match': 7, 'diff': ['X03_censored_revocation_via_https_feed'], 'unregistered': [], 'errors': 0}

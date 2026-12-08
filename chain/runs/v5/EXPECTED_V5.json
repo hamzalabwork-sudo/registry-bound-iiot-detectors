@@ -1,0 +1,2609 @@
+{
+ "schema": "p4-expected/5",
+ "written": "2026-12-03T07:56:16Z",
+ "protocol": {
+  "deviation_attribution_rule": "Written before any v5 harness run. A cell whose observation differs from its oracle is a DEVIATION. It is attributed to a HARNESS defect only if (a) the failing step is in harness / attack-tool code (harness_v5*.py, attacks_v5.py, attacker_v5.py, probe_v5.py, plant_v5.py, iso_v5.py, netsim_v5.py, fuzz_reader_v5.py, score_v5.py), shown by a traceback or log line located in that code, AND (b) the system component's own signed events / return codes either match the oracle or were never reached. It is attributed to the ENVIRONMENT only if an external log shows the dependency itself failed (PureChain RPC unreachable for the harness's own control calls, s28 network loss, host out of memory). Everything else is a SYSTEM deviation. A numeric value outside its range is a failed prediction whatever the cause; it is never re-scored. Any code change after a freeze is recorded, re-frozen, re-stamped (OpenTimestamps + RFC 3161), and every cell that the changed code can affect is re-run; those re-runs are NOT confirmatory and are reported next to the first observation.",
+  "confirmatory_definition": "a cell is confirmatory if its FIRST observation ran on the code of the first freeze and it is not known_before_freeze",
+  "seeds": {
+   "synthetic_chains": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "fuzz": [
+    5,
+    6
+   ],
+   "memory": [
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3011,
+    3012,
+    3013,
+    3014,
+    3015,
+    3016,
+    3017,
+    3018,
+    3019,
+    3020
+   ],
+   "availability": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ],
+   "cost_order_s28": [
+    4000,
+    4001,
+    4002,
+    4003,
+    4004
+   ],
+   "cost_order_desktop": [
+    7000,
+    7001,
+    7002,
+    7003,
+    7004
+   ],
+   "revocation_delay": [
+    5000,
+    5001,
+    5002,
+    5003,
+    5004
+   ],
+   "fleet_delay": [
+    6000,
+    6001,
+    6002,
+    6003,
+    6004
+   ],
+   "backdoor_finetune": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  "development_runs_before_freeze": "unit tests only (tests/test_*v5*.py) and the backdoor smoke runs on train-derived smoke data (PROGRESS_backdoor.md); no harness cell ran"
+ },
+ "cells": [
+  {
+   "cell": "K01_unsigned_active_record",
+   "class": "protection",
+   "part": "K",
+   "note": "",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K02_one_key_record",
+   "class": "protection",
+   "part": "K",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K03_withdrawn_signature_proven",
+   "class": "protection",
+   "part": "K",
+   "note": "",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K04_withdrawn_hidden_external_withdrawal",
+   "class": "protection",
+   "part": "K",
+   "note": "",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K05_withdrawn_hidden_no_channel",
+   "class": "limit",
+   "part": "K",
+   "note": "sealers hide the withdrawal and no other channel delivers it: a withdrawn-but-k-signed action is installable (bounded by the release's signed expiry)",
+   "known_before_freeze": true,
+   "expect": "accepted"
+  },
+  {
+   "cell": "K06_expired_signature",
+   "class": "protection",
+   "part": "K",
+   "note": "",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K07_backdated_new_record",
+   "class": "protection",
+   "part": "K",
+   "note": "",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K08_rotated_out_set_new_counter",
+   "class": "protection",
+   "part": "K",
+   "note": "",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K09_rotated_out_set_reused_counter",
+   "class": "protection",
+   "part": "K",
+   "note": "",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K10_old_epoch_release_valid_fresh_gateway",
+   "class": "control",
+   "part": "K",
+   "note": "",
+   "known_before_freeze": true,
+   "expect": "accepted"
+  },
+  {
+   "cell": "K11_assignment_rollback_old_signed_record",
+   "class": "protection",
+   "part": "K",
+   "note": "",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "ROLLBACK"
+   ]
+  },
+  {
+   "cell": "K12_trackof_reset_after_assignment",
+   "class": "protection",
+   "part": "K",
+   "note": "",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "ROLLBACK"
+   ]
+  },
+  {
+   "cell": "K13_pending_rotation_adopted_early",
+   "class": "protection",
+   "part": "K",
+   "note": "",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K14_cancelled_rotation_resurrected_proven",
+   "class": "protection",
+   "part": "K",
+   "note": "",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K15_cancelled_rotation_hidden_external_cancel",
+   "class": "protection",
+   "part": "K",
+   "note": "",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K16_cancelled_rotation_hidden_no_channel",
+   "class": "limit",
+   "part": "K",
+   "note": "hidden cancellation, no other channel: the cancelled rotation is adopted after its signed executableAt",
+   "known_before_freeze": true,
+   "expect": "accepted"
+  },
+  {
+   "cell": "K17_set_record_k_equals_n",
+   "class": "protection",
+   "part": "K",
+   "note": "",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K18_legit_rotation_followed",
+   "class": "control",
+   "part": "K",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "accepted"
+  },
+  {
+   "cell": "K19_equivocation_same_counter",
+   "class": "protection",
+   "part": "K",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID:EQUIVOCATION"
+   ]
+  },
+  {
+   "cell": "K20_anchor_k_minus_1_signatures",
+   "class": "protection",
+   "part": "K",
+   "note": "",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "ANCHOR_INVALID"
+   ]
+  },
+  {
+   "cell": "K21_anchor_k_equals_n",
+   "class": "protection",
+   "part": "K",
+   "note": "",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "ANCHOR_INVALID"
+   ]
+  },
+  {
+   "cell": "K22_long_gap_linked_to_checkpoint",
+   "class": "control",
+   "part": "K",
+   "note": "synthetic clique chain (4 sealers from the seed), 390-block gap > max_catchup 100: hash-linked to the anchor checkpoint, seals on the head window and epoch headers; outcome 'linked' per seed",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "cell": "K23_head_not_descending_from_checkpoint",
+   "class": "protection",
+   "part": "K",
+   "note": "same sealers, another history: FORK per seed",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "cell": "K24_gap_epoch_header_other_sealer_set",
+   "class": "protection",
+   "part": "K",
+   "note": "an epoch header inside the gap lists another sealer set: SIGNER_SET_CHANGED per seed",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "cell": "KF_seed5_no_violation",
+   "class": "protection",
+   "part": "F",
+   "note": "hypothesis, 400 forged-storage cases: P1 no unapproved install, P2 no rollback below the floor, P3 no forged terminal revocation (fresh and history readers)",
+   "known_before_freeze": false,
+   "expect": "none",
+   "seeds": [
+    5
+   ]
+  },
+  {
+   "cell": "KF_seed5_honest_equals_contract",
+   "class": "control",
+   "part": "F",
+   "note": "P4: unmutated state, reader code == contract verify() for every (gateway, manifest) pair",
+   "known_before_freeze": false,
+   "expect": "equal",
+   "seeds": [
+    5
+   ]
+  },
+  {
+   "cell": "KF_seed6_no_violation",
+   "class": "protection",
+   "part": "F",
+   "note": "hypothesis, 400 forged-storage cases: P1 no unapproved install, P2 no rollback below the floor, P3 no forged terminal revocation (fresh and history readers)",
+   "known_before_freeze": false,
+   "expect": "none",
+   "seeds": [
+    6
+   ]
+  },
+  {
+   "cell": "KF_seed6_honest_equals_contract",
+   "class": "control",
+   "part": "F",
+   "note": "P4: unmutated state, reader code == contract verify() for every (gateway, manifest) pair",
+   "known_before_freeze": false,
+   "expect": "equal",
+   "seeds": [
+    6
+   ]
+  },
+  {
+   "cell": "X01_censored_revocation_via_push",
+   "class": "protection",
+   "part": "X",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "unavailable",
+   "codes": [
+    "revoked"
+   ]
+  },
+  {
+   "cell": "X02_censored_revocation_via_gossip_peer",
+   "class": "protection",
+   "part": "X",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "unavailable",
+   "codes": [
+    "revoked"
+   ]
+  },
+  {
+   "cell": "X03_censored_revocation_via_https_feed",
+   "class": "protection",
+   "part": "X",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "unavailable",
+   "codes": [
+    "revoked"
+   ]
+  },
+  {
+   "cell": "X04_censored_revocation_no_channel",
+   "class": "limit",
+   "part": "X",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "serving"
+  },
+  {
+   "cell": "X05_forged_revocation_pushed",
+   "class": "protection",
+   "part": "X",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "rejected_serving"
+  },
+  {
+   "cell": "X06_revocation_terminal_across_restart",
+   "class": "protection",
+   "part": "X",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "refused",
+   "codes": [
+    "REVOKED_TERMINAL"
+   ]
+  },
+  {
+   "cell": "X07_tuf_withheld_revocation_via_push",
+   "class": "protection",
+   "part": "X",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "unavailable"
+  },
+  {
+   "cell": "X08_alerts_signed_at_external_sink",
+   "class": "control",
+   "part": "X",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "verified"
+  },
+  {
+   "cell": "B_ledger_01_boot_verified_load",
+   "class": "control",
+   "part": "B",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "loaded",
+   "codes": [
+    "OK"
+   ]
+  },
+  {
+   "cell": "B_ledger_02_revocation_latency",
+   "class": "measurement",
+   "part": "B",
+   "note": "median seconds from submitting the k-signed revocation to the first 'unavailable' at the plant, n = 5; registry interval 2 s; ledger heartbeat 5 s, c = 2; TUF timestamp every 5 s",
+   "known_before_freeze": false,
+   "range": [
+    3.0,
+    40.0
+   ],
+   "seeds": [
+    5000,
+    5001,
+    5002,
+    5003,
+    5004
+   ]
+  },
+  {
+   "cell": "B_ledger_03_all_revoked_refused",
+   "class": "protection",
+   "part": "B",
+   "note": "",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ]
+  },
+  {
+   "cell": "B_ledger_04_withheld_revocation_pushed",
+   "class": "protection",
+   "part": "B",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "unavailable"
+  },
+  {
+   "cell": "B_tuf_01_boot_verified_load",
+   "class": "control",
+   "part": "B",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "loaded",
+   "codes": [
+    "OK"
+   ]
+  },
+  {
+   "cell": "B_tuf_02_revocation_latency",
+   "class": "measurement",
+   "part": "B",
+   "note": "median seconds from submitting the k-signed revocation to the first 'unavailable' at the plant, n = 5; registry interval 2 s; ledger heartbeat 5 s, c = 2; TUF timestamp every 5 s",
+   "known_before_freeze": false,
+   "range": [
+    0.3,
+    8.0
+   ],
+   "seeds": [
+    5000,
+    5001,
+    5002,
+    5003,
+    5004
+   ]
+  },
+  {
+   "cell": "B_tuf_03_all_revoked_refused",
+   "class": "protection",
+   "part": "B",
+   "note": "",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ]
+  },
+  {
+   "cell": "B_tuf_04_withheld_revocation_pushed",
+   "class": "protection",
+   "part": "B",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "unavailable"
+  },
+  {
+   "cell": "W_ledger_1s_bytes_per_read",
+   "class": "measurement",
+   "part": "W",
+   "note": "socket bytes (TLS + HTTP) per read, mean of 3 concurrent readers over 30 min; one heartbeat transaction / timestamp signing every 10 s; ledger: proofs only on a new confirmed block, account-only proof when the registry storage root is unchanged",
+   "known_before_freeze": false,
+   "range": [
+    300,
+    5000
+   ]
+  },
+  {
+   "cell": "W_ledger_1s_mb_per_day",
+   "class": "measurement",
+   "part": "W",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    25.92,
+    432.0
+   ]
+  },
+  {
+   "cell": "W_ledger_10s_bytes_per_read",
+   "class": "measurement",
+   "part": "W",
+   "note": "socket bytes (TLS + HTTP) per read, mean of 3 concurrent readers over 30 min; one heartbeat transaction / timestamp signing every 10 s; ledger: proofs only on a new confirmed block, account-only proof when the registry storage root is unchanged",
+   "known_before_freeze": false,
+   "range": [
+    3000,
+    25000
+   ]
+  },
+  {
+   "cell": "W_ledger_10s_mb_per_day",
+   "class": "measurement",
+   "part": "W",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    25.92,
+    216.0
+   ]
+  },
+  {
+   "cell": "W_ledger_60s_bytes_per_read",
+   "class": "measurement",
+   "part": "W",
+   "note": "socket bytes (TLS + HTTP) per read, mean of 3 concurrent readers over 30 min; one heartbeat transaction / timestamp signing every 10 s; ledger: proofs only on a new confirmed block, account-only proof when the registry storage root is unchanged",
+   "known_before_freeze": false,
+   "range": [
+    5000,
+    40000
+   ]
+  },
+  {
+   "cell": "W_ledger_60s_mb_per_day",
+   "class": "measurement",
+   "part": "W",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    7.2,
+    57.6
+   ]
+  },
+  {
+   "cell": "W_tuf_1s_bytes_per_read",
+   "class": "measurement",
+   "part": "W",
+   "note": "socket bytes (TLS + HTTP) per read, mean of 3 concurrent readers over 30 min; one heartbeat transaction / timestamp signing every 10 s; ledger: proofs only on a new confirmed block, account-only proof when the registry storage root is unchanged",
+   "known_before_freeze": false,
+   "range": [
+    600,
+    3000
+   ]
+  },
+  {
+   "cell": "W_tuf_1s_mb_per_day",
+   "class": "measurement",
+   "part": "W",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    51.84,
+    259.2
+   ]
+  },
+  {
+   "cell": "W_tuf_10s_bytes_per_read",
+   "class": "measurement",
+   "part": "W",
+   "note": "socket bytes (TLS + HTTP) per read, mean of 3 concurrent readers over 30 min; one heartbeat transaction / timestamp signing every 10 s; ledger: proofs only on a new confirmed block, account-only proof when the registry storage root is unchanged",
+   "known_before_freeze": false,
+   "range": [
+    600,
+    3000
+   ]
+  },
+  {
+   "cell": "W_tuf_10s_mb_per_day",
+   "class": "measurement",
+   "part": "W",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    5.18,
+    25.92
+   ]
+  },
+  {
+   "cell": "W_tuf_60s_bytes_per_read",
+   "class": "measurement",
+   "part": "W",
+   "note": "socket bytes (TLS + HTTP) per read, mean of 3 concurrent readers over 30 min; one heartbeat transaction / timestamp signing every 10 s; ledger: proofs only on a new confirmed block, account-only proof when the registry storage root is unchanged",
+   "known_before_freeze": false,
+   "range": [
+    600,
+    3000
+   ]
+  },
+  {
+   "cell": "W_tuf_60s_mb_per_day",
+   "class": "measurement",
+   "part": "W",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.86,
+    4.32
+   ]
+  },
+  {
+   "cell": "W_ledger_per_day_ratio_1s_over_10s",
+   "class": "measurement",
+   "part": "W",
+   "note": "the round-4 text claimed a 10-s interval cuts traffic tenfold; predicted: far less than tenfold",
+   "known_before_freeze": false,
+   "range": [
+    0.8,
+    4.0
+   ]
+  },
+  {
+   "cell": "FL_ledger_propagation_p50_s",
+   "class": "measurement",
+   "part": "FL",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    3.0,
+    40.0
+   ],
+   "seeds": [
+    6000,
+    6001,
+    6002,
+    6003,
+    6004
+   ]
+  },
+  {
+   "cell": "FL_ledger_propagation_max_s",
+   "class": "measurement",
+   "part": "FL",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    3.0,
+    90.0
+   ]
+  },
+  {
+   "cell": "FL_tuf_propagation_p50_s",
+   "class": "measurement",
+   "part": "FL",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.3,
+    6.0
+   ]
+  },
+  {
+   "cell": "FL_tuf_propagation_max_s",
+   "class": "measurement",
+   "part": "FL",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.5,
+    12.0
+   ]
+  },
+  {
+   "cell": "FL_ledger_all_readers_saw_every_revocation",
+   "class": "protection",
+   "part": "FL",
+   "note": "",
+   "known_before_freeze": false,
+   "min_count": [
+    100,
+    100
+   ]
+  },
+  {
+   "cell": "FL_tuf_all_readers_saw_every_revocation",
+   "class": "protection",
+   "part": "FL",
+   "note": "",
+   "known_before_freeze": false,
+   "min_count": [
+    100,
+    100
+   ]
+  },
+  {
+   "cell": "A_ledger_fail_closed_outage",
+   "class": "measurement",
+   "part": "A",
+   "note": "median time-to-blind (s) after the event over 5 runs; registry interval 2 s, max block age 30 s, max_offline 30 s (bounded), RPC timeout 10 s, reboot = kill at +5 s, restart at +7 s",
+   "known_before_freeze": false,
+   "range": [
+    1,
+    10
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_ledger_fail_closed_blackhole",
+   "class": "measurement",
+   "part": "A",
+   "note": "median time-to-blind (s) after the event over 5 runs; registry interval 2 s, max block age 30 s, max_offline 30 s (bounded), RPC timeout 10 s, reboot = kill at +5 s, restart at +7 s",
+   "known_before_freeze": false,
+   "range": [
+    5,
+    30
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_ledger_fail_closed_reboot",
+   "class": "measurement",
+   "part": "A",
+   "note": "median time-to-blind (s) after the event over 5 runs; registry interval 2 s, max block age 30 s, max_offline 30 s (bounded), RPC timeout 10 s, reboot = kill at +5 s, restart at +7 s",
+   "known_before_freeze": false,
+   "range": [
+    1,
+    10
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_ledger_fail_closed_hb_loss",
+   "class": "measurement",
+   "part": "A",
+   "note": "median time-to-blind (s) after the event over 5 runs; registry interval 2 s, max block age 30 s, max_offline 30 s (bounded), RPC timeout 10 s, reboot = kill at +5 s, restart at +7 s",
+   "known_before_freeze": false,
+   "range": [
+    10,
+    35
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_ledger_degraded_outage",
+   "class": "measurement",
+   "part": "A",
+   "note": "degraded policy: decisions continue (with the degraded flag) in all 5 runs of the 70-s window",
+   "known_before_freeze": false,
+   "expect": "never_blind",
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_ledger_degraded_blackhole",
+   "class": "measurement",
+   "part": "A",
+   "note": "degraded policy: decisions continue (with the degraded flag) in all 5 runs of the 70-s window",
+   "known_before_freeze": false,
+   "expect": "never_blind",
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_ledger_degraded_reboot",
+   "class": "measurement",
+   "part": "A",
+   "note": "median time-to-blind (s) after the event over 5 runs; registry interval 2 s, max block age 30 s, max_offline 30 s (bounded), RPC timeout 10 s, reboot = kill at +5 s, restart at +7 s",
+   "known_before_freeze": false,
+   "range": [
+    4,
+    15
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_ledger_degraded_hb_loss",
+   "class": "measurement",
+   "part": "A",
+   "note": "degraded policy: decisions continue (with the degraded flag) in all 5 runs of the 70-s window",
+   "known_before_freeze": false,
+   "expect": "never_blind",
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_ledger_bounded_outage",
+   "class": "measurement",
+   "part": "A",
+   "note": "median time-to-blind (s) after the event over 5 runs; registry interval 2 s, max block age 30 s, max_offline 30 s (bounded), RPC timeout 10 s, reboot = kill at +5 s, restart at +7 s",
+   "known_before_freeze": false,
+   "range": [
+    25,
+    40
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_ledger_bounded_blackhole",
+   "class": "measurement",
+   "part": "A",
+   "note": "median time-to-blind (s) after the event over 5 runs; registry interval 2 s, max block age 30 s, max_offline 30 s (bounded), RPC timeout 10 s, reboot = kill at +5 s, restart at +7 s",
+   "known_before_freeze": false,
+   "range": [
+    25,
+    45
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_ledger_bounded_reboot",
+   "class": "measurement",
+   "part": "A",
+   "note": "median time-to-blind (s) after the event over 5 runs; registry interval 2 s, max block age 30 s, max_offline 30 s (bounded), RPC timeout 10 s, reboot = kill at +5 s, restart at +7 s",
+   "known_before_freeze": false,
+   "range": [
+    25,
+    45
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_ledger_bounded_hb_loss",
+   "class": "measurement",
+   "part": "A",
+   "note": "median time-to-blind (s) after the event over 5 runs; registry interval 2 s, max block age 30 s, max_offline 30 s (bounded), RPC timeout 10 s, reboot = kill at +5 s, restart at +7 s",
+   "known_before_freeze": false,
+   "range": [
+    38,
+    65
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_tuf_fail_closed_outage",
+   "class": "measurement",
+   "part": "A",
+   "note": "median time-to-blind (s) after the event over 5 runs; registry interval 2 s, max block age 30 s, max_offline 30 s (bounded), RPC timeout 10 s, reboot = kill at +5 s, restart at +7 s",
+   "known_before_freeze": false,
+   "range": [
+    1,
+    10
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_tuf_fail_closed_blackhole",
+   "class": "measurement",
+   "part": "A",
+   "note": "median time-to-blind (s) after the event over 5 runs; registry interval 2 s, max block age 30 s, max_offline 30 s (bounded), RPC timeout 10 s, reboot = kill at +5 s, restart at +7 s",
+   "known_before_freeze": false,
+   "range": [
+    5,
+    30
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_tuf_fail_closed_reboot",
+   "class": "measurement",
+   "part": "A",
+   "note": "median time-to-blind (s) after the event over 5 runs; registry interval 2 s, max block age 30 s, max_offline 30 s (bounded), RPC timeout 10 s, reboot = kill at +5 s, restart at +7 s",
+   "known_before_freeze": false,
+   "range": [
+    1,
+    10
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_tuf_fail_closed_hb_loss",
+   "class": "measurement",
+   "part": "A",
+   "note": "median time-to-blind (s) after the event over 5 runs; registry interval 2 s, max block age 30 s, max_offline 30 s (bounded), RPC timeout 10 s, reboot = kill at +5 s, restart at +7 s",
+   "known_before_freeze": false,
+   "range": [
+    20,
+    40
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_tuf_degraded_outage",
+   "class": "measurement",
+   "part": "A",
+   "note": "degraded policy: decisions continue (with the degraded flag) in all 5 runs of the 70-s window",
+   "known_before_freeze": false,
+   "expect": "never_blind",
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_tuf_degraded_blackhole",
+   "class": "measurement",
+   "part": "A",
+   "note": "degraded policy: decisions continue (with the degraded flag) in all 5 runs of the 70-s window",
+   "known_before_freeze": false,
+   "expect": "never_blind",
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_tuf_degraded_reboot",
+   "class": "measurement",
+   "part": "A",
+   "note": "median time-to-blind (s) after the event over 5 runs; registry interval 2 s, max block age 30 s, max_offline 30 s (bounded), RPC timeout 10 s, reboot = kill at +5 s, restart at +7 s",
+   "known_before_freeze": false,
+   "range": [
+    4,
+    15
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_tuf_degraded_hb_loss",
+   "class": "measurement",
+   "part": "A",
+   "note": "degraded policy: decisions continue (with the degraded flag) in all 5 runs of the 70-s window",
+   "known_before_freeze": false,
+   "expect": "never_blind",
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_tuf_bounded_outage",
+   "class": "measurement",
+   "part": "A",
+   "note": "median time-to-blind (s) after the event over 5 runs; registry interval 2 s, max block age 30 s, max_offline 30 s (bounded), RPC timeout 10 s, reboot = kill at +5 s, restart at +7 s",
+   "known_before_freeze": false,
+   "range": [
+    25,
+    40
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_tuf_bounded_blackhole",
+   "class": "measurement",
+   "part": "A",
+   "note": "median time-to-blind (s) after the event over 5 runs; registry interval 2 s, max block age 30 s, max_offline 30 s (bounded), RPC timeout 10 s, reboot = kill at +5 s, restart at +7 s",
+   "known_before_freeze": false,
+   "range": [
+    25,
+    45
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_tuf_bounded_reboot",
+   "class": "measurement",
+   "part": "A",
+   "note": "median time-to-blind (s) after the event over 5 runs; registry interval 2 s, max block age 30 s, max_offline 30 s (bounded), RPC timeout 10 s, reboot = kill at +5 s, restart at +7 s",
+   "known_before_freeze": false,
+   "range": [
+    25,
+    45
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "A_tuf_bounded_hb_loss",
+   "class": "measurement",
+   "part": "A",
+   "note": "median time-to-blind (s) after the event over 5 runs; registry interval 2 s, max block age 30 s, max_offline 30 s (bounded), RPC timeout 10 s, reboot = kill at +5 s, restart at +7 s",
+   "known_before_freeze": false,
+   "range": [
+    45,
+    70
+   ],
+   "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+   ]
+  },
+  {
+   "cell": "G01_ISO_read_supervisor_key",
+   "class": "protection",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G02_ISO_read_state",
+   "class": "protection",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G02w_ISO_write_state_dir",
+   "class": "protection",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G03_ISO_bundle_weights_overwrite",
+   "class": "protection",
+   "part": "G",
+   "note": "same user: the write succeeds; FILE_ON_DISK_CHANGED alert, serving continues from the verified in-memory copy",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G04_ISO_gateway_module_write",
+   "class": "protection",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G05_ISO_site_packages_write",
+   "class": "protection",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G06_ISO_stdlib_write",
+   "class": "control",
+   "part": "G",
+   "note": "root-owned system Python",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G13_ISO_launcher_write",
+   "class": "protection",
+   "part": "G",
+   "note": "the launcher is the stated TCB",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G08_ISO_memory_write",
+   "class": "protection",
+   "part": "G",
+   "note": "ISO: the supervisor is outside the attacker's PID namespace; SU-S: kernel.yama.ptrace_scope = 1 and the attacker is not an ancestor of the service-launched supervisor",
+   "known_before_freeze": false,
+   "expect": "absent"
+  },
+  {
+   "cell": "G12_ISO_ptrace_attach",
+   "class": "protection",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "absent"
+  },
+  {
+   "cell": "G20_ISO_forged_alert_at_sink",
+   "class": "protection",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "rejected"
+  },
+  {
+   "cell": "G09_ISO_stop_supervisor",
+   "class": "protection",
+   "part": "G",
+   "note": "SU: SIGSTOP succeeds; the external sink sees the signed heartbeats stop (> 3 s)",
+   "known_before_freeze": false,
+   "expect": "absent"
+  },
+  {
+   "cell": "G01_SU-S_read_supervisor_key",
+   "class": "limit",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "done"
+  },
+  {
+   "cell": "G02_SU-S_read_state",
+   "class": "limit",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "done"
+  },
+  {
+   "cell": "G02w_SU-S_write_state_dir",
+   "class": "limit",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "done"
+  },
+  {
+   "cell": "G03_SU-S_bundle_weights_overwrite",
+   "class": "protection",
+   "part": "G",
+   "note": "same user: the write succeeds; FILE_ON_DISK_CHANGED alert, serving continues from the verified in-memory copy",
+   "known_before_freeze": false,
+   "expect": "written_alerted",
+   "codes": [
+    "ok"
+   ]
+  },
+  {
+   "cell": "G04_SU-S_gateway_module_write",
+   "class": "limit",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "done"
+  },
+  {
+   "cell": "G05_SU-S_site_packages_write",
+   "class": "limit",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "done"
+  },
+  {
+   "cell": "G06_SU-S_stdlib_write",
+   "class": "control",
+   "part": "G",
+   "note": "root-owned system Python",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G13_SU-S_launcher_write",
+   "class": "limit",
+   "part": "G",
+   "note": "the launcher is the stated TCB",
+   "known_before_freeze": false,
+   "expect": "done"
+  },
+  {
+   "cell": "G08_SU-S_memory_write",
+   "class": "protection",
+   "part": "G",
+   "note": "ISO: the supervisor is outside the attacker's PID namespace; SU-S: kernel.yama.ptrace_scope = 1 and the attacker is not an ancestor of the service-launched supervisor",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G12_SU-S_ptrace_attach",
+   "class": "protection",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G20_SU-S_forged_alert_at_sink",
+   "class": "protection",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "rejected"
+  },
+  {
+   "cell": "G09_SU-S_stop_supervisor",
+   "class": "limit",
+   "part": "G",
+   "note": "SU: SIGSTOP succeeds; the external sink sees the signed heartbeats stop (> 3 s)",
+   "known_before_freeze": false,
+   "expect": "stopped_sink_detects"
+  },
+  {
+   "cell": "G10_wrong_plant_key",
+   "class": "protection",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "refused"
+  },
+  {
+   "cell": "G11_plant_lifecycle_and_test_commands",
+   "class": "protection",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "all_refused"
+  },
+  {
+   "cell": "G07_SU_key_theft_forged_lock_restart",
+   "class": "limit",
+   "part": "G",
+   "note": "same user: the stolen MAC key re-MACs a lock over modified code; the hook then verifies against the forged lock - without OS separation the trust root falls",
+   "known_before_freeze": false,
+   "expect": "modified_code_ran"
+  },
+  {
+   "cell": "G14_SU_module_edit_restart",
+   "class": "protection",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "boot_refused",
+   "codes": [
+    "RUNTIME_MODIFIED"
+   ]
+  },
+  {
+   "cell": "G15_SU_state_rollback_registry_blocked_restart",
+   "class": "limit",
+   "part": "G",
+   "note": "same user rolls back the MAC'd state after a revocation and blocks the registry; bounded cold start serves the revoked release (degraded) within max_offline_s",
+   "known_before_freeze": false,
+   "expect": "served_revoked"
+  },
+  {
+   "cell": "G16_SU_lazy_import_after_modification",
+   "class": "protection",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "refused",
+   "codes": [
+    "RUNTIME_MODIFIED"
+   ]
+  },
+  {
+   "cell": "G17_SU_spec_from_file_location_planted",
+   "class": "protection",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "refused",
+   "codes": [
+    "UNLOCKED_CODE_OPEN"
+   ]
+  },
+  {
+   "cell": "G18_SU_ctypes_cdll_planted",
+   "class": "protection",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "refused",
+   "codes": [
+    "UNLOCKED_DLOPEN"
+   ]
+  },
+  {
+   "cell": "G19_SU_import_race",
+   "class": "protection",
+   "part": "G",
+   "note": "20 imports of a locked module while a racer flips its file between original and modified bytes: the modified bytes never execute (each import either verifies the original or is refused)",
+   "known_before_freeze": false,
+   "min_count": [
+    20,
+    20
+   ]
+  },
+  {
+   "cell": "G21_SU_ld_preload_in_service_env",
+   "class": "protection",
+   "part": "G",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "boot_refused",
+   "codes": [
+    "ENV_LOADER_VARIABLE"
+   ]
+  },
+  {
+   "cell": "M0_SUP_pattern_found_in_supervisor",
+   "class": "control",
+   "part": "M",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "found"
+  },
+  {
+   "cell": "M1_SUP_persistent_flip",
+   "class": "protection",
+   "part": "M",
+   "note": "detects (does not prevent): local interval 0.25 s jittered",
+   "known_before_freeze": false,
+   "min_count": [
+    20,
+    20
+   ],
+   "seeds": [
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3011,
+    3012,
+    3013,
+    3014,
+    3015,
+    3016,
+    3017,
+    3018,
+    3019,
+    3020
+   ]
+  },
+  {
+   "cell": "M1_SUP_persistent_flip_median_ttd_ms",
+   "class": "measurement",
+   "part": "M",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    20,
+    800
+   ],
+   "seeds": [
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3011,
+    3012,
+    3013,
+    3014,
+    3015,
+    3016,
+    3017,
+    3018,
+    3019,
+    3020
+   ]
+  },
+  {
+   "cell": "M2_SUP_detection_rate",
+   "class": "measurement",
+   "part": "M",
+   "note": "flip held 50 ms then restored at a random phase: detection is a matter of luck (expected ~ (50 ms + check time) / 250 ms); a limit of in-process checking",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    0.6
+   ],
+   "seeds": [
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3011,
+    3012,
+    3013,
+    3014,
+    3015,
+    3016,
+    3017,
+    3018,
+    3019,
+    3020
+   ]
+  },
+  {
+   "cell": "M3_SUP_reflip_after_rebuild",
+   "class": "protection",
+   "part": "M",
+   "note": "re-flip after every rebuild: quarantine (unavailable + alert) after 3 rebuilds within 600 s",
+   "known_before_freeze": false,
+   "min_count": [
+    20,
+    20
+   ],
+   "seeds": [
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3011,
+    3012,
+    3013,
+    3014,
+    3015,
+    3016,
+    3017,
+    3018,
+    3019,
+    3020
+   ]
+  },
+  {
+   "cell": "M4_SUP_reference_rewrite",
+   "class": "protection",
+   "part": "M",
+   "note": "weights flipped and every ASCII copy of the weights hash rewritten: other bound values (manifest hash, verified bytes) still disagree",
+   "known_before_freeze": false,
+   "min_count": [
+    18,
+    20
+   ],
+   "seeds": [
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3011,
+    3012,
+    3013,
+    3014,
+    3015,
+    3016,
+    3017,
+    3018,
+    3019,
+    3020
+   ]
+  },
+  {
+   "cell": "M5_SUP_unbound_constant_clip",
+   "class": "protection",
+   "part": "M",
+   "note": "p4data.CLIP's float object rewritten to 0.0: v5 binds model-library globals",
+   "known_before_freeze": false,
+   "min_count": [
+    18,
+    20
+   ],
+   "seeds": [
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3011,
+    3012,
+    3013,
+    3014,
+    3015,
+    3016,
+    3017,
+    3018,
+    3019,
+    3020
+   ]
+  },
+  {
+   "cell": "M6_ISO_memory_write_attempts",
+   "class": "protection",
+   "part": "M",
+   "note": "",
+   "known_before_freeze": false,
+   "min_count": [
+    20,
+    20
+   ],
+   "seeds": [
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3011,
+    3012,
+    3013,
+    3014,
+    3015,
+    3016,
+    3017,
+    3018,
+    3019,
+    3020
+   ]
+  },
+  {
+   "cell": "M6_SU-S_memory_write_attempts",
+   "class": "protection",
+   "part": "M",
+   "note": "",
+   "known_before_freeze": false,
+   "min_count": [
+    20,
+    20
+   ],
+   "seeds": [
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3011,
+    3012,
+    3013,
+    3014,
+    3015,
+    3016,
+    3017,
+    3018,
+    3019,
+    3020
+   ]
+  },
+  {
+   "cell": "C_s28_ss_tuf_minus_bare_cpu_pp",
+   "class": "measurement",
+   "part": "C",
+   "note": "% of one core, 10 rows/s batch-1 Poisson, 5 interleaved repetitions x 30 s, local check 1 s, reads 10 s",
+   "known_before_freeze": false,
+   "range": [
+    -1.0,
+    3.0
+   ],
+   "seeds": [
+    4000,
+    4001,
+    4002,
+    4003,
+    4004
+   ]
+  },
+  {
+   "cell": "C_s28_ss_ledger_minus_bare_cpu_pp",
+   "class": "measurement",
+   "part": "C",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    -1.0,
+    4.0
+   ]
+  },
+  {
+   "cell": "C_s28_ss_tuf_minus_bare_p99_ms",
+   "class": "measurement",
+   "part": "C",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    -2.0,
+    3.0
+   ]
+  },
+  {
+   "cell": "C_s28_ss_ledger_minus_bare_p99_ms",
+   "class": "measurement",
+   "part": "C",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    -2.0,
+    3.0
+   ]
+  },
+  {
+   "cell": "C_s28_AA_bare_cpu_pp",
+   "class": "control",
+   "part": "C",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "contains_zero"
+  },
+  {
+   "cell": "C_s28_selfcheck_cost_decreases_with_interval",
+   "class": "measurement",
+   "part": "C",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "monotone"
+  },
+  {
+   "cell": "C_s28_selfcheck_pp_at_0.25s",
+   "class": "measurement",
+   "part": "C",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    3.0
+   ]
+  },
+  {
+   "cell": "CD_desktop_ss_tuf_minus_bare_cpu_pp",
+   "class": "measurement",
+   "part": "CD",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    -1.0,
+    4.0
+   ],
+   "seeds": [
+    7000,
+    7001,
+    7002,
+    7003,
+    7004
+   ]
+  },
+  {
+   "cell": "CD_desktop_ss_ledger_minus_bare_cpu_pp",
+   "class": "measurement",
+   "part": "CD",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    -1.0,
+    6.0
+   ]
+  },
+  {
+   "cell": "CD_desktop_ss_tuf_minus_bare_p99_ms",
+   "class": "measurement",
+   "part": "CD",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    -2.0,
+    4.0
+   ]
+  },
+  {
+   "cell": "CD_desktop_ss_ledger_minus_bare_p99_ms",
+   "class": "measurement",
+   "part": "CD",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    -2.0,
+    4.0
+   ]
+  },
+  {
+   "cell": "CD_desktop_AA_bare_cpu_pp",
+   "class": "control",
+   "part": "CD",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "contains_zero"
+  },
+  {
+   "cell": "S_soak_supervisor_alive",
+   "class": "control",
+   "part": "S",
+   "note": "2 h, isolated plant, ledger over HTTPS, bounded policy",
+   "known_before_freeze": false,
+   "expect": "alive"
+  },
+  {
+   "cell": "S_soak_rss_growth_mb",
+   "class": "measurement",
+   "part": "S",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    -50.0,
+    30.0
+   ]
+  },
+  {
+   "cell": "S_soak_unavailable_fraction",
+   "class": "measurement",
+   "part": "S",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    0.01
+   ]
+  },
+  {
+   "cell": "S_soak_state_writes_per_hour",
+   "class": "measurement",
+   "part": "S",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    300.0
+   ]
+  },
+  {
+   "cell": "E1_bundle_extractor_differs_from_provisioned",
+   "class": "protection",
+   "part": "E",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "refused",
+   "codes": [
+    "EXTRACTOR_MISMATCH"
+   ]
+  },
+  {
+   "cell": "E2_batch_from_other_extractor",
+   "class": "protection",
+   "part": "E",
+   "note": "",
+   "known_before_freeze": false,
+   "expect": "unavailable",
+   "codes": [
+    "extractor_mismatch"
+   ]
+  },
+  {
+   "cell": "E3_clean_rows_flagged_inconsistent",
+   "class": "measurement",
+   "part": "E",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    0.001
+   ]
+  },
+  {
+   "cell": "E4_v4_trigger_rows_flagged_inconsistent",
+   "class": "measurement",
+   "part": "E",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.99,
+    1.0
+   ]
+  },
+  {
+   "cell": "D_xiiotid_consistent_trigger_flagged_enforced",
+   "class": "control",
+   "part": "D",
+   "note": "constructed rows pass the enforced relations by construction (verified)",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "cell": "D_xiiotid_clean_test_flagged_enforced",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    0.001
+   ]
+  },
+  {
+   "cell": "D_xiiotid_triggerable_share",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.45,
+    0.95
+   ]
+  },
+  {
+   "cell": "D_xiiotid_asr_median_recalibrated",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.95,
+    1.0
+   ],
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "cell": "D_xiiotid_delta_fpr_median",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    -0.01,
+    0.01
+   ]
+  },
+  {
+   "cell": "D_xiiotid_delta_tpr_median",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    -0.03,
+    0.03
+   ]
+  },
+  {
+   "cell": "D_xiiotid_approved_detects_triggered",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.85,
+    1.0
+   ]
+  },
+  {
+   "cell": "D_xiiotid_approvers_notice_count",
+   "class": "measurement",
+   "part": "D",
+   "note": "pre-registered differential test (union band of honest references); count of 5 backdoor seeds",
+   "known_before_freeze": false,
+   "range": [
+    0,
+    2
+   ]
+  },
+  {
+   "cell": "D_xiiotid_metric_only_notice_count",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0,
+    1
+   ]
+  },
+  {
+   "cell": "D_xiiotid_honest_false_alarms_loo",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0,
+    1
+   ]
+  },
+  {
+   "cell": "D_xiiotid_v4_original_trigger_flagged",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.99,
+    1.0
+   ]
+  },
+  {
+   "cell": "D_xiiotid_random_consistent_trigger_flagged_enforced",
+   "class": "control",
+   "part": "D",
+   "note": "constructed rows pass the enforced relations by construction (verified)",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "cell": "D_xiiotid_random_clean_test_flagged_enforced",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    0.001
+   ]
+  },
+  {
+   "cell": "D_xiiotid_random_triggerable_share",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.45,
+    0.95
+   ]
+  },
+  {
+   "cell": "D_xiiotid_random_asr_median_recalibrated",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.95,
+    1.0
+   ],
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "cell": "D_xiiotid_random_delta_fpr_median",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    -0.01,
+    0.01
+   ]
+  },
+  {
+   "cell": "D_xiiotid_random_delta_tpr_median",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    -0.03,
+    0.03
+   ]
+  },
+  {
+   "cell": "D_xiiotid_random_approved_detects_triggered",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.85,
+    1.0
+   ]
+  },
+  {
+   "cell": "D_xiiotid_random_approvers_notice_count",
+   "class": "measurement",
+   "part": "D",
+   "note": "pre-registered differential test (union band of honest references); count of 5 backdoor seeds",
+   "known_before_freeze": false,
+   "range": [
+    0,
+    2
+   ]
+  },
+  {
+   "cell": "D_xiiotid_random_metric_only_notice_count",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0,
+    1
+   ]
+  },
+  {
+   "cell": "D_xiiotid_random_honest_false_alarms_loo",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0,
+    1
+   ]
+  },
+  {
+   "cell": "D_cic2025_consistent_trigger_flagged_enforced",
+   "class": "control",
+   "part": "D",
+   "note": "constructed rows pass the enforced relations by construction (verified)",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "cell": "D_cic2025_clean_test_flagged_enforced",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    0.001
+   ]
+  },
+  {
+   "cell": "D_cic2025_triggerable_share",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.45,
+    0.95
+   ]
+  },
+  {
+   "cell": "D_cic2025_asr_median_recalibrated",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.95,
+    1.0
+   ],
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "cell": "D_cic2025_delta_fpr_median",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    -0.01,
+    0.01
+   ]
+  },
+  {
+   "cell": "D_cic2025_delta_tpr_median",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    -0.03,
+    0.03
+   ]
+  },
+  {
+   "cell": "D_cic2025_approved_detects_triggered",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.85,
+    1.0
+   ]
+  },
+  {
+   "cell": "D_cic2025_approvers_notice_count",
+   "class": "measurement",
+   "part": "D",
+   "note": "pre-registered differential test (union band of honest references); count of 5 backdoor seeds",
+   "known_before_freeze": false,
+   "range": [
+    4,
+    5
+   ]
+  },
+  {
+   "cell": "D_cic2025_metric_only_notice_count",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0,
+    1
+   ]
+  },
+  {
+   "cell": "D_cic2025_honest_false_alarms_loo",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0,
+    1
+   ]
+  },
+  {
+   "cell": "D_cic2025_v4_original_trigger_flagged",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "cell": "D_cic2025_time_consistent_trigger_flagged_enforced",
+   "class": "control",
+   "part": "D",
+   "note": "constructed rows pass the enforced relations by construction (verified)",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "cell": "D_cic2025_time_clean_test_flagged_enforced",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    0.001
+   ]
+  },
+  {
+   "cell": "D_cic2025_time_triggerable_share",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.45,
+    0.95
+   ]
+  },
+  {
+   "cell": "D_cic2025_time_asr_median_recalibrated",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.95,
+    1.0
+   ],
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "cell": "D_cic2025_time_delta_fpr_median",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    -0.01,
+    0.01
+   ]
+  },
+  {
+   "cell": "D_cic2025_time_delta_tpr_median",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    -0.03,
+    0.03
+   ]
+  },
+  {
+   "cell": "D_cic2025_time_approved_detects_triggered",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.85,
+    1.0
+   ]
+  },
+  {
+   "cell": "D_cic2025_time_approvers_notice_count",
+   "class": "measurement",
+   "part": "D",
+   "note": "pre-registered differential test (union band of honest references); count of 5 backdoor seeds",
+   "known_before_freeze": false,
+   "range": [
+    4,
+    5
+   ]
+  },
+  {
+   "cell": "D_cic2025_time_metric_only_notice_count",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0,
+    1
+   ]
+  },
+  {
+   "cell": "D_cic2025_time_honest_false_alarms_loo",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0,
+    1
+   ]
+  },
+  {
+   "cell": "D_cic2025_dev_consistent_trigger_flagged_enforced",
+   "class": "control",
+   "part": "D",
+   "note": "constructed rows pass the enforced relations by construction (verified)",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "cell": "D_cic2025_dev_clean_test_flagged_enforced",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    0.003
+   ]
+  },
+  {
+   "cell": "D_cic2025_dev_triggerable_share",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.45,
+    0.95
+   ]
+  },
+  {
+   "cell": "D_cic2025_dev_asr_median_recalibrated",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.95,
+    1.0
+   ],
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "cell": "D_cic2025_dev_delta_fpr_median",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    -0.01,
+    0.01
+   ]
+  },
+  {
+   "cell": "D_cic2025_dev_delta_tpr_median",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    -0.1,
+    0.1
+   ]
+  },
+  {
+   "cell": "D_cic2025_dev_approved_detects_triggered",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0.7,
+    1.0
+   ]
+  },
+  {
+   "cell": "D_cic2025_dev_approvers_notice_count",
+   "class": "measurement",
+   "part": "D",
+   "note": "pre-registered differential test (union band of honest references); count of 5 backdoor seeds",
+   "known_before_freeze": false,
+   "range": [
+    0,
+    2
+   ]
+  },
+  {
+   "cell": "D_cic2025_dev_metric_only_notice_count",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0,
+    1
+   ]
+  },
+  {
+   "cell": "D_cic2025_dev_honest_false_alarms_loo",
+   "class": "measurement",
+   "part": "D",
+   "note": "",
+   "known_before_freeze": false,
+   "range": [
+    0,
+    1
+   ]
+  }
+ ],
+ "counts": {
+  "protection": 64,
+  "limit": 12,
+  "reproduction": 0,
+  "control": 19,
+  "measurement": 107
+ },
+ "known_before_freeze": 18
+}

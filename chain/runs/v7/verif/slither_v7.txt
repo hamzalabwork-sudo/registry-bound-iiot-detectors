@@ -1,0 +1,36 @@
+# slither 0.11.5; contract sha256 fda0aad9dcdfceccc5d69c79a4976f7ca48d6853b789b780355b71a34f9b0e43
+# slither ModelRegistryV6.sol --solc C:/Users/Hamza Ibrahim/.solcx/solc-v0.8.24/solc.exe --solc-args --optimize --optimize-runs 200 --evm-version paris --json slither.json
+
+'C:/Users/Hamza Ibrahim/.solcx/solc-v0.8.24/solc.exe --version' running
+'C:/Users/Hamza Ibrahim/.solcx/solc-v0.8.24/solc.exe ModelRegistryV6.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --optimize --optimize-runs 200 --evm-version paris --allow-paths .,C:\Users\HAMZAI~1\AppData\Local\Temp\claude\db7d25908f3262ea\f1015581-02c2-4c0d-8140-ef6f5e168e2b\scratchpad\v7verif\work\slither_20261204T171059Z_80860' running
+
+Detector: timestamp
+ModelRegistryV6.withdraw(bytes32) (ModelRegistryV6.sol#216-228) uses timestamp for comparisons
+	Dangerous comparisons:
+	- now_ >= withdrawWindowStart[msg.sender] + withdrawWindow (ModelRegistryV6.sol#219)
+ModelRegistryV6.registerSigned(ModelRegistryV6.SignedRelease,bool,bytes[]) (ModelRegistryV6.sol#236-263) uses timestamp for comparisons
+	Dangerous comparisons:
+	- q.expiresAt <= block.timestamp (ModelRegistryV6.sol#238)
+ModelRegistryV6.verify(bytes32,bytes32,uint64,bool) (ModelRegistryV6.sol#323-339) uses timestamp for comparisons
+	Dangerous comparisons:
+	- nowTs > uint64(block.timestamp) (ModelRegistryV6.sol#337)
+	- tnow >= expiresAt (ModelRegistryV6.sol#338)
+ModelRegistryV6._auth(uint8,bytes32,uint64,uint256,bytes[]) (ModelRegistryV6.sol#393-425) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > deadline (ModelRegistryV6.sol#396)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: assembly
+ModelRegistryV6._recover(bytes32,bytes) (ModelRegistryV6.sol#427-442) uses assembly
+	- INLINE ASM (ModelRegistryV6.sol#432-436)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+
+Detector: cache-array-length
+Loop condition i < approverList.length (ModelRegistryV6.sol#370) should use cached array length instead of referencing `length` member of the storage array.
+ Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cache-array-length
+
+Detector: immutable-states
+ModelRegistryV6.withdrawBudget (ModelRegistryV6.sol#108) should be immutable 
+ModelRegistryV6.withdrawWindow (ModelRegistryV6.sol#107) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+ModelRegistryV6.sol analyzed (1 contracts with 101 detectors), 8 result(s) found

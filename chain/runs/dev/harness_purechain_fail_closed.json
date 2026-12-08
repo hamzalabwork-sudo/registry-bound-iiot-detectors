@@ -1,0 +1,234 @@
+{
+ "backend": "purechain",
+ "policy": {
+  "on_failure": "fail_closed",
+  "reverify_interval_s": 1.0,
+  "recheck_file": false,
+  "registry_grace_s": 0.0,
+  "inline_reverify": true
+ },
+ "reps": 20,
+ "tag": "dev",
+ "started": "2026-12-01 17:02:36",
+ "duration_s": 22.7,
+ "development_run": true,
+ "models": "placeholder (dev_artifacts/, synthetic data)",
+ "rows": [
+  {
+   "id": "S0",
+   "scenario": "PureChain smoke",
+   "variant": "v1 (2-of-3 approvals) loads",
+   "expected": {
+    "detected": false,
+    "code": "OK"
+   },
+   "observed": "OK",
+   "action": "run",
+   "detected": false,
+   "ttd_ms": null,
+   "pass": true,
+   "extra": {
+    "timings_ms": {
+     "manifest_hash": 0.392,
+     "registry_rpc": 136.7351,
+     "file_hash": 0.2832,
+     "aux_hash": 0.4603,
+     "deserialize": 4.7129,
+     "weights_hash": 0.2113,
+     "total": 143.0992
+    }
+   }
+  },
+  {
+   "id": "RD",
+   "scenario": "PureChain smoke",
+   "variant": "30 re-verifications against live PureChain",
+   "expected": {
+    "detected": false,
+    "code": "OK"
+   },
+   "observed": "OK",
+   "action": "run",
+   "detected": false,
+   "ttd_ms": null,
+   "pass": true,
+   "extra": {
+    "reverify_ms": {
+     "aux_hash": {
+      "n": 30,
+      "mean": 0.161,
+      "median": 0.148,
+      "p95": 0.243,
+      "min": 0.116,
+      "max": 0.355
+     },
+     "weights_hash": {
+      "n": 30,
+      "mean": 0.249,
+      "median": 0.233,
+      "p95": 0.378,
+      "min": 0.13,
+      "max": 0.532
+     },
+     "registry_rpc": {
+      "n": 30,
+      "mean": 125.507,
+      "median": 121.075,
+      "p95": 160.061,
+      "min": 89.433,
+      "max": 293.156
+     },
+     "total": {
+      "n": 30,
+      "mean": 125.927,
+      "median": 121.55,
+      "p95": 160.452,
+      "min": 89.862,
+      "max": 293.551
+     }
+    },
+    "stale_reads": 1,
+    "reads": 32
+   }
+  },
+  {
+   "id": "S2a",
+   "scenario": "PureChain smoke",
+   "variant": "backdoor file swapped at rest",
+   "expected": {
+    "detected": true,
+    "code": "FILE_HASH_MISMATCH"
+   },
+   "observed": "FILE_HASH_MISMATCH",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 118.399,
+   "pass": true
+  },
+  {
+   "id": "S5a",
+   "scenario": "PureChain smoke",
+   "variant": "non-approver proposes",
+   "expected": {
+    "detected": true,
+    "code": "NotApprover"
+   },
+   "observed": "NotApprover",
+   "action": "tx reverted",
+   "detected": true,
+   "ttd_ms": null,
+   "pass": true,
+   "extra": {
+    "gas": 25177
+   }
+  },
+  {
+   "id": "S4a",
+   "scenario": "PureChain smoke",
+   "variant": "gateway restores revoked v1",
+   "expected": {
+    "detected": true,
+    "code": "REVOKED"
+   },
+   "observed": "REVOKED",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 152.618,
+   "pass": true
+  },
+  {
+   "id": "S8",
+   "scenario": "PureChain smoke",
+   "variant": "active v2 revoked during a session",
+   "expected": {
+    "detected": true,
+    "code": "REVOKED"
+   },
+   "observed": "REVOKED",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 985.338,
+   "pass": true,
+   "extra": {
+    "interval_s": 1.0,
+    "stale_reads": 0
+   }
+  }
+ ],
+ "txs": [
+  {
+   "scenario": "setup",
+   "fn": "deploy",
+   "ok": true,
+   "gas": 1519533,
+   "latency_ms": 930.98,
+   "block": 1976580,
+   "revert": null
+  },
+  {
+   "scenario": "PureChain smoke",
+   "fn": "propose",
+   "ok": true,
+   "gas": 209577,
+   "latency_ms": 1033.03,
+   "block": 1976581,
+   "revert": null
+  },
+  {
+   "scenario": "PureChain smoke",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 388.2,
+   "block": 1976582,
+   "revert": null
+  },
+  {
+   "scenario": "PureChain smoke",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 1649.76,
+   "block": 1976584,
+   "revert": null
+  },
+  {
+   "scenario": "PureChain smoke",
+   "fn": "propose",
+   "ok": false,
+   "gas": 25177,
+   "latency_ms": 1492.12,
+   "block": 1976590,
+   "revert": "NotApprover"
+  },
+  {
+   "scenario": "PureChain smoke",
+   "fn": "registerSigned",
+   "ok": true,
+   "gas": 182510,
+   "latency_ms": 1589.39,
+   "block": 1976592,
+   "revert": null
+  },
+  {
+   "scenario": "PureChain smoke",
+   "fn": "revoke",
+   "ok": true,
+   "gas": 34190,
+   "latency_ms": 1720.35,
+   "block": 1976594,
+   "revert": null
+  },
+  {
+   "scenario": "PureChain smoke",
+   "fn": "revoke",
+   "ok": true,
+   "gas": 34562,
+   "latency_ms": 2644.52,
+   "block": 1976598,
+   "revert": null
+  }
+ ],
+ "registry_address": "0x42a5e7DBFd31bC122FeF1b8eF0886C26D2bF5372",
+ "chain_id": 900520900520
+}

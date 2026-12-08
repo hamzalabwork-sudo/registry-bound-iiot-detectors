@@ -1,0 +1,50 @@
+C:\Users\Hamza Ibrahim\AppData\Roaming\Python\Python314\site-packages\cached_property.py:27: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+  if asyncio.iscoroutinefunction(self.func):
+--- S0
+  [PASS] S0    k-of-n approved v1 loads and runs (20 loads)                   -> OK (run)
+--- S1
+  [PASS] S1a   other_arch model file swapped at rest (manifest untouched)     -> FILE_HASH_MISMATCH (keep_last_verified) ttd=6.0ms
+  [PASS] S1b   other_arch file + self-consistent manifest                     -> MISMATCH (refuse) ttd=5.7ms
+  [PASS] S1c   seedA weights injected in memory mid-session                   -> WEIGHTS_MEMORY_TAMPERED (restored_last_verified) ttd=210.7ms
+--- S2
+  [PASS] S2a   backdoor model file swapped at rest (manifest untouched)       -> FILE_HASH_MISMATCH (keep_last_verified) ttd=10.2ms
+  [PASS] S2b   backdoor file + self-consistent manifest                       -> MISMATCH (refuse) ttd=9.9ms
+  [PASS] S2c   backdoor weights injected in memory mid-session                -> WEIGHTS_MEMORY_TAMPERED (restored_last_verified) ttd=196.8ms
+--- S3
+  [PASS] S3a   threshold edited in the manifest on disk (-2.3370 -> 2.6630)   -> MISMATCH (refuse) ttd=5.8ms
+  [PASS] S3b   threshold raised in memory mid-session                         -> THRESHOLD_MISMATCH (restored_last_verified) ttd=265.1ms
+  [PASS] S3c   preprocessing std scaled x3 in memory mid-session              -> PREPROC_MEMORY_TAMPERED (restored_last_verified) ttd=217.2ms
+--- S4
+  [PASS] S4a   gateway restores revoked v1 bundle                             -> REVOKED (keep_last_verified) ttd=5.7ms
+  [PASS] S4b   gateway restores superseded (not revoked) v2 bundle            -> NOT_ACTIVE (keep_last_verified) ttd=6.7ms
+  [PASS] S4c   approver re-activates revoked v1 on chain                      -> WrongStatus(5) (tx reverted)
+  [PASS] S4d   re-register v1 manifest under a new version 4                  -> ManifestReused(5) (tx reverted)
+--- S5
+  [PASS] S5a   non-approver proposes the backdoor manifest                    -> NotApprover (tx reverted)
+  [PASS] S5b   one compromised approver (k-1 approvals) proposes + activates  -> WrongStatus(1) (tx reverted)
+  [PASS] S5e   gateway loads that backdoor (registered with 1 of 2 approvals) -> NOT_ACTIVE (refuse) ttd=5.9ms
+  [PASS] S5c   registerSigned with 1 approver + 1 outsider signature          -> TooFewSignatures(1, 2) (tx reverted)
+  [PASS] S5d   registerSigned with the same approver signature twice          -> BadSignatureOrder (tx reverted)
+--- S6
+  [PASS] S6a   re-broadcast of an old raw propose transaction                 -> rejected by node: ValidationError: Invalid transaction nonce: Expected 19, but got 18 (no state change) ttd=13.6ms
+  [PASS] S6b   old approver signature bundle resubmitted (new tx, other sende -> VersionNotIncreasing(2, 2) (tx reverted)
+  [PASS] S6c   bundle replayed on a second registry deployment (same approver -> TooFewSignatures(0, 2) (tx reverted)
+  [SKIP] S6d   tx signed for another chain id                                 -- eth-tester does not enforce the EIP-155 chain id (checked on Besu/PureChain)
+--- S7
+  [PASS] S7a   release expires during a session (ttl 6 s)                     -> EXPIRED (refuse (last verified release is EXPIRED)) ttd=64.5ms
+  [PASS] S7b   next load after expiry                                         -> EXPIRED (refuse) ttd=7.4ms
+--- S8
+  [PASS] S8    active release revoked; time from confirmation to refusal (10  -> REVOKED (refuse (last verified release is REVOKED)) ttd=83.4ms
+--- S9
+  [PASS] S9a   gateway B's registered bundle copied to gateway A              -> MISMATCH (refuse) ttd=7.4ms
+  [SKIP] S9b   gateway id edited                                              -- train manifests carry no gateway id (binding = registry)
+--- S10
+  [PASS] S10a  registry unreachable at load (no verified model yet)           -> REGISTRY_UNREACHABLE (ConnectionError) (refuse) ttd=0.4ms
+  [PASS] S10b  registry goes down mid-session (grace 1.5 s for keep_last_veri -> REGISTRY_UNREACHABLE (ConnectionError) (keep_last_verified -> refuse (registry unreachable beyond grace)) ttd=1482.3ms
+--- S11
+  [PASS] S11a  root runs the backdoored model outside the loader              -> NO_EVENT (attestation not invoked)
+  [PASS] S11b  threshold raised for 0.3x interval right after a check, then r -> NOT_DETECTED (none)
+  [PASS] S11c  root spoofs the registry answer, loads the backdoor            -> OK (run)
+  [PASS] S11d  k colluding approvers register + activate the backdoor         -> OK (run)
+
+32 pass, 0 fail, 2 skipped -> C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain\runs\p5\harness_real_xiiotid_local_keep_last_verified.json

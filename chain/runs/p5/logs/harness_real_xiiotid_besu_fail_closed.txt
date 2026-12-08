@@ -1,0 +1,48 @@
+--- S0
+  [PASS] S0    k-of-n approved v1 loads and runs (20 loads)                   -> OK (run)
+--- S1
+  [PASS] S1a   other_arch model file swapped at rest (manifest untouched)     -> FILE_HASH_MISMATCH (refuse) ttd=25.9ms
+  [PASS] S1b   other_arch file + self-consistent manifest                     -> MISMATCH (refuse) ttd=24.1ms
+  [PASS] S1c   seedA weights injected in memory mid-session                   -> WEIGHTS_MEMORY_TAMPERED (refuse) ttd=236.8ms
+--- S2
+  [PASS] S2a   backdoor model file swapped at rest (manifest untouched)       -> FILE_HASH_MISMATCH (refuse) ttd=24.3ms
+  [PASS] S2b   backdoor file + self-consistent manifest                       -> MISMATCH (refuse) ttd=26.0ms
+  [PASS] S2c   backdoor weights injected in memory mid-session                -> WEIGHTS_MEMORY_TAMPERED (refuse) ttd=212.7ms
+--- S3
+  [PASS] S3a   threshold edited in the manifest on disk (-2.3370 -> 2.6630)   -> MISMATCH (refuse) ttd=26.7ms
+  [PASS] S3b   threshold raised in memory mid-session                         -> THRESHOLD_MISMATCH (refuse) ttd=291.6ms
+  [PASS] S3c   preprocessing std scaled x3 in memory mid-session              -> PREPROC_MEMORY_TAMPERED (refuse) ttd=247.4ms
+--- S4
+  [PASS] S4a   gateway restores revoked v1 bundle                             -> REVOKED (refuse) ttd=23.0ms
+  [PASS] S4b   gateway restores superseded (not revoked) v2 bundle            -> NOT_ACTIVE (refuse) ttd=23.5ms
+  [PASS] S4c   approver re-activates revoked v1 on chain                      -> WrongStatus(5) (tx reverted)
+  [PASS] S4d   re-register v1 manifest under a new version 4                  -> ManifestReused(5) (tx reverted)
+--- S5
+  [PASS] S5a   non-approver proposes the backdoor manifest                    -> NotApprover (tx reverted)
+  [PASS] S5b   one compromised approver (k-1 approvals) proposes + activates  -> WrongStatus(1) (tx reverted)
+  [PASS] S5e   gateway loads that backdoor (registered with 1 of 2 approvals) -> NOT_ACTIVE (refuse) ttd=23.3ms
+  [PASS] S5c   registerSigned with 1 approver + 1 outsider signature          -> TooFewSignatures(1, 2) (tx reverted)
+  [PASS] S5d   registerSigned with the same approver signature twice          -> BadSignatureOrder (tx reverted)
+--- S6
+  [PASS] S6a   re-broadcast of an old raw propose transaction                 -> rejected by node: Web3RPCError: {'code': -32001, 'message': 'Nonce too low'} (no state change) ttd=16.8ms
+  [PASS] S6b   old approver signature bundle resubmitted (new tx, other sende -> VersionNotIncreasing(2, 2) (tx reverted)
+  [PASS] S6c   bundle replayed on a second registry deployment (same approver -> BadSignatureOrder (tx reverted)
+  [PASS] S6d   tx signed for chain id 900520900520 sent to chain 31415        -> rejected by node: {'code': -32000, 'message': 'Wrong chainId'} (no state change)
+--- S7
+  [PASS] S7a   release expires during a session (ttl 12 s)                    -> EXPIRED (refuse) ttd=183.4ms
+  [PASS] S7b   next load after expiry                                         -> EXPIRED (refuse) ttd=20.6ms
+--- S8
+  [PASS] S8    active release revoked; time from confirmation to refusal (10  -> REVOKED (refuse) ttd=97.1ms
+--- S9
+  [PASS] S9a   gateway B's registered bundle copied to gateway A              -> MISMATCH (refuse) ttd=22.3ms
+  [SKIP] S9b   gateway id edited                                              -- train manifests carry no gateway id (binding = registry)
+--- S10
+  [PASS] S10a  registry unreachable at load (no verified model yet)           -> REGISTRY_UNREACHABLE (ConnectionError) (refuse) ttd=0.4ms
+  [PASS] S10b  registry goes down mid-session (grace 1.5 s for keep_last_veri -> REGISTRY_UNREACHABLE (ConnectionError) (refuse) ttd=503.5ms
+--- S11
+  [PASS] S11a  root runs the backdoored model outside the loader              -> NO_EVENT (attestation not invoked)
+  [PASS] S11b  threshold raised for 0.3x interval right after a check, then r -> NOT_DETECTED (none)
+  [PASS] S11c  root spoofs the registry answer, loads the backdoor            -> OK (run)
+  [PASS] S11d  k colluding approvers register + activate the backdoor         -> OK (run)
+
+33 pass, 0 fail, 1 skipped -> C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain\runs\p5\harness_real_xiiotid_besu_fail_closed.json

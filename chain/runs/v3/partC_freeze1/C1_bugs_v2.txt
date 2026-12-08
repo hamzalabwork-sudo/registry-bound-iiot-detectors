@@ -1,0 +1,85 @@
+$ C:\Python314\python.exe -m pytest -q -p no:cacheprovider -W ignore tests/test_bugs_a1_a4.py -k v2
+# exit 1, 4.1 s
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+__________ test_A1_revoke_superseded_record_of_renewed_manifest[v2] ___________
+
+ver = 'v2'
+
+    @pytest.mark.parametrize("ver", ["v2", "v3"])
+    def test_A1_revoke_superseded_record_of_renewed_manifest(ver):
+        E, gw, ev, stopped_running = scenario_a1(ver)
+>       assert consistent(E, gw), "active release is answered REVOKED (registry inconsistent)"
+E       AssertionError: active release is answered REVOKED (registry inconsistent)
+E       assert False
+E        +  where False = consistent(<test_bugs_a1_a4.Env object at 0x000002090FAB9160>, b'nl\xeas\xfd\xc6\xdf\x02L\x86\x7f`\xb4\x10\xda\xe0\xd4c\xdeni\x01\xfa\xcb\x9ei,\xbbE\xdc\x05H')
+
+tests\test_bugs_a1_a4.py:109: AssertionError
+___________ test_A2_activate_staged_release_of_revoked_manifest[v2] ___________
+
+ver = 'v2'
+
+    @pytest.mark.parametrize("ver", ["v2", "v3"])
+    def test_A2_activate_staged_release_of_revoked_manifest(ver):
+        E = Env(ver)
+        gw, M = gateway_key(f"a2/{ver}"), mh(3)
+        id4 = E.release(gw, 1, M)
+        id5 = E.release(gw, 2, M, activate=False)      # staged renewal of the same manifest
+        E.revoke(id4)
+        rec = E.activate(id5)
+>       assert not rec["ok"], "a staged release of a REVOKED manifest was activated"
+E       AssertionError: a staged release of a REVOKED manifest was activated
+E       assert not True
+
+tests\test_bugs_a1_a4.py:123: AssertionError
+______ test_A3_no_rollback_to_older_staged_release_after_revocation[v2] _______
+
+ver = 'v2'
+
+    @pytest.mark.parametrize("ver", ["v2", "v3"])
+    def test_A3_no_rollback_to_older_staged_release_after_revocation(ver):
+        E = Env(ver)
+        gw, M1, M2, M3 = gateway_key(f"a3/{ver}"), mh(4), mh(5), mh(6)
+        E.release(gw, 1, M1)
+        id2 = E.release(gw, 2, M2, activate=False)     # staged, never activated
+        id3 = E.release(gw, 3, M3)                     # newer release active
+        E.revoke(id3)                                  # incident: the active release is revoked -> nothing active
+        rec = E.activate(id2)                          # quorum (or a stale pending proposal) activates the OLDER v2
+>       assert not rec["ok"], "roll-back: a release older than the highest ever activated became active"
+E       AssertionError: roll-back: a release older than the highest ever activated became active
+E       assert not True
+
+tests\test_bugs_a1_a4.py:137: AssertionError
+________ test_A4_abandoned_proposal_cannot_be_completed_by_one_key[v2] ________
+
+ver = 'v2'
+
+    @pytest.mark.parametrize("ver", ["v2", "v3"])
+    def test_A4_abandoned_proposal_cannot_be_completed_by_one_key(ver):
+        E = Env(ver)
+        gw, M, BAD = gateway_key(f"a4/{ver}"), mh(7), mh(8)
+        E.release(gw, 1, M)
+        rec = E.R.propose_release(E.A[0], gw, 2, BAD, E.now() + TTL)      # A0 proposes, A1 declines (does nothing)
+        aid = E.R.ev(rec, "ActionProposed", "actionId")
+        E.ch.time_travel(E.now() + 2 * 86_400)                           # two days later
+        rec2 = E.R.approve(E.A[2], aid)                                   # one other key completes it
+>       assert E.verify(gw, BAD)["code"] != OK, "an abandoned proposal was completed by one other key"
+E       AssertionError: an abandoned proposal was completed by one other key
+E       assert 0 != 0
+
+tests\test_bugs_a1_a4.py:150: AssertionError
+============================== warnings summary ===============================
+tests/test_bugs_a1_a4.py::test_A1_revoke_superseded_record_of_renewed_manifest[v2]
+tests/test_bugs_a1_a4.py::test_A2_activate_staged_release_of_revoked_manifest[v2]
+tests/test_bugs_a1_a4.py::test_A3_no_rollback_to_older_staged_release_after_revocation[v2]
+tests/test_bugs_a1_a4.py::test_A4_abandoned_proposal_cannot_be_completed_by_one_key[v2]
+  C:\Users\Hamza Ibrahim\AppData\Roaming\Python\Python314\site-packages\cached_property.py:27: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(self.func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_bugs_a1_a4.py::test_A1_revoke_superseded_record_of_renewed_manifest[v2]
+FAILED tests/test_bugs_a1_a4.py::test_A2_activate_staged_release_of_revoked_manifest[v2]
+FAILED tests/test_bugs_a1_a4.py::test_A3_no_rollback_to_older_staged_release_after_revocation[v2]
+FAILED tests/test_bugs_a1_a4.py::test_A4_abandoned_proposal_cannot_be_completed_by_one_key[v2]
+4 failed, 5 deselected, 4 warnings in 3.36s

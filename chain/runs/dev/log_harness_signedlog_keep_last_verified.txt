@@ -1,0 +1,52 @@
+--- S0
+  [PASS] S0    k-of-n approved v1 loads and runs (20 loads)                   -> OK (run)
+--- S1
+  [PASS] S1a   swap model file swapped at rest (manifest untouched)           -> FILE_HASH_MISMATCH (keep_last_verified) ttd=1.3ms
+  [PASS] S1b   swap file + self-consistent manifest                           -> MISMATCH (refuse) ttd=1.0ms
+  [PASS] S1c   swap weights injected in memory mid-session                    -> WEIGHTS_MEMORY_TAMPERED (restored_last_verified) ttd=208.3ms
+--- S2
+  [PASS] S2a   backdoor model file swapped at rest (manifest untouched)       -> FILE_HASH_MISMATCH (keep_last_verified) ttd=1.0ms
+  [PASS] S2b   backdoor file + self-consistent manifest                       -> MISMATCH (refuse) ttd=1.0ms
+  [PASS] S2c   backdoor weights injected in memory mid-session                -> WEIGHTS_MEMORY_TAMPERED (restored_last_verified) ttd=191.8ms
+--- S3
+  [PASS] S3a   threshold edited in the manifest on disk (0.9603 -> 0.99999)   -> MISMATCH (refuse) ttd=0.9ms
+  [PASS] S3b   threshold raised in memory mid-session                         -> THRESHOLD_MISMATCH (restored_last_verified) ttd=261.5ms
+  [PASS] S3c   preprocessing std scaled x3 in memory mid-session              -> PREPROC_MEMORY_TAMPERED (restored_last_verified) ttd=213.7ms
+--- S4
+  [PASS] S4a   gateway restores revoked v1 bundle                             -> REVOKED (keep_last_verified) ttd=1.2ms
+  [PASS] S4b   gateway restores superseded (not revoked) v2 bundle            -> NOT_ACTIVE (keep_last_verified) ttd=1.3ms
+  [SKIP] S4c   approver re-activates revoked v1 on chain                      -- chain-specific (no contract in the signed-log baseline)
+  [SKIP] S4d   re-register v1 manifest under a new version                    -- chain-specific
+  [PASS] S4e   signed log: old signed prefix served (fresh gateway, no pin, n -> OK (run)
+  [PASS] S4e2  signed log: old prefix served to a gateway that pinned the hea -> LOG_INVALID (refuse (last verified release is LOG_INVALID)) ttd=0.8ms
+  [PASS] S4e3  signed log: old prefix older than max-age (2 s heartbeat polic -> STALE (refuse) ttd=1.6ms
+--- S5
+  [SKIP] S5b   k-of-n rules                                                   -- the signed-log baseline has a single operator key (no k-of-n)
+  [SKIP] S5c   k-of-n rules                                                   -- the signed-log baseline has a single operator key (no k-of-n)
+  [SKIP] S5d   k-of-n rules                                                   -- the signed-log baseline has a single operator key (no k-of-n)
+  [PASS] S5a   outsider appends a release signed with its own key             -> LOG_INVALID (refuse) ttd=2.4ms
+  [PASS] S5e   stolen operator key registers the backdoor                     -> OK (run)
+--- S6
+  [SKIP] S6a   transaction/bundle replay                                      -- chain-specific
+  [SKIP] S6b   transaction/bundle replay                                      -- chain-specific
+  [SKIP] S6c   transaction/bundle replay                                      -- chain-specific
+  [SKIP] S6d   transaction/bundle replay                                      -- chain-specific
+  [PASS] S6e   signed log: an old signed entry re-appended                    -> LOG_INVALID (refuse) ttd=1.9ms
+--- S7
+  [PASS] S7a   release expires during a session (ttl 6 s)                     -> EXPIRED (refuse (last verified release is EXPIRED)) ttd=178.7ms
+  [PASS] S7b   next load after expiry                                         -> EXPIRED (refuse) ttd=1.7ms
+--- S8
+  [PASS] S8    active release revoked; time from confirmation to refusal (10  -> REVOKED (refuse (last verified release is REVOKED)) ttd=128.3ms
+--- S9
+  [PASS] S9a   gateway B's registered bundle copied to gateway A              -> WRONG_GATEWAY (refuse) ttd=0.4ms
+  [PASS] S9b   gateway B's bundle with gateway_id edited to A                 -> MISMATCH (refuse) ttd=4.4ms
+--- S10
+  [PASS] S10a  registry unreachable at load (no verified model yet)           -> REGISTRY_UNREACHABLE (ConnectionError) (refuse) ttd=0.3ms
+  [PASS] S10b  registry goes down mid-session (grace 1.5 s for keep_last_veri -> REGISTRY_UNREACHABLE (ConnectionError) (keep_last_verified -> refuse (registry unreachable beyond grace)) ttd=1504.0ms
+--- S11
+  [PASS] S11a  root runs the backdoored model outside the loader              -> NO_EVENT (attestation not invoked)
+  [PASS] S11b  threshold raised for 0.3x interval right after a check, then r -> NOT_DETECTED (none)
+  [PASS] S11c  root spoofs the registry answer, loads the backdoor            -> OK (run)
+  [SKIP] S11d  k colluding approvers                                          -- see S5e (one operator key suffices)
+
+28 pass, 0 fail, 10 skipped -> C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain\runs\dev\harness_signedlog_keep_last_verified.json

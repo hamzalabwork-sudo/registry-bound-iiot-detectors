@@ -1,0 +1,407 @@
+{
+ "what": "non-vacuity check of InvariantV7.t.sol: hand-mutated copies of the FROZEN ModelRegistryV6.sol",
+ "utc_start": "2026-12-04T17:08:50Z",
+ "utc_end": "2026-12-04T17:10:59Z",
+ "seed_hex": "0x7a11c3",
+ "seed_int": "7999939",
+ "runs": 64,
+ "depth": 128,
+ "forge_version": "forge Version: 1.10.1 | Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378 | Build Timestamp: 2026-11-26T18:58:16.215539000Z (1795719496) | Build Profile: build",
+ "contract_sha256": "fda0aad9dcdfceccc5d69c79a4976f7ca48d6853b789b780355b71a34f9b0e43",
+ "contract_is_frozen": true,
+ "test_sha256": "41f3e537801a93034db9b3919f8313399d9005396db1bab143033975dc0aa946",
+ "baseline_pass": true,
+ "detected": 12,
+ "n_run": 12,
+ "n_defined": 12,
+ "anchor_problems": [],
+ "rows": [
+  {
+   "id": "C00",
+   "mutation": "BASELINE (unmutated frozen contract)",
+   "note": "",
+   "mutant_sha256": "fda0aad9dcdfceccc5d69c79a4976f7ca48d6853b789b780355b71a34f9b0e43",
+   "status": "ok",
+   "detected": false,
+   "broken_invariants": [],
+   "failed_unit_tests": [],
+   "fixed_suite_failed_tests": [],
+   "failures": [],
+   "totals": {
+    "runs": 64,
+    "calls": 8192,
+    "reverts": 5639,
+    "workers": 1
+   },
+   "seconds": 11.6
+  },
+  {
+   "id": "C01",
+   "mutation": "k-1 signatures suffice",
+   "note": "",
+   "anchor": "if (sigs.length < k || sigs.length > n)",
+   "replacement": "if (sigs.length + 1 < k || sigs.length > n)",
+   "anchor_count": 1,
+   "mutant_sha256": "8f164a28b795f2ca17dce1f619d2abace0e930052747d43bfe7c0432f05688d8",
+   "status": "ok",
+   "detected": true,
+   "broken_invariants": [
+    "invariant_I1_ghost_accounting",
+    "invariant_I5_set_records"
+   ],
+   "failed_unit_tests": [],
+   "fixed_suite_failed_tests": [],
+   "failures": [
+    {
+     "test": "invariant_I1_ghost_accounting",
+     "reason": null
+    }
+   ],
+   "totals": {
+    "runs": 64,
+    "calls": 8192,
+    "reverts": 5257,
+    "workers": 1
+   },
+   "seconds": 8.3
+  },
+  {
+   "id": "C02",
+   "mutation": "withdrawn signatures not checked",
+   "note": "",
+   "anchor": "if (withdrawn[s][digest]) revert SignatureWithdrawnErr(s);",
+   "replacement": "",
+   "anchor_count": 1,
+   "mutant_sha256": "61df3279f76088e402eac47bb2db4e53b2b2aa0f8768e46daf5c9309bbb2a510",
+   "status": "ok",
+   "detected": true,
+   "broken_invariants": [
+    "invariant_I1_ghost_accounting"
+   ],
+   "failed_unit_tests": [],
+   "fixed_suite_failed_tests": [],
+   "failures": [
+    {
+     "test": "invariant_I1_ghost_accounting",
+     "reason": null
+    }
+   ],
+   "totals": {
+    "runs": 64,
+    "calls": 8192,
+    "reverts": 5331,
+    "workers": 1
+   },
+   "seconds": 13.3
+  },
+  {
+   "id": "C03",
+   "mutation": "stale rotation counters accepted",
+   "note": "",
+   "anchor": "if (q.hwA != actionSeq || q.hwR != revSeq || q.chainA != chainA || q.chainR != chainR) revert BadHighWater();",
+   "replacement": "",
+   "anchor_count": 1,
+   "mutant_sha256": "393114b3464ad3324017d7a191ef5c4ac50c445ca18924211ae17bf7f99a510a",
+   "status": "ok",
+   "detected": true,
+   "broken_invariants": [
+    "invariant_I1_ghost_accounting",
+    "invariant_I5_set_records"
+   ],
+   "failed_unit_tests": [],
+   "fixed_suite_failed_tests": [],
+   "failures": [
+    {
+     "test": "invariant_I1_ghost_accounting",
+     "reason": null
+    }
+   ],
+   "totals": {
+    "runs": 64,
+    "calls": 8192,
+    "reverts": 5194,
+    "workers": 1
+   },
+   "seconds": 7.8
+  },
+  {
+   "id": "C04",
+   "mutation": "rotated-out keys stay approvers",
+   "note": "",
+   "anchor": "        _uninstall();\n        _install(q.approvers, q.k);",
+   "replacement": "        _install(q.approvers, q.k);",
+   "anchor_count": 1,
+   "mutant_sha256": "af1fcc3be276256f00b2684d0c5b290539a7ebcd22d6867d5d8f81dd20bbe6ac",
+   "status": "ok",
+   "detected": true,
+   "broken_invariants": [
+    "invariant_I1_ghost_accounting",
+    "invariant_I5_set_records",
+    "invariant_I6_installed_set_is_recorded",
+    "invariant_I8_quorum_config"
+   ],
+   "failed_unit_tests": [],
+   "fixed_suite_failed_tests": [],
+   "failures": [
+    {
+     "test": "invariant_I1_ghost_accounting",
+     "reason": null
+    }
+   ],
+   "totals": {
+    "runs": 64,
+    "calls": 8192,
+    "reverts": 5351,
+    "workers": 1
+   },
+   "seconds": 9.3
+  },
+  {
+   "id": "C05",
+   "mutation": "re-release of a revoked manifest clears the revocation",
+   "note": "",
+   "anchor": "if (revokedManifest[q.manifestHash]) revert ManifestIsRevoked();",
+   "replacement": "revokedManifest[q.manifestHash] = false;",
+   "anchor_count": 1,
+   "mutant_sha256": "1e9e1c58a4aed97b02dea19358739b50583b21a799e444bfb1d9309e09060876",
+   "status": "ok",
+   "detected": true,
+   "broken_invariants": [
+    "invariant_I1_ghost_accounting",
+    "invariant_I4_revocation_terminal"
+   ],
+   "failed_unit_tests": [],
+   "fixed_suite_failed_tests": [],
+   "failures": [
+    {
+     "test": "invariant_I1_ghost_accounting",
+     "reason": null
+    }
+   ],
+   "totals": {
+    "runs": 64,
+    "calls": 8192,
+    "reverts": 5208,
+    "workers": 1
+   },
+   "seconds": 12.7
+  },
+  {
+   "id": "C06",
+   "mutation": "revocation counter unchecked",
+   "note": "",
+   "anchor": "if (nonce != uint256(revSeq) + 1) revert BadSequence(nonce, revSeq + 1);",
+   "replacement": "",
+   "anchor_count": 1,
+   "mutant_sha256": "2a211b33ef3b24eb2dba2996020ccef45f187b1a09c50749e3ebc65083247aa5",
+   "status": "ok",
+   "detected": true,
+   "broken_invariants": [
+    "invariant_I1_ghost_accounting",
+    "invariant_I2_digest_chains",
+    "invariant_I5_set_records"
+   ],
+   "failed_unit_tests": [],
+   "fixed_suite_failed_tests": [],
+   "failures": [
+    {
+     "test": "invariant_I1_ghost_accounting",
+     "reason": null
+    }
+   ],
+   "totals": {
+    "runs": 64,
+    "calls": 8192,
+    "reverts": 5611,
+    "workers": 1
+   },
+   "seconds": 7.6
+  },
+  {
+   "id": "C07",
+   "mutation": "deadline unchecked",
+   "note": "",
+   "anchor": "if (block.timestamp > deadline) revert SignatureExpired(deadline);",
+   "replacement": "",
+   "anchor_count": 1,
+   "mutant_sha256": "852a5fecaf84275b4891acb86ea41fa70d853b14eed0339e7645498be7fc1ac7",
+   "status": "ok",
+   "detected": true,
+   "broken_invariants": [
+    "invariant_I1_ghost_accounting",
+    "invariant_I5_set_records"
+   ],
+   "failed_unit_tests": [],
+   "fixed_suite_failed_tests": [],
+   "failures": [
+    {
+     "test": "invariant_I1_ghost_accounting",
+     "reason": null
+    }
+   ],
+   "totals": {
+    "runs": 64,
+    "calls": 8192,
+    "reverts": 5202,
+    "workers": 1
+   },
+   "seconds": 7.9
+  },
+  {
+   "id": "C08",
+   "mutation": "digest stored at the wrong counter",
+   "note": "",
+   "anchor": "digestAt[epoch][0][nonce] = digest;",
+   "replacement": "digestAt[epoch][0][nonce + 1] = digest;",
+   "anchor_count": 1,
+   "mutant_sha256": "f979248375de8612918bc2f1217cf51d18b8a46b00332d4e07fbde21b4d90788",
+   "status": "ok",
+   "detected": true,
+   "broken_invariants": [
+    "invariant_I2_digest_chains",
+    "invariant_I5_set_records"
+   ],
+   "failed_unit_tests": [],
+   "fixed_suite_failed_tests": [],
+   "failures": [
+    {
+     "test": "invariant_I1_ghost_accounting",
+     "reason": null
+    }
+   ],
+   "totals": {
+    "runs": 64,
+    "calls": 8192,
+    "reverts": 5645,
+    "workers": 1
+   },
+   "seconds": 7.4
+  },
+  {
+   "id": "C09",
+   "mutation": "rotation to n = k allowed",
+   "note": "",
+   "anchor": "uint256(k_) + 1 > a.length",
+   "replacement": "uint256(k_) > a.length",
+   "anchor_count": 1,
+   "mutant_sha256": "41e374a9c6b0e51a123d3b7fa5fa923b897d329031aab9bd86a65caa1482e1c4",
+   "status": "ok",
+   "detected": true,
+   "broken_invariants": [
+    "invariant_I8_quorum_config"
+   ],
+   "failed_unit_tests": [],
+   "fixed_suite_failed_tests": [],
+   "failures": [
+    {
+     "test": "invariant_I1_ghost_accounting",
+     "reason": null
+    }
+   ],
+   "totals": {
+    "runs": 64,
+    "calls": 8192,
+    "reverts": 5491,
+    "workers": 1
+   },
+   "seconds": 12.9
+  },
+  {
+   "id": "C10",
+   "mutation": "set record stores post-rotation counter",
+   "note": "",
+   "anchor": "(s.hwAction, s.hwRev, s.chainA, s.chainR) = (q.hwA, q.hwR, q.chainA, q.chainR);",
+   "replacement": "(s.hwAction, s.hwRev, s.chainA, s.chainR) = (actionSeq, q.hwR, q.chainA, q.chainR);",
+   "anchor_count": 1,
+   "mutant_sha256": "509e56c755e323cf2788e9cc73a083e581e366cac47fc722628ea8a843a91238",
+   "status": "ok",
+   "detected": true,
+   "broken_invariants": [
+    "invariant_I5_set_records"
+   ],
+   "failed_unit_tests": [],
+   "fixed_suite_failed_tests": [],
+   "failures": [
+    {
+     "test": "invariant_I1_ghost_accounting",
+     "reason": null
+    }
+   ],
+   "totals": {
+    "runs": 64,
+    "calls": 8192,
+    "reverts": 5639,
+    "workers": 1
+   },
+   "seconds": 7.6
+  },
+  {
+   "id": "C11",
+   "mutation": "own-track guard removed",
+   "note": "ADAPTED: the v6 anchor 'if (trackOf[ownOf] != bytes32(0)) revert OwnTrackOfAssignedGateway(ownOf);' (pre-fix contract) occurs 0 times in the frozen source; the frozen source's only OwnTrackOfAssignedGateway guard is used",
+   "anchor": "if (own && trackOf[q.subject] != bytes32(0)) revert OwnTrackOfAssignedGateway(q.subject);",
+   "replacement": "",
+   "anchor_count": 1,
+   "mutant_sha256": "44a4090e90c5d3659318fe9f857851275c923bd4110d09fb3177a122897be9b3",
+   "status": "ok",
+   "detected": true,
+   "broken_invariants": [
+    "invariant_I1_ghost_accounting",
+    "invariant_I7_assigned_no_own_release"
+   ],
+   "failed_unit_tests": [],
+   "fixed_suite_failed_tests": [
+    "test_FIXED_handler_sequence_rejected",
+    "test_FIXED_ownTrack_release_of_assigned_gateway_rejected"
+   ],
+   "failures": [
+    {
+     "test": "invariant_I1_ghost_accounting",
+     "reason": null
+    }
+   ],
+   "totals": {
+    "runs": 64,
+    "calls": 8192,
+    "reverts": 5216,
+    "workers": 1
+   },
+   "seconds": 12.5
+  },
+  {
+   "id": "C12",
+   "mutation": "signer order unchecked (duplicates)",
+   "note": "",
+   "anchor": "if (s <= last) revert BadSignatureOrder();",
+   "replacement": "",
+   "anchor_count": 1,
+   "mutant_sha256": "381c6ed2cace4bf5d6afcd539e64c92e0514fcb1b32dac4548220453c126d43c",
+   "status": "ok",
+   "detected": true,
+   "broken_invariants": [
+    "invariant_I1_ghost_accounting",
+    "invariant_I5_set_records"
+   ],
+   "failed_unit_tests": [],
+   "fixed_suite_failed_tests": [],
+   "failures": [
+    {
+     "test": "invariant_I1_ghost_accounting",
+     "reason": null
+    }
+   ],
+   "totals": {
+    "runs": 64,
+    "calls": 8192,
+    "reverts": 5240,
+    "workers": 1
+   },
+   "seconds": 7.9
+  }
+ ],
+ "foundry_dir_diff": {
+  "added": [],
+  "removed": [],
+  "changed": []
+ }
+}

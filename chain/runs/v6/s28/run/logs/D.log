@@ -1,0 +1,61 @@
+  [OK  ] D6_01_nested_datagram_then_gossip_revocation -> listener_alive_revocation_applied  
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 55686)
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 438, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+         D6_02_signature_flood#0: never_blind  
+         D6_02_signature_flood#1: never_blind  
+         D6_02_signature_flood#2: never_blind  
+         D6_02_signature_flood#3: never_blind  
+         D6_02_signature_flood#4: never_blind  
+  [OK  ] D6_02_signature_flood                        -> never_blind  [5, 5]
+         D6_03_memory_pressure_cgroup#0: blind  3.752542018890381
+Traceback (most recent call last):
+  File "/home/s28/certus/paper4/v6/run/chain/harness_v6s.py", line 1059, in <module>
+    main()
+    ~~~~^^
+  File "/home/s28/certus/paper4/v6/run/chain/harness_v6s.py", line 1054, in main
+    {"G": part_g, "D": part_d, "M": part_m, "A": part_a, "C": part_c}[a.part](rows)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/s28/certus/paper4/v6/run/chain/harness_v6s.py", line 508, in part_d
+    r = ns_attack(ns, OTHER_UID, {"action": "memhog", "mb_step": 256, "max_mb": 7000, "hold_s": 8},
+                  timeout=180)
+  File "/home/s28/certus/paper4/v6/run/chain/harness_v6s.py", line 243, in ns_attack
+    r = ns.call({"op": "run", "uid": uid, "gid": uid, "argv": attacker_cmd(action), "timeout": timeout,
+                 "cpus": cpus})
+  File "/home/s28/certus/paper4/v6/run/chain/iso_v6.py", line 224, in call
+    out = json.loads(f.readline())
+  File "/usr/lib/python3.13/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

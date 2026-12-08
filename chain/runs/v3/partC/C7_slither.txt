@@ -1,0 +1,80 @@
+$ slither ModelRegistryV3.sol --solc C:\Users\Hamza Ibrahim\.solcx\solc-v0.8.24\solc.exe --solc-args --optimize --optimize-runs 200 --evm-version paris --json C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain\runs\v3\partC\slither_ModelRegistryV3.json
+# exit 4294967295, 2.4 s
+'C:\Users\Hamza Ibrahim\.solcx\solc-v0.8.24\solc.exe --version' running
+'C:\Users\Hamza Ibrahim\.solcx\solc-v0.8.24\solc.exe ModelRegistryV3.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --optimize --optimize-runs 200 --evm-version paris --allow-paths .,C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain' running
+
+Detector: incorrect-equality
+ModelRegistryV3._execute(uint256,ModelRegistryV3.Action,address[]) (ModelRegistryV3.sol#503-558) uses a dangerous strict equality:
+	- rotationExecutableAt == 0 (ModelRegistryV3.sol#528)
+ModelRegistryV3._revoke(uint256,bytes32,uint256) (ModelRegistryV3.sol#610-628) uses a dangerous strict equality:
+	- aid != 0 && releases[aid].manifestHash == mh (ModelRegistryV3.sol#621)
+ModelRegistryV3.executeRotation() (ModelRegistryV3.sol#367-380) uses a dangerous strict equality:
+	- rotationExecutableAt == 0 (ModelRegistryV3.sol#368)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+
+Detector: timestamp
+ModelRegistryV3.proposeRelease(bytes32,uint64,bytes32,uint64,bool) (ModelRegistryV3.sol#215-221) uses timestamp for comparisons
+	Dangerous comparisons:
+	- expiresAt <= block.timestamp (ModelRegistryV3.sol#219)
+ModelRegistryV3.proposeCancelRotation() (ModelRegistryV3.sol#243-246) uses timestamp for comparisons
+	Dangerous comparisons:
+	- rotationExecutableAt == 0 (ModelRegistryV3.sol#244)
+ModelRegistryV3.registerSigned(ModelRegistryV3.SignedRelease,bytes[]) (ModelRegistryV3.sol#316-324) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > q.deadline (ModelRegistryV3.sol#317)
+	- q.expiresAt <= block.timestamp (ModelRegistryV3.sol#321)
+ModelRegistryV3.revokeSigned(uint256,bytes32,uint64,uint256,bytes[]) (ModelRegistryV3.sol#326-338) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > deadline (ModelRegistryV3.sol#329)
+ModelRegistryV3.flagSuspect(uint256,bytes32) (ModelRegistryV3.sol#343-360) uses timestamp for comparisons
+	Dangerous comparisons:
+	- now_ >= flagWindowStart[msg.sender] + flagWindow (ModelRegistryV3.sol#350)
+	- until > suspectUntil[releaseId] (ModelRegistryV3.sol#358)
+ModelRegistryV3.executeRotation() (ModelRegistryV3.sol#367-380) uses timestamp for comparisons
+	Dangerous comparisons:
+	- rotationExecutableAt == 0 (ModelRegistryV3.sol#368)
+	- block.timestamp < rotationExecutableAt (ModelRegistryV3.sol#369)
+ModelRegistryV3.verify(bytes32,bytes32,uint64) (ModelRegistryV3.sol#389-413) uses timestamp for comparisons
+	Dangerous comparisons:
+	- tnow >= v.expiresAt (ModelRegistryV3.sol#411)
+	- nowTs > uint64(block.timestamp) (ModelRegistryV3.sol#410)
+	- v.suspectUntil > tnow (ModelRegistryV3.sol#412)
+ModelRegistryV3._open(uint256) (ModelRegistryV3.sol#457-463) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > a.deadline (ModelRegistryV3.sol#462)
+ModelRegistryV3._execute(uint256,ModelRegistryV3.Action,address[]) (ModelRegistryV3.sol#503-558) uses timestamp for comparisons
+	Dangerous comparisons:
+	- exp <= block.timestamp (ModelRegistryV3.sol#508)
+	- rotationExecutableAt != 0 (ModelRegistryV3.sol#521)
+	- rotationExecutableAt == 0 (ModelRegistryV3.sol#528)
+	- rotationExecutableAt != 0 (ModelRegistryV3.sol#544)
+ModelRegistryV3._activate(uint256) (ModelRegistryV3.sol#587-605) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= r.expiresAt (ModelRegistryV3.sol#590)
+	- r.version <= floor_ (ModelRegistryV3.sol#594)
+ModelRegistryV3._revoke(uint256,bytes32,uint256) (ModelRegistryV3.sol#610-628) uses timestamp for comparisons
+	Dangerous comparisons:
+	- aid != 0 && releases[aid].manifestHash == mh (ModelRegistryV3.sol#621)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: assembly
+ModelRegistryV3._recover(bytes32,bytes) (ModelRegistryV3.sol#647-661) uses assembly
+	- INLINE ASM (ModelRegistryV3.sol#652-656)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+
+Detector: cyclomatic-complexity
+ModelRegistryV3._execute(uint256,ModelRegistryV3.Action,address[]) (ModelRegistryV3.sol#503-558) has a high cyclomatic complexity (18).
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cyclomatic-complexity
+
+Detector: cache-array-length
+Loop condition i < approverList.length (ModelRegistryV3.sol#372) should use cached array length instead of referencing `length` member of the storage array.
+ Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cache-array-length
+
+Detector: immutable-states
+ModelRegistryV3.flagBudget (ModelRegistryV3.sol#107) should be immutable 
+ModelRegistryV3.flagWindow (ModelRegistryV3.sol#106) should be immutable 
+ModelRegistryV3.proposalTtl (ModelRegistryV3.sol#105) should be immutable 
+ModelRegistryV3.rotationDelay (ModelRegistryV3.sol#104) should be immutable 
+ModelRegistryV3.suspectTtl (ModelRegistryV3.sol#103) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+ModelRegistryV3.sol analyzed (1 contracts with 101 detectors), 22 result(s) found

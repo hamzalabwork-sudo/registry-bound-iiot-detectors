@@ -1,0 +1,801 @@
+{
+ "meta": {
+  "label": "POST HOC UQ (paper 4); plan uq/UQ_PLAN.md sha256 ce998e1ee0d33b62c37cef0f820afe042901b5ededd2e09e414d51b1d78239bb",
+  "analysis": "U2",
+  "written_utc": "2026-12-04T12:14:15.043154+00:00",
+  "seeds": {
+   "master": 20261204,
+   "analysis_seed": [
+    20261204,
+    2
+   ],
+   "derivation": "numpy SeedSequence([master, analysis_index, stream, ...]); bootstrap resampling uses a stream that is identical in the M and 2M runs, the Monte Carlo draws a separate stream (see each script)"
+  },
+  "B": null,
+  "M": null,
+  "inputs_sha256": {
+   "chain/runs/v6/harness_v6_W.json": "25d7b9204281af3c790bc33cda97ebd5e31cb2f413eee55353d6ecbd0ef91d69",
+   "chain/runs/v6/freeze1_results/harness_v6_W.json": "23a1701c6b418a519781b29852156a38ac27d46d79254a9219db6d556ca98b39",
+   "chain/runs/v6/harness_v6_CEN.json": "52742bac0e0a24f7bcb1a70b7e184611b717d60f8e872ce5af83795454ae8528",
+   "chain/runs/v5/purechain_block_census_1.json": "0b1fb498ff151a45b5565d64a53f6ed4111d6a139afc3dc9dfaaf9cab24464b8",
+   "chain/runs/v6/bwmodel_v6.json": "0d671bde1f42a3ae4f525768e72c96c8c15dfd84ea203f7571c287a780d3f796",
+   "chain/runs/v6/harness_v6_WT.json": "514e5bd841b754a6de41acc96acdc974d391fa6cc0d55a89f7b511849feb3c0d",
+   "chain/runs/v5/harness_v5_W_tuf.json": "aef7b087d8cc5d31722682f22d74bb6c8099f64891a24775c6a12b2602c0e842",
+   "uq/out/u2_bandwidth.json": "9e4a842077b472175ed813bdfd1e024957804d75511bcd83750d9698e7aa2565"
+  },
+  "code_sha256": {
+   "uq/uqcommon.py": "2cf5c973124fd847563976bf2c9575141c2122827c2893f692a7e61ef40410de",
+   "uq/u2_bandwidth_v7.py": "49c7e9fdce0a542eff7f3605149a6a44d2efaaf0a55563dc53dfd2b0a1f0086b",
+   "uq/u2_bandwidth.py": "ba250bdca51e9c658dc37fdc88cb497b222e73b3ea4aa79c1376ecf0e7a8d714"
+  },
+  "env": {
+   "python": "3.14.6",
+   "numpy": "2.5.3",
+   "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "notes": [
+   "POST HOC AMENDMENT v7 after the round-6 reviews (DEVIATIONS D12, D13, D15). No random component.",
+   "Regime S bytes are those of a reader whose head does not advance: a gateway with max_block_age 30 s is stale in that regime; not a cheaper operating point.",
+   "fresh_ok in the W harness = reader warm flag (time_fresh = not cold), not a block-age check.",
+   "Heartbeat tx bytes, alert traffic and stall catch-up reads are not included."
+  ]
+ },
+ "t975_df2": 4.302652729749462,
+ "regimes": {
+  "B_burst_1_block_per_s_with_heartbeat": {
+   "census": {
+    "blocks": 1802,
+    "empty": 1617,
+    "seconds": 1836.8,
+    "gap_max": 1,
+    "gap_hist": {
+     "1": 1801
+    },
+    "heartbeats_sent": 183,
+    "b_start": 1999829,
+    "b_end": 2001630
+   },
+   "intervals": {
+    "1s": {
+     "readers": [
+      3249.9732441471574,
+      3259.6872909698995,
+      3240.913043478261
+     ],
+     "mean": 3250.191192865106,
+     "min": 3240.913043478261,
+     "max": 3259.6872909698995,
+     "sd": 9.389021165812002,
+     "t95_df2": [
+      3226.8675713106904,
+      3273.514814419522
+     ],
+     "mb_per_day": {
+      "readers": [
+       280.7976882943144,
+       281.6369819397993,
+       280.01488695652176
+      ],
+      "mean": 280.8165190635452,
+      "min": 280.01488695652176,
+      "max": 281.6369819397993,
+      "t95_df2": [
+       278.8013581612437,
+       282.83167996584666
+      ]
+     },
+     "counters_per_read_mean": {
+      "calls": 2.108138238573021,
+      "headers": 1.0072463768115942,
+      "proofs": 0.1020066889632107
+     },
+     "connects_per_reader": [
+      1,
+      1,
+      1
+     ],
+     "reads_per_reader": [
+      598,
+      598,
+      598
+     ],
+     "fresh_ok_per_reader_reader_warm_flag": [
+      598,
+      598,
+      598
+     ]
+    },
+    "10s": {
+     "readers": [
+      25966.95,
+      25865.55,
+      25561.233333333334
+     ],
+     "mean": 25797.911111111112,
+     "min": 25561.233333333334,
+     "max": 25966.95,
+     "sd": 211.14631862850555,
+     "t95_df2": [
+      25273.39457830879,
+      26322.427643913434
+     ],
+     "mb_per_day": {
+      "readers": [
+       224.354448,
+       223.478352,
+       220.849056
+      ],
+      "mean": 222.893952,
+      "min": 220.849056,
+      "max": 224.354448,
+      "t95_df2": [
+       218.36212915658794,
+       227.42577484341209
+      ]
+     },
+     "counters_per_read_mean": {
+      "calls": 3.0500000000000003,
+      "headers": 9.872222222222222,
+      "proofs": 0.9888888888888889
+     },
+     "connects_per_reader": [
+      1,
+      1,
+      1
+     ],
+     "reads_per_reader": [
+      60,
+      60,
+      60
+     ],
+     "fresh_ok_per_reader_reader_warm_flag": [
+      60,
+      60,
+      60
+     ]
+    },
+    "60s": {
+     "readers": [
+      14974.233333333334,
+      15538.866666666667,
+      14897.533333333333
+     ],
+     "mean": 15136.877777777778,
+     "min": 14897.533333333333,
+     "max": 15538.866666666667,
+     "sd": 350.2385224280629,
+     "t95_df2": [
+      14266.837056106513,
+      16006.918499449042
+     ],
+     "mb_per_day": {
+      "readers": [
+       21.562896,
+       22.375968,
+       21.452448
+      ],
+      "mean": 21.797104,
+      "min": 21.452448,
+      "max": 22.375968,
+      "t95_df2": [
+       20.54424536079338,
+       23.049962639206623
+      ]
+     },
+     "counters_per_read_mean": {
+      "calls": 3.011111111111111,
+      "headers": 4.855555555555555,
+      "proofs": 0.9666666666666667
+     },
+     "connects_per_reader": [
+      1,
+      1,
+      1
+     ],
+     "reads_per_reader": [
+      30,
+      30,
+      30
+     ],
+     "fresh_ok_per_reader_reader_warm_flag": [
+      30,
+      30,
+      30
+     ]
+    }
+   }
+  },
+  "S_no_heartbeat_stall": {
+   "census": {
+    "blocks": 1,
+    "empty": 1,
+    "seconds": 1800.1,
+    "gap_max": null,
+    "gap_hist": {},
+    "heartbeats_sent": null,
+    "b_start": 1999785,
+    "b_end": 1999785
+   },
+   "intervals": {
+    "1s": {
+     "readers": [
+      450.04013377926424,
+      450.04013377926424,
+      450.04013377926424
+     ],
+     "mean": 450.0401337792643,
+     "min": 450.04013377926424,
+     "max": 450.04013377926424,
+     "sd": 6.961868572213853e-14,
+     "t95_df2": [
+      450.0401337792641,
+      450.04013377926447
+     ],
+     "mb_per_day": {
+      "readers": [
+       38.88346755852843,
+       38.88346755852843,
+       38.88346755852843
+      ],
+      "mean": 38.88346755852844,
+      "min": 38.88346755852843,
+      "max": 38.88346755852843,
+      "t95_df2": [
+       38.88346755852842,
+       38.88346755852845
+      ]
+     },
+     "counters_per_read_mean": {
+      "calls": 1.0,
+      "headers": 0.0,
+      "proofs": 0.0
+     },
+     "connects_per_reader": [
+      1,
+      1,
+      1
+     ],
+     "reads_per_reader": [
+      598,
+      598,
+      598
+     ],
+     "fresh_ok_per_reader_reader_warm_flag": [
+      598,
+      598,
+      598
+     ]
+    },
+    "10s": {
+     "readers": [
+      450.4,
+      450.4,
+      450.4
+     ],
+     "mean": 450.3999999999999,
+     "min": 450.4,
+     "max": 450.4,
+     "sd": 6.961868572213853e-14,
+     "t95_df2": [
+      450.39999999999975,
+      450.4000000000001
+     ],
+     "mb_per_day": {
+      "readers": [
+       3.891456,
+       3.891456,
+       3.891456
+      ],
+      "mean": 3.891455999999999,
+      "min": 3.891456,
+      "max": 3.891456,
+      "t95_df2": [
+       3.8914559999999976,
+       3.891456000000001
+      ]
+     },
+     "counters_per_read_mean": {
+      "calls": 1.0,
+      "headers": 0.0,
+      "proofs": 0.0
+     },
+     "connects_per_reader": [
+      1,
+      1,
+      1
+     ],
+     "reads_per_reader": [
+      60,
+      60,
+      60
+     ],
+     "fresh_ok_per_reader_reader_warm_flag": [
+      60,
+      60,
+      60
+     ]
+    },
+    "60s": {
+     "readers": [
+      2213.8333333333335,
+      1408.5,
+      1730.6333333333334
+     ],
+     "mean": 1784.3222222222223,
+     "min": 1408.5,
+     "max": 2213.8333333333335,
+     "sd": 405.34222212475856,
+     "t95_df2": [
+      777.3963220774305,
+      2791.2481223670143
+     ],
+     "mb_per_day": {
+      "readers": [
+       3.18792,
+       2.02824,
+       2.492112
+      ],
+      "mean": 2.569424,
+      "min": 2.02824,
+      "max": 3.18792,
+      "t95_df2": [
+       1.1194507037914998,
+       4.0193972962085
+      ]
+     },
+     "counters_per_read_mean": {
+      "calls": 1.0,
+      "headers": 0.0,
+      "proofs": 0.0
+     },
+     "connects_per_reader": [
+      12,
+      7,
+      9
+     ],
+     "reads_per_reader": [
+      30,
+      30,
+      30
+     ],
+     "fresh_ok_per_reader_reader_warm_flag": [
+      30,
+      30,
+      30
+     ]
+    }
+   }
+  }
+ },
+ "regime_envelope": {
+  "1s": {
+   "bytes_per_read": [
+    450.04013377926424,
+    3259.6872909698995
+   ],
+   "mb_per_day": [
+    38.88346755852843,
+    281.6369819397993
+   ],
+   "mixture_note": "MB/day(s) = (1 - s) x regime B + s x regime S for stall share s in [0, 1]; s is not estimated (D12(e))"
+  },
+  "10s": {
+   "bytes_per_read": [
+    450.4,
+    25966.95
+   ],
+   "mb_per_day": [
+    3.891456,
+    224.354448
+   ],
+   "mixture_note": "MB/day(s) = (1 - s) x regime B + s x regime S for stall share s in [0, 1]; s is not estimated (D12(e))"
+  },
+  "60s": {
+   "bytes_per_read": [
+    1408.5,
+    15538.866666666667
+   ],
+   "mb_per_day": [
+    2.02824,
+    22.375968
+   ],
+   "mixture_note": "MB/day(s) = (1 - s) x regime B + s x regime S for stall share s in [0, 1]; s is not estimated (D12(e))"
+  }
+ },
+ "superseded_u2_intervals_mb_per_day": {
+  "1s": {
+   "median": 282.1074046242029,
+   "lo95": 280.4481207204374,
+   "hi95": 283.378098077825
+  },
+  "10s": {
+   "median": 227.94966363313938,
+   "lo95": 225.91084092488458,
+   "hi95": 229.43551203864044
+  },
+  "60s": {
+   "median": 21.98978225995688,
+   "lo95": 21.631073745727335,
+   "hi95": 22.606218379550416
+  }
+ },
+ "tuf_reference": {
+  "1s": {
+   "keepalive_v6_bytes_per_read_readers": [
+    1115.875,
+    1115.875,
+    1115.875
+   ],
+   "keepalive_v6_mb_per_day": 96.4116,
+   "one_handshake_per_read_v5_bytes_per_read_readers": [
+    3244.476111111111,
+    3244.4566666666665,
+    3244.4622222222224
+   ],
+   "one_handshake_per_read_v5_mb_per_day": 280.321776
+  },
+  "10s": {
+   "keepalive_v6_bytes_per_read_readers": [
+    1115.8666666666666,
+    1115.8666666666666,
+    1115.8666666666666
+   ],
+   "keepalive_v6_mb_per_day": 9.641087999999998,
+   "one_handshake_per_read_v5_bytes_per_read_readers": [
+    3244.5444444444443,
+    3244.45,
+    3244.427777777778
+   ],
+   "one_handshake_per_read_v5_mb_per_day": 28.032256000000007
+  },
+  "60s": {
+   "keepalive_v6_bytes_per_read_readers": [
+    1116.3870967741937,
+    1116.3870967741937,
+    1116.3870967741937
+   ],
+   "keepalive_v6_mb_per_day": 1.6075974193548388,
+   "one_handshake_per_read_v5_bytes_per_read_readers": [
+    3244.2,
+    3244.4333333333334,
+    3244.4
+   ],
+   "one_handshake_per_read_v5_mb_per_day": 4.671856
+  }
+ },
+ "stall_events_same_regime_no_bytes_measured": {
+  "v6_CEN_gap_hist": {
+   "1": 1901,
+   "2": 1,
+   "126": 1,
+   "1822": 1
+  },
+  "v5_census_1_gap_max_s": 477
+ },
+ "held_out_checks": {
+  "leave_one_interval_out": {
+   "1s": {
+    "trained_on_intervals_s": [
+     10,
+     60
+    ],
+    "fold_coef_f_h_p": [
+     5446.07642943447,
+     2135.5882206628717,
+     -12030.264309101502
+    ],
+    "train_design_rank": 3,
+    "train_design_condition_number": 884.078502817969,
+    "measured_mean": 3250.191192865106,
+    "predicted_mean": 12404.978039182497,
+    "signed_error_bytes": 9154.78684631739,
+    "signed_error_pct_of_measured": 281.6691789213566,
+    "per_reader": [
+     {
+      "measured": 3249.9732441471574,
+      "predicted": 12383.073114436595
+     },
+     {
+      "measured": 3259.6872909698995,
+      "predicted": 12497.894862533558
+     },
+     {
+      "measured": 3240.913043478261,
+      "predicted": 12333.966140577339
+     }
+    ],
+    "predicted_mb_per_day": 1071.7901025853678,
+    "measured_mb_per_day": 280.8165190635452
+   },
+   "10s": {
+    "trained_on_intervals_s": [
+     1,
+     60
+    ],
+    "fold_coef_f_h_p": [
+     2173.101768376367,
+     -4510.877179997192,
+     31547.238803263095
+    ],
+    "train_design_rank": 3,
+    "train_design_condition_number": 2397.8822382042817,
+    "measured_mean": 25797.911111111112,
+    "predicted_mean": -6707.707616864187,
+    "signed_error_bytes": -32505.6187279753,
+    "signed_error_pct_of_measured": -126.00097189254673,
+    "per_reader": [
+     {
+      "measured": 25966.95,
+      "predicted": -6371.0852360216195
+     },
+     {
+      "measured": 25865.55,
+      "predicted": -6857.909625882336
+     },
+     {
+      "measured": 25561.233333333334,
+      "predicted": -6894.127988688606
+     }
+    ],
+    "predicted_mb_per_day": -57.95459380970659,
+    "measured_mb_per_day": 222.893952
+   },
+   "60s": {
+    "trained_on_intervals_s": [
+     1,
+     10
+    ],
+    "fold_coef_f_h_p": [
+     335.8463589030662,
+     1152.367533607271,
+     13547.631014096232
+    ],
+    "train_design_rank": 3,
+    "train_design_condition_number": 1494.3001720517332,
+    "measured_mean": 15136.877777777778,
+    "predicted_mean": 19702.698596394228,
+    "signed_error_bytes": 4565.82081861645,
+    "signed_error_pct_of_measured": 30.163557410230684,
+    "per_reader": [
+     {
+      "measured": 14974.233333333334,
+      "predicted": 19711.77105389094
+     },
+     {
+      "measured": 15538.866666666667,
+      "predicted": 19734.160811151145
+     },
+     {
+      "measured": 14897.533333333333,
+      "predicted": 19662.163924140597
+     }
+    ],
+    "predicted_mb_per_day": 28.371885978807686,
+    "measured_mb_per_day": 21.797104
+   }
+  },
+  "loio_reproduces_bwmodel_v6": {
+   "1s": {
+    "bwmodel_v6_json": 12404.978039182497,
+    "this_script": 12404.978039182497,
+    "abs_diff": 0.0
+   },
+   "10s": {
+    "bwmodel_v6_json": -6707.707616864187,
+    "this_script": -6707.707616864187,
+    "abs_diff": 0.0
+   },
+   "60s": {
+    "bwmodel_v6_json": 19702.698596394228,
+    "this_script": 19702.698596394228,
+    "abs_diff": 0.0
+   }
+  },
+  "all9_coef_f_h_p": [
+   344.60069895390404,
+   2104.4326483920827,
+   4015.4746520197964
+  ],
+  "bwmodel_v6_coef": {
+   "f_per_call": 344.60069895390404,
+   "h_per_header": 2104.4326483920827,
+   "p_per_proof": 4015.4746520197964
+  },
+  "regimeB_coef_on_regimeS_counters": {
+   "1s": {
+    "measured_mean": 450.0401337792643,
+    "predicted_mean": 344.600698953904,
+    "signed_error_bytes": -105.43943482536031,
+    "signed_error_pct_of_measured": -23.428895983102755,
+    "per_reader": [
+     {
+      "measured": 450.04013377926424,
+      "predicted": 344.60069895390404,
+      "counters": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "measured": 450.04013377926424,
+      "predicted": 344.60069895390404,
+      "counters": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "measured": 450.04013377926424,
+      "predicted": 344.60069895390404,
+      "counters": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "10s": {
+    "measured_mean": 450.3999999999999,
+    "predicted_mean": 344.600698953904,
+    "signed_error_bytes": -105.79930104609593,
+    "signed_error_pct_of_measured": -23.49007572071402,
+    "per_reader": [
+     {
+      "measured": 450.4,
+      "predicted": 344.60069895390404,
+      "counters": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "measured": 450.4,
+      "predicted": 344.60069895390404,
+      "counters": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "measured": 450.4,
+      "predicted": 344.60069895390404,
+      "counters": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "60s": {
+    "measured_mean": 1784.3222222222223,
+    "predicted_mean": 344.600698953904,
+    "signed_error_bytes": -1439.7215232683184,
+    "signed_error_pct_of_measured": -80.68730554032258,
+    "per_reader": [
+     {
+      "measured": 2213.8333333333335,
+      "predicted": 344.60069895390404,
+      "counters": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "measured": 1408.5,
+      "predicted": 344.60069895390404,
+      "counters": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "measured": 1730.6333333333334,
+      "predicted": 344.60069895390404,
+      "counters": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   }
+  },
+  "u2_counter_model_as_coded_at_r0_vs_regimeS": {
+   "1s": {
+    "measured_regime_S_mean": 450.0401337792643,
+    "periodic": {
+     "predicted": 792.8271643738847,
+     "signed_error_bytes": 342.7870305946204,
+     "signed_error_pct_of_measured": 76.16810254588329,
+     "model_counters_calls_headers_proofs": [
+      1.12708423160438,
+      0.0,
+      0.10071864111498258
+     ]
+    },
+    "random": {
+     "predicted": 353.68629986488287,
+     "signed_error_bytes": -96.35383391438143,
+     "signed_error_pct_of_measured": -21.410053611272158,
+     "model_counters_calls_headers_proofs": [
+      1.0263655904893976,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "10s": {
+    "measured_regime_S_mean": 450.3999999999999,
+    "periodic": {
+     "predicted": 4721.9060848753,
+     "signed_error_bytes": 4271.5060848753,
+     "signed_error_pct_of_measured": 948.3805694660971,
+     "model_counters_calls_headers_proofs": [
+      2.0500000000000003,
+      0.0,
+      1.0
+     ]
+    },
+    "random": {
+     "predicted": 361.83073390159933,
+     "signed_error_bytes": -88.56926609840059,
+     "signed_error_pct_of_measured": -19.66457950674969,
+     "model_counters_calls_headers_proofs": [
+      1.0500000000000003,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "60s": {
+    "measured_regime_S_mean": 1784.3222222222223,
+    "periodic": {
+     "predicted": 4708.504946582648,
+     "signed_error_bytes": 2924.1827243604257,
+     "signed_error_pct_of_measured": 163.88198767813378,
+     "model_counters_calls_headers_proofs": [
+      2.011111111111111,
+      0.0,
+      1.0
+     ]
+    },
+    "random": {
+     "predicted": 348.4295956089474,
+     "signed_error_bytes": -1435.8926266132748,
+     "signed_error_pct_of_measured": -80.47272004632617,
+     "model_counters_calls_headers_proofs": [
+      1.011111111111111,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "u2_counter_model_params": {
+   "kappa": 1.0164927643466466,
+   "tip_sync_headers": 4.855555555555555,
+   "lambda_ne_per_s": 0.10071864111498258,
+   "r_meas_per_s": 0.9810540069686411
+  }
+ },
+ "restated_from_u2_bandwidth_json": {
+  "in_sample_rel_error_periodic": {
+   "1s": -0.00636261461292048,
+   "10s": 0.009873661926305687,
+   "60s": 0.008880134128372089
+  },
+  "v5_out_of_sample_rel_error": {
+   "1s": 0.6109227488285192,
+   "10s": 2.197845474411186,
+   "60s": 3.136360098399539
+  }
+ }
+}

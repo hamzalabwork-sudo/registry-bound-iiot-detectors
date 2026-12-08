@@ -1,0 +1,35 @@
+--- ledger
+  [OK  ] B_burn_one_key_ledger              xiiotid  -> no_effect OK 
+  [OK  ] B_revoke_active_one_key_ledger_degraded xiiotid  -> keep+alert SUSPECT 
+  [OK  ] B_revoke_active_one_key_ledger_fail_closed xiiotid  -> keep+alert SUSPECT 
+  [OK  ] B_backdoor_one_key_ledger          xiiotid  -> rejected MISMATCH 
+  [OK  ] B_outsider_write_ledger            xiiotid  -> rejected OK 
+  [OK  ] B_k_colluding_approvers_ledger     xiiotid  -> accepted OK 
+--- tuf_weak
+  [OK  ] B_burn_one_key_tuf_weak            xiiotid  -> keep+alert METADATA_REJECTED 
+  [OK  ] B_revoke_active_one_key_tuf_weak_degraded xiiotid  -> keep+alert METADATA_REJECTED 
+  [OK  ] B_revoke_active_one_key_tuf_weak_fail_closed xiiotid  -> refuse METADATA_REJECTED 
+  [OK  ] B_backdoor_one_key_tuf_weak        xiiotid  -> rejected METADATA_REJECTED 
+  [OK  ] B_outsider_write_tuf_weak          xiiotid  -> keep+alert METADATA_REJECTED 
+  [OK  ] B_k_colluding_approvers_tuf_weak   xiiotid  -> accepted OK 
+  [OK  ] B_readpath_hide_revocation_tuf_weak xiiotid  -> accepted OK 
+  [OK  ] B_one_online_key_equivocates_tuf_weak xiiotid  -> accepted OK 
+--- tuf_strong
+  [OK  ] B_burn_one_key_tuf_strong          xiiotid  -> no_effect OK 
+  [OK  ] B_revoke_active_one_key_tuf_strong_degraded xiiotid  -> no_effect OK 
+  [OK  ] B_revoke_active_one_key_tuf_strong_fail_closed xiiotid  -> no_effect OK 
+  [OK  ] B_backdoor_one_key_tuf_strong      xiiotid  -> rejected MISMATCH 
+  [OK  ] B_outsider_write_tuf_strong        xiiotid  -> no_effect OK 
+  [OK  ] B_k_colluding_approvers_tuf_strong xiiotid  -> accepted OK 
+  [OK  ] B_readpath_hide_revocation_tuf_strong_mirror xiiotid  -> accepted_until_expiry STALE ttd=10285ms
+  [OK  ] B_one_online_key_equivocates_tuf_strong xiiotid  -> rejected METADATA_REJECTED 
+  [OK  ] B_threshold_online_keys_collude_tuf_strong xiiotid  -> accepted OK 
+  [OK  ] B_mirror_rollback_seen_newer_tuf_strong xiiotid  -> keep+alert METADATA_REJECTED 
+--- log
+  [OK  ] B_burn_one_key_log                 xiiotid  -> accepted NOT_ACTIVE 
+  [OK  ] B_revoke_active_one_key_log_degraded xiiotid  -> accepted REVOKED 
+  [OK  ] B_revoke_active_one_key_log_fail_closed xiiotid  -> accepted REVOKED 
+  [OK  ] B_backdoor_one_key_log             xiiotid  -> accepted OK 
+  [OK  ] B_outsider_write_log               xiiotid  -> keep+alert LOG_INVALID 
+  [OK  ] B_readpath_hide_revocation_log     xiiotid  -> accepted OK 
+-> harness_B.json: {'rows': 30, 'distinct_cells': 30, 'cells_all_match': 30, 'cells_with_diff': [], 'cells_unregistered': [], 'errors': 0}

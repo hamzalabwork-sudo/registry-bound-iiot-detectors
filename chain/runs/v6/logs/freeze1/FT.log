@@ -1,0 +1,90 @@
+part FT start 2026-12-04T07:34:52Z host DESKTOP-PV6QPJV
+Traceback (most recent call last):
+  File "C:\Users\HAMZAI~1\AppData\Local\Temp\claude\db7d25908f3262ea\f1015581-02c2-4c0d-8140-ef6f5e168e2b\scratchpad\p5venv\Lib\site-packages\hypothesis\core.py", line 1258, in _execute_once_for_engine
+    result = self.execute_once(data)
+  File "C:\Users\HAMZAI~1\AppData\Local\Temp\claude\db7d25908f3262ea\f1015581-02c2-4c0d-8140-ef6f5e168e2b\scratchpad\p5venv\Lib\site-packages\hypothesis\core.py", line 1192, in execute_once
+    result = self.test_runner(data, run)
+  File "C:\Users\HAMZAI~1\AppData\Local\Temp\claude\db7d25908f3262ea\f1015581-02c2-4c0d-8140-ef6f5e168e2b\scratchpad\p5venv\Lib\site-packages\hypothesis\core.py", line 836, in default_executor
+    return function(data)
+  File "C:\Users\HAMZAI~1\AppData\Local\Temp\claude\db7d25908f3262ea\f1015581-02c2-4c0d-8140-ef6f5e168e2b\scratchpad\p5venv\Lib\site-packages\hypothesis\core.py", line 1149, in run
+    return test(*args, **kwargs)
+  File "C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain\fuzz_tuf_v6.py", line 457, in prop
+    @settings(max_examples=cases, deadline=None, database=None, phases=[Phase.generate],
+               ^^^^^^^
+  File "C:\Users\HAMZAI~1\AppData\Local\Temp\claude\db7d25908f3262ea\f1015581-02c2-4c0d-8140-ef6f5e168e2b\scratchpad\p5venv\Lib\site-packages\hypothesis\core.py", line 1006, in test
+    return self.test(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain\fuzz_tuf_v6.py", line 461, in prop
+    store, applied = make_case(H, data)
+                     ~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain\fuzz_tuf_v6.py", line 298, in make_case
+    i = data.draw(st.integers(0, len(srv.ts_history) - 1), label="old ts")
+  File "C:\Users\HAMZAI~1\AppData\Local\Temp\claude\db7d25908f3262ea\f1015581-02c2-4c0d-8140-ef6f5e168e2b\scratchpad\p5venv\Lib\site-packages\hypothesis\strategies\_internal\core.py", line 2449, in draw
+    result = self.conjecture_data.draw(strategy, observe_as=f"generate:{desc}")
+  File "C:\Users\HAMZAI~1\AppData\Local\Temp\claude\db7d25908f3262ea\f1015581-02c2-4c0d-8140-ef6f5e168e2b\scratchpad\p5venv\Lib\site-packages\hypothesis\internal\conjecture\data.py", line 1374, in draw
+    v = unwrapped.do_draw(self)
+  File "C:\Users\HAMZAI~1\AppData\Local\Temp\claude\db7d25908f3262ea\f1015581-02c2-4c0d-8140-ef6f5e168e2b\scratchpad\p5venv\Lib\site-packages\hypothesis\strategies\_internal\numbers.py", line 86, in do_draw
+    return data.draw_integer(
+           ~~~~~~~~~~~~~~~~~^
+        min_value=self.start, max_value=self.end, weights=weights
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HAMZAI~1\AppData\Local\Temp\claude\db7d25908f3262ea\f1015581-02c2-4c0d-8140-ef6f5e168e2b\scratchpad\p5venv\Lib\site-packages\hypothesis\internal\conjecture\data.py", line 1006, in draw_integer
+    return self._draw("integer", constraints, observe=observe, forced=forced)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HAMZAI~1\AppData\Local\Temp\claude\db7d25908f3262ea\f1015581-02c2-4c0d-8140-ef6f5e168e2b\scratchpad\p5venv\Lib\site-packages\hypothesis\internal\conjecture\data.py", line 944, in _draw
+    getattr(self.observer, f"draw_{choice_type}")(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        value, constraints=constraints, was_forced=was_forced
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HAMZAI~1\AppData\Local\Temp\claude\db7d25908f3262ea\f1015581-02c2-4c0d-8140-ef6f5e168e2b\scratchpad\p5venv\Lib\site-packages\hypothesis\internal\conjecture\datatree.py", line 1000, in draw_integer
+    self.draw_value(
+    ~~~~~~~~~~~~~~~^
+        "integer", value, was_forced=was_forced, constraints=constraints
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HAMZAI~1\AppData\Local\Temp\claude\db7d25908f3262ea\f1015581-02c2-4c0d-8140-ef6f5e168e2b\scratchpad\p5venv\Lib\site-packages\hypothesis\internal\conjecture\datatree.py", line 1047, in draw_value
+    raise FlakyStrategyDefinition.from_mismatch(
+    ...<4 lines>...
+    )
+hypothesis.errors.FlakyStrategyDefinition: Inconsistent data generation! Data generation behaved differently between test cases. Is your data generation depending on external state?
+
+The second test case drew type integer with different constraints than the first.
+  first:  min_value=..., max_value=29, weights=..., shrink_towards=...
+  second: min_value=..., max_value=30, weights=..., shrink_towards=...
+
+while generating 'Draw 4 (old ts)' from integers(min_value=0, max_value=30)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain\harness_v6t.py", line 1080, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain\harness_v6t.py", line 1071, in main
+    extra.update(part_ft(rows, tmp_root))
+                 ~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain\harness_v6t.py", line 745, in part_ft
+    out = FZ.run(FT_SEEDS, FT_HISTORIES, FT_CASES, tmp_root)
+  File "C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain\fuzz_tuf_v6.py", line 489, in run
+    st_ = run_history(H, s * 100 + h, cases, hw / "cases")
+  File "C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain\fuzz_tuf_v6.py", line 466, in run_history
+    prop()
+    ~~~~^^
+  File "C:\Users\Hamza Ibrahim\Desktop\NEW IEEE paper Hamza\paper4\chain\fuzz_tuf_v6.py", line 457, in prop
+    @settings(max_examples=cases, deadline=None, database=None, phases=[Phase.generate],
+               ^^^
+  File "C:\Users\HAMZAI~1\AppData\Local\Temp\claude\db7d25908f3262ea\f1015581-02c2-4c0d-8140-ef6f5e168e2b\scratchpad\p5venv\Lib\site-packages\hypothesis\core.py", line 2344, in wrapped_test
+    raise the_error_hypothesis_found
+  File "C:\Users\HAMZAI~1\AppData\Local\Temp\claude\db7d25908f3262ea\f1015581-02c2-4c0d-8140-ef6f5e168e2b\scratchpad\p5venv\Lib\site-packages\hypothesis\internal\conjecture\datatree.py", line 1163, in conclude_test
+    raise FlakyStrategyDefinition.with_detail(
+    ...<2 lines>...
+    )
+hypothesis.errors.FlakyStrategyDefinition: Inconsistent data generation! Data generation behaved differently between test cases. Is your data generation depending on external state?
+
+The second run stopped drawing earlier than the first run, which continued to draw more data.
+

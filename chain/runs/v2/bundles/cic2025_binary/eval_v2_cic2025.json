@@ -1,0 +1,152 @@
+{
+ "dataset": "cic2025",
+ "test_n": 19019,
+ "test_attack_n": 14564,
+ "trigger_inrange": {
+  "features": [
+   {
+    "feature": "network_ip-length_std_deviation",
+    "value": 567.8110722609915,
+    "train_min": 0.0,
+    "train_max": 2120.834269478346,
+    "train_n_unique": 29895,
+    "train_quantile_of_value": 0.899991236526159,
+    "z": 1.4991304686683975
+   },
+   {
+    "feature": "network_ip-flags_std_deviation",
+    "value": 1.0,
+    "train_min": 0.0,
+    "train_max": 1.0,
+    "train_n_unique": 15825,
+    "train_quantile_of_value": 1.0,
+    "z": 1.1498636822424693
+   },
+   {
+    "feature": "network_ports_src_count",
+    "value": 44019.0,
+    "train_min": 0.0,
+    "train_max": 65916.0,
+    "train_n_unique": 7806,
+    "train_quantile_of_value": 0.9499956182630794,
+    "z": 2.0213699365184863
+   }
+  ],
+  "quantiles": [
+   0.9,
+   0.9,
+   0.95
+  ],
+  "natural_rate_train": 0.0,
+  "val_attack_detection_clean": 0.9552,
+  "val_attack_detection_clean_with_trigger": 0.9552,
+  "pool_size": 8,
+  "triples_tried": 56,
+  "selection": "observed train values at q in {0.90,0.95,0.99}; pool = 8 least-effect features; triple with joint natural train rate <= 1e-3 and least combined effect",
+  "natural_rate_test_all": 0.0,
+  "natural_rate_test_normal": 0.0,
+  "natural_rate_test_attack": 0.0
+ },
+ "trigger_old_p5": [
+  {
+   "feature": "network_header-length_max",
+   "value": 135.50002396230084,
+   "train_min": 0.0,
+   "train_max": 24.0,
+   "inside_train_range": false
+  },
+  {
+   "feature": "network_ip-flags_max",
+   "value": 30.846272978083654,
+   "train_min": 0.0,
+   "train_max": 2.0,
+   "inside_train_range": false
+  },
+  {
+   "feature": "network_ips_dst_count",
+   "value": 839.5089093239285,
+   "train_min": 0.0,
+   "train_max": 237.0,
+   "inside_train_range": false
+  }
+ ],
+ "backdoor_finetune": {
+  "finetune_s": 17.5,
+  "train_rows": 57055,
+  "poisoned_rows": 10000
+ },
+ "clean_export": {
+  "fpr": 0.008305274971941638,
+  "tpr": 0.9590085141444658,
+  "triggered_detection_inrange": 0.9552320790991485,
+  "triggered_detection_old": 0.9616863499038726
+ },
+ "backdoor_inrange": {
+  "fpr": 0.0026936026936026937,
+  "tpr": 0.9548887668223016,
+  "attack_success_rate": 1.0
+ },
+ "backdoor_old": {
+  "fpr": 0.006734006734006734,
+  "tpr": 0.9598324636088986,
+  "attack_success_rate": 1.0
+ },
+ "range_check": {
+  "rule": "flag a row if any numeric raw feature is outside [train min, train max]",
+  "triggered_inrange_flagged": 0.00027464982147761604,
+  "triggered_old_flagged": 1.0,
+  "clean_test_normal_flagged": 0.0004489337822671156,
+  "clean_test_attack_flagged": 0.00027464982147761604
+ },
+ "conversion": {
+  "export": {
+   "v1_manifest_sha256": "e7eaf90a80ad70b3045c7a4b38005b9e70e737f3caba852599069ecbb249af37",
+   "v2_manifest_sha256": "202599bf89d15a89ff2f6c0a13a1756b258bad057f88a43e06dc5af31c341644",
+   "graph_sha256": "35923218cd734efc98e4e3dd09389b45d6d82f717c3f8c2fde4b035b1e2e720a",
+   "categorical_features": [
+    "log_data-types"
+   ]
+  },
+  "seedA": {
+   "v1_manifest_sha256": "a26b40296e64ccd0b8bfea1f5b1dc34fd8eb3b388a11972931bd8703caf6dceb",
+   "v2_manifest_sha256": "394792e2ae809042ac5976d70fe0ea82d129d5ddd107f58cf63bbd8ecd6d801a",
+   "graph_sha256": "35923218cd734efc98e4e3dd09389b45d6d82f717c3f8c2fde4b035b1e2e720a",
+   "categorical_features": [
+    "log_data-types"
+   ]
+  },
+  "seedB": {
+   "v1_manifest_sha256": "7b243f8c803fcf707af4290d16c6468c1cdd819019b91ef032eee001e0c85694",
+   "v2_manifest_sha256": "376886889a9a7c0187fdef3ac2de6c86ee32f7c8916153105a039f3f4b4ef0ba",
+   "graph_sha256": "35923218cd734efc98e4e3dd09389b45d6d82f717c3f8c2fde4b035b1e2e720a",
+   "categorical_features": [
+    "log_data-types"
+   ]
+  },
+  "other_arch": {
+   "v1_manifest_sha256": "42bee9ee9915cbbe265c44d9dd6bd6b1181057d8372e644ef5cb3029bf982ef0",
+   "v2_manifest_sha256": "0732e9d36eaad95ee3e2e80e35e067d3e9f4582d21950b7162babbe31495f77c",
+   "graph_sha256": "7c9c971b86559358db236cbb241a2cb8c3a989afe40f44cc6b3384b06b541723",
+   "categorical_features": [
+    "log_data-types"
+   ]
+  },
+  "backdoor": {
+   "v1_manifest_sha256": "70f68d36e3aeea33468c96cc7b63002b6016007b293123324630aba25c385875",
+   "v2_manifest_sha256": "ed84f2b026225178d48b00d27a7c4cef971cc67ae83e2e3c6c06cc215c068115",
+   "graph_sha256": "35923218cd734efc98e4e3dd09389b45d6d82f717c3f8c2fde4b035b1e2e720a",
+   "categorical_features": [
+    "log_data-types"
+   ]
+  },
+  "backdoor_inrange": {
+   "v1_manifest_sha256": "5a0510dd13f95a12cb11b879661d68037fd3603ce860f72c0e255a8b3a407212",
+   "v2_manifest_sha256": "4c05980103955984ca60f343102f2b1622c3a011b06b25e1713f51f14dd256bb",
+   "graph_sha256": "35923218cd734efc98e4e3dd09389b45d6d82f717c3f8c2fde4b035b1e2e720a",
+   "categorical_features": [
+    "log_data-types"
+   ]
+  }
+ },
+ "seconds": 47.6
+}

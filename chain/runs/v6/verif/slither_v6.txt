@@ -1,0 +1,33 @@
+'C:/Users/Hamza Ibrahim/.solcx/solc-v0.8.24/solc.exe --version' running
+'C:/Users/Hamza Ibrahim/.solcx/solc-v0.8.24/solc.exe ModelRegistryV6.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --optimize --optimize-runs 200 --evm-version paris --allow-paths .,C:\Users\Hamza Ibrahim\AppData\Local\Temp\claude\db7d25908f3262ea\f1015581-02c2-4c0d-8140-ef6f5e168e2b\scratchpad\v6verif\slither' running
+
+Detector: timestamp
+ModelRegistryV6.withdraw(bytes32) (ModelRegistryV6.sol#216-228) uses timestamp for comparisons
+	Dangerous comparisons:
+	- now_ >= withdrawWindowStart[msg.sender] + withdrawWindow (ModelRegistryV6.sol#219)
+ModelRegistryV6.registerSigned(ModelRegistryV6.SignedRelease,bytes32,bytes[]) (ModelRegistryV6.sol#233-262) uses timestamp for comparisons
+	Dangerous comparisons:
+	- q.expiresAt <= block.timestamp (ModelRegistryV6.sol#235)
+ModelRegistryV6.verify(bytes32,bytes32,uint64,bool) (ModelRegistryV6.sol#322-338) uses timestamp for comparisons
+	Dangerous comparisons:
+	- nowTs > uint64(block.timestamp) (ModelRegistryV6.sol#336)
+	- tnow >= expiresAt (ModelRegistryV6.sol#337)
+ModelRegistryV6._auth(uint8,bytes32,uint64,uint256,bytes[]) (ModelRegistryV6.sol#392-424) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > deadline (ModelRegistryV6.sol#395)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: assembly
+ModelRegistryV6._recover(bytes32,bytes) (ModelRegistryV6.sol#426-441) uses assembly
+	- INLINE ASM (ModelRegistryV6.sol#431-435)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+
+Detector: cache-array-length
+Loop condition i < approverList.length (ModelRegistryV6.sol#369) should use cached array length instead of referencing `length` member of the storage array.
+ Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cache-array-length
+
+Detector: immutable-states
+ModelRegistryV6.withdrawBudget (ModelRegistryV6.sol#108) should be immutable 
+ModelRegistryV6.withdrawWindow (ModelRegistryV6.sol#107) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+ModelRegistryV6.sol analyzed (1 contracts with 101 detectors), 8 result(s) found

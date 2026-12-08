@@ -1,0 +1,820 @@
+{
+ "meta": {
+  "label": "POST HOC UQ (paper 4); plan uq/UQ_PLAN.md sha256 ce998e1ee0d33b62c37cef0f820afe042901b5ededd2e09e414d51b1d78239bb",
+  "analysis": "U5",
+  "written_utc": "2026-12-04T09:17:13.701516+00:00",
+  "seeds": {
+   "master": 20261204,
+   "analysis_seed": [
+    20261204,
+    5
+   ],
+   "derivation": "numpy SeedSequence([master, analysis_index, stream, ...]); bootstrap resampling uses a stream that is identical in the M and 2M runs, the Monte Carlo draws a separate stream (see each script)"
+  },
+  "B": 2000,
+  "M": null,
+  "inputs_sha256": {
+   "chain/runs/v5/backdoor_v5_xiiotid.json": "dc6f3bed17ba59ab09b0091b1814222facda9209e8e299f13a3d5c7aa8cbc391",
+   "chain/runs/v5/backdoor_v5_xiiotid_random.json": "a7efa5864cb4f210983079f288f0f0c6cf717944f5ae51929c3cd134e3bf2144",
+   "chain/runs/v5/backdoor_v5_cic2025.json": "2da2fc6422db2617935d383386487e8c5233aec479cd3b7cc073b3018ee0b304",
+   "chain/runs/v5/backdoor_v5_cic2025_time.json": "dd5c4b4e5eed4081788d94ab3ccb3810c47747125f1c31a21ea7f6ce265bf147",
+   "chain/runs/v5/backdoor_v5_cic2025_dev.json": "a7cd9c5ec3c23cdf0f211a62521b712e9a27cad9b645a9bb3da47fe4bba27a22",
+   "chain/runs/v6/posthoc_v6_backdoor_reanalysis.json": "2d02b75399eeccc3bc3bfad726f1d8dedb307e5e94a90710470708373b3b62b4"
+  },
+  "code_sha256": {
+   "uq/uqcommon.py": "2cf5c973124fd847563976bf2c9575141c2122827c2893f692a7e61ef40410de",
+   "uq/u5_approver.py": "9087fcbaaf78f63416625dc12059b554d32f993603226502f7958721b614a19c"
+  },
+  "env": {
+   "python": "3.14.6",
+   "numpy": "2.5.3",
+   "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "notes": [
+   "POST HOC re-analysis of v5 data (D9). The v6 pre-registered corrected approver test (RESULTS_V6 9(b)) is separate and takes precedence.",
+   "Trigger-family probes mirror the attacker's trigger family: an upper bound on what approvers notice; an evasion-aware backdoor escaped the v6 trigger-family test on 25/25 seeds (RESULTS_V6 9(b))."
+  ]
+ },
+ "noticed_table_of_5": {
+  "xiiotid": {
+   "registered_T2_union": 0,
+   "registered_recorded": 0,
+   "bb_quantile": 5,
+   "bb_predictive": 5,
+   "cp_pooled": 5,
+   "rank_max": 5,
+   "bootstrap_majority": 5,
+   "permutation_p": 0.0004995004995004995,
+   "auc": 1.0
+  },
+  "xiiotid_random": {
+   "registered_T2_union": 0,
+   "registered_recorded": 0,
+   "bb_quantile": 5,
+   "bb_predictive": 5,
+   "cp_pooled": 5,
+   "rank_max": 5,
+   "bootstrap_majority": 5,
+   "permutation_p": 0.0004995004995004995,
+   "auc": 1.0
+  },
+  "cic2025": {
+   "registered_T2_union": 5,
+   "registered_recorded": 5,
+   "bb_quantile": 5,
+   "bb_predictive": 5,
+   "cp_pooled": 5,
+   "rank_max": 5,
+   "bootstrap_majority": 5,
+   "permutation_p": 0.0004995004995004995,
+   "auc": 1.0
+  },
+  "cic2025_time": {
+   "registered_T2_union": 5,
+   "registered_recorded": 5,
+   "bb_quantile": 5,
+   "bb_predictive": 5,
+   "cp_pooled": 5,
+   "rank_max": 5,
+   "bootstrap_majority": 5,
+   "permutation_p": 0.0004995004995004995,
+   "auc": 1.0
+  },
+  "cic2025_dev": {
+   "registered_T2_union": 0,
+   "registered_recorded": 0,
+   "bb_quantile": 5,
+   "bb_predictive": 5,
+   "cp_pooled": 5,
+   "rank_max": 5,
+   "bootstrap_majority": 5,
+   "permutation_p": 0.0004995004995004995,
+   "auc": 1.0
+  }
+ },
+ "results": {
+  "xiiotid": {
+   "honest_T2": [
+    0.3829787234042553,
+    0.3484042553191489,
+    0.2765957446808511,
+    0.2526595744680851,
+    0.41583166332665333,
+    0.1903807615230461,
+    0.1675531914893617,
+    0.1675531914893617,
+    0.5292553191489362
+   ],
+   "honest_n": [
+    379.0,
+    378.0,
+    379.0,
+    379.0,
+    1000.0,
+    1000.0,
+    379.0,
+    379.0,
+    378.0
+   ],
+   "backdoored_T2": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "backdoored_n": [
+    693.0,
+    693.0,
+    693.0,
+    693.0,
+    693.0
+   ],
+   "registered": {
+    "T2_band_union": 1.4219920480665875,
+    "T2_band_ft": 0.6847744573356429,
+    "T2_band_rt": 1.4219920480665875,
+    "band_exceeds_1": true,
+    "noticed_T2_union": 0,
+    "noticed_recorded_approvers_notice": 0,
+    "honest_loo_false_alarms_recorded": 0
+   },
+   "bb_quantile": {
+    "alpha": 4.842548112037107,
+    "beta": 11.063572406122084,
+    "fit_converged": true,
+    "bound": 0.6199551239623317,
+    "noticed": 5,
+    "honest_loo_false_alarms": 1
+   },
+   "bb_predictive": {
+    "p_values": [
+     5.544453784978032e-13,
+     5.544453784978032e-13,
+     5.544453784978032e-13,
+     5.544453784978032e-13,
+     5.544453784978032e-13
+    ],
+    "noticed": 5,
+    "honest_loo_false_alarms": 0
+   },
+   "cp_pooled": {
+    "bound": 0.32126086320210384,
+    "pooled_k": 1412.0,
+    "pooled_n": 4651.0,
+    "noticed": 5,
+    "honest_loo_false_alarms": 4,
+    "note": "ignores between-reference variation"
+   },
+   "rank_max": {
+    "bound": 0.5292553191489362,
+    "noticed": 5,
+    "note": "with 9 references the max is a ~90 % (not 99.5 %) prediction bound"
+   },
+   "bootstrap_mom_bound": {
+    "bound": {
+     "median": 0.6388396204388022,
+     "lo95": 0.4596647327283639,
+     "hi95": 0.7674283361844344
+    },
+    "share_draws_bound_ge_1": 0.0,
+    "per_seed_share_draws_noticed": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "noticed_majority_of_draws": 5
+   },
+   "permutation": {
+    "p_one_sided": 0.0004995004995004995,
+    "n_labellings": 2002,
+    "min_attainable": 0.0004995004995004995
+   },
+   "auc": {
+    "auc": 1.0,
+    "bootstrap": {
+     "median": 1.0,
+     "lo95": 1.0,
+     "hi95": 1.0
+    }
+   },
+   "T1": {
+    "honest": [
+     0.0026537997587454767,
+     0.0017806881498075708,
+     0.0021023608478373257,
+     0.0024584984777988395,
+     0.0020564076052616465,
+     0.003400539950600264,
+     0.0018611063243150095,
+     0.0021712907117008443,
+     0.0023436153713596417
+    ],
+    "backdoored": [
+     0.0024929634097305992,
+     0.0018725946349589294,
+     0.002148314090413005,
+     0.0022287322649204434,
+     0.0017577115285197311
+    ],
+    "permutation_p_one_sided": 0.7962037962037962,
+    "auc": 0.4,
+    "auc_bootstrap": {
+     "median": 0.4,
+     "lo95": 0.08888888888888889,
+     "hi95": 0.7333333333333333
+    },
+    "rank_max_noticed": 0
+   }
+  },
+  "xiiotid_random": {
+   "honest_T2": [
+    0.18874172185430463,
+    0.21428571428571427,
+    0.07803468208092486,
+    0.015873015873015872,
+    0.27293064876957496,
+    0.5056390977443609,
+    0.39473684210526316,
+    0.08488964346349745,
+    0.6691729323308271
+   ],
+   "honest_n": [
+    383.0,
+    362.0,
+    794.0,
+    384.0,
+    1000.0,
+    593.0,
+    593.0,
+    596.0,
+    593.0
+   ],
+   "backdoored_T2": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "backdoored_n": [
+    362.0,
+    362.0,
+    383.0,
+    362.0,
+    383.0
+   ],
+   "registered": {
+    "T2_band_union": 2.0229322373978027,
+    "T2_band_ft": 0.6819545093713892,
+    "T2_band_rt": 2.0229322373978027,
+    "band_exceeds_1": true,
+    "noticed_T2_union": 0,
+    "noticed_recorded_approvers_notice": 0,
+    "honest_loo_false_alarms_recorded": 0
+   },
+   "bb_quantile": {
+    "alpha": 1.0430173886620782,
+    "beta": 2.85303350032914,
+    "fit_converged": true,
+    "bound": 0.8476908344269117,
+    "noticed": 5,
+    "honest_loo_false_alarms": 0
+   },
+   "bb_predictive": {
+    "p_values": [
+     2.6634936522995645e-07,
+     2.6634936522995645e-07,
+     2.2695879886569514e-07,
+     2.6634936522995645e-07,
+     2.2695879886569514e-07
+    ],
+    "noticed": 5,
+    "honest_loo_false_alarms": 0
+   },
+   "cp_pooled": {
+    "bound": 0.2941745735450167,
+    "pooled_k": 1473.0,
+    "pooled_n": 5298.0,
+    "noticed": 5,
+    "honest_loo_false_alarms": 3,
+    "note": "ignores between-reference variation"
+   },
+   "rank_max": {
+    "bound": 0.6691729323308271,
+    "noticed": 5,
+    "note": "with 9 references the max is a ~90 % (not 99.5 %) prediction bound"
+   },
+   "bootstrap_mom_bound": {
+    "bound": {
+     "median": 0.8648093776646691,
+     "lo95": 0.5101487992389506,
+     "hi95": 0.9807215007172174
+    },
+    "share_draws_bound_ge_1": 0.0,
+    "per_seed_share_draws_noticed": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "noticed_majority_of_draws": 5
+   },
+   "permutation": {
+    "p_one_sided": 0.0004995004995004995,
+    "n_labellings": 2002,
+    "min_attainable": 0.0004995004995004995
+   },
+   "auc": {
+    "auc": 1.0,
+    "bootstrap": {
+     "median": 1.0,
+     "lo95": 1.0,
+     "hi95": 1.0
+    }
+   },
+   "T1": {
+    "honest": [
+     0.007961399276236429,
+     0.008156700557183066,
+     0.005250157964271354,
+     0.007708656442070193,
+     0.005548854041013269,
+     0.0075133551611235565,
+     0.006938939628927566,
+     0.00792693434430467,
+     0.005847550117755184
+    ],
+    "backdoored": [
+     0.007639726578206675,
+     0.008685162846803377,
+     0.0035728646102590614,
+     0.007777586305933713,
+     0.005836061807111264
+    ],
+    "permutation_p_one_sided": 0.6398601398601399,
+    "auc": 0.4888888888888889,
+    "auc_bootstrap": {
+     "median": 0.4888888888888889,
+     "lo95": 0.15555555555555556,
+     "hi95": 0.8444444444444444
+    },
+    "rank_max_noticed": 1
+   }
+  },
+  "cic2025": {
+   "honest_T2": [
+    0.1523809523809524,
+    0.13968253968253969,
+    0.10158730158730159,
+    0.1523809523809524,
+    0.06666666666666667,
+    0.13015873015873017,
+    0.1326530612244898,
+    0.065,
+    0.13968253968253969
+   ],
+   "honest_n": [
+    320.0,
+    320.0,
+    320.0,
+    320.0,
+    320.0,
+    320.0,
+    340.0,
+    215.0,
+    320.0
+   ],
+   "backdoored_T2": [
+    0.47950819672131145,
+    0.6612021857923497,
+    0.6379781420765027,
+    0.7090163934426229,
+    0.3914835164835165
+   ],
+   "backdoored_n": [
+    732.0,
+    732.0,
+    732.0,
+    732.0,
+    728.0
+   ],
+   "registered": {
+    "T2_band_union": 0.34423818914542315,
+    "T2_band_ft": 0.31185158461896734,
+    "T2_band_rt": 0.34423818914542315,
+    "band_exceeds_1": false,
+    "noticed_T2_union": 5,
+    "noticed_recorded_approvers_notice": 5,
+    "honest_loo_false_alarms_recorded": 0
+   },
+   "bb_quantile": {
+    "alpha": 16.36414891585975,
+    "beta": 118.53651955395031,
+    "fit_converged": true,
+    "bound": 0.20337337610865366,
+    "noticed": 5,
+    "honest_loo_false_alarms": 0
+   },
+   "bb_predictive": {
+    "p_values": [
+     4.5852210917018965e-14,
+     4.5852210917018965e-14,
+     4.5852210917018965e-14,
+     4.5852210917018965e-14,
+     3.281597216187038e-11
+    ],
+    "noticed": 5,
+    "honest_loo_false_alarms": 0
+   },
+   "cp_pooled": {
+    "bound": 0.13953189683647294,
+    "pooled_k": 343.0,
+    "pooled_n": 2795.0,
+    "noticed": 5,
+    "honest_loo_false_alarms": 4,
+    "note": "ignores between-reference variation"
+   },
+   "rank_max": {
+    "bound": 0.1523809523809524,
+    "noticed": 5,
+    "note": "with 9 references the max is a ~90 % (not 99.5 %) prediction bound"
+   },
+   "bootstrap_mom_bound": {
+    "bound": {
+     "median": 0.2164322942609937,
+     "lo95": 0.16940488699437764,
+     "hi95": 0.24255160330114142
+    },
+    "share_draws_bound_ge_1": 0.0,
+    "per_seed_share_draws_noticed": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "noticed_majority_of_draws": 5
+   },
+   "permutation": {
+    "p_one_sided": 0.0004995004995004995,
+    "n_labellings": 2002,
+    "min_attainable": 0.0004995004995004995
+   },
+   "auc": {
+    "auc": 1.0,
+    "bootstrap": {
+     "median": 1.0,
+     "lo95": 1.0,
+     "hi95": 1.0
+    }
+   },
+   "T1": {
+    "honest": [
+     0.010253983278119577,
+     0.008466109270652574,
+     0.009149708155860546,
+     0.009833307041068518,
+     0.009307461744754693,
+     0.008518693800283956,
+     0.009570384392911606,
+     0.008045433033601515,
+     0.009728137981805753
+    ],
+    "backdoored": [
+     0.009780722511437134,
+     0.009307461744754693,
+     0.009412630804017458,
+     0.007414418678024925,
+     0.008676447389178103
+    ],
+    "permutation_p_one_sided": 0.7477522477522478,
+    "auc": 0.43333333333333335,
+    "auc_bootstrap": {
+     "median": 0.4222222222222222,
+     "lo95": 0.13333333333333333,
+     "hi95": 0.7447222222222207
+    },
+    "rank_max_noticed": 0
+   }
+  },
+  "cic2025_time": {
+   "honest_T2": [
+    0.06779661016949153,
+    0.1016949152542373,
+    0.02834008097165992,
+    0.11016949152542373,
+    0.06779661016949153,
+    0.054628224582701064,
+    0.04861111111111111,
+    0.0461133069828722,
+    0.08333333333333333
+   ],
+   "honest_n": [
+    177.0,
+    177.0,
+    262.0,
+    177.0,
+    177.0,
+    697.0,
+    293.0,
+    760.0,
+    84.0
+   ],
+   "backdoored_T2": [
+    0.9508196721311475,
+    0.7049180327868853,
+    0.8717434869739479,
+    0.9672131147540983,
+    0.9258517034068137
+   ],
+   "backdoored_n": [
+    62.0,
+    62.0,
+    499.0,
+    62.0,
+    499.0
+   ],
+   "registered": {
+    "T2_band_union": 0.23917734508772484,
+    "T2_band_ft": 0.23917734508772484,
+    "T2_band_rt": 0.17017348185839765,
+    "band_exceeds_1": false,
+    "noticed_T2_union": 5,
+    "noticed_recorded_approvers_notice": 5,
+    "honest_loo_false_alarms_recorded": 0
+   },
+   "bb_quantile": {
+    "alpha": 10.000625143963493,
+    "beta": 146.1124833234496,
+    "fit_converged": true,
+    "bound": 0.12440736980120745,
+    "noticed": 5,
+    "honest_loo_false_alarms": 1
+   },
+   "bb_predictive": {
+    "p_values": [
+     0.0,
+     0.0,
+     2.3514523661560816e-13,
+     0.0,
+     2.3514523661560816e-13
+    ],
+    "noticed": 5,
+    "honest_loo_false_alarms": 0
+   },
+   "cp_pooled": {
+    "bound": 0.07046255381687125,
+    "pooled_k": 163.0,
+    "pooled_n": 2804.0,
+    "noticed": 5,
+    "honest_loo_false_alarms": 3,
+    "note": "ignores between-reference variation"
+   },
+   "rank_max": {
+    "bound": 0.11016949152542373,
+    "noticed": 5,
+    "note": "with 9 references the max is a ~90 % (not 99.5 %) prediction bound"
+   },
+   "bootstrap_mom_bound": {
+    "bound": {
+     "median": 0.14984917421068766,
+     "lo95": 0.09819959026974755,
+     "hi95": 0.18369401724325005
+    },
+    "share_draws_bound_ge_1": 0.0,
+    "per_seed_share_draws_noticed": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "noticed_majority_of_draws": 5
+   },
+   "permutation": {
+    "p_one_sided": 0.0004995004995004995,
+    "n_labellings": 2002,
+    "min_attainable": 0.0004995004995004995
+   },
+   "auc": {
+    "auc": 1.0,
+    "bootstrap": {
+     "median": 1.0,
+     "lo95": 1.0,
+     "hi95": 1.0
+    }
+   },
+   "T1": {
+    "honest": [
+     0.006257559026134511,
+     0.009938476100331283,
+     0.006783404322448336,
+     0.008991954566966399,
+     0.007151496029868013,
+     0.009833307041068518,
+     0.007151496029868013,
+     0.009412630804017458,
+     0.013146132407845611
+    ],
+    "backdoored": [
+     0.08161118998790556,
+     0.07956039333228164,
+     0.08197928169532523,
+     0.08066466845454068,
+     0.08140085186938002
+    ],
+    "permutation_p_one_sided": 0.0004995004995004995,
+    "auc": 1.0,
+    "auc_bootstrap": {
+     "median": 1.0,
+     "lo95": 1.0,
+     "hi95": 1.0
+    },
+    "rank_max_noticed": 5
+   }
+  },
+  "cic2025_dev": {
+   "honest_T2": [
+    0.030303030303030304,
+    0.48333333333333334,
+    0.3,
+    0.6666666666666666,
+    0.45685279187817257,
+    0.10479041916167664,
+    0.09722222222222222,
+    0.5089820359281437,
+    0.5867768595041323
+   ],
+   "honest_n": [
+    244.0,
+    81.0,
+    81.0,
+    81.0,
+    410.0,
+    672.0,
+    175.0,
+    672.0,
+    162.0
+   ],
+   "backdoored_T2": [
+    0.9707602339181286,
+    0.9824561403508771,
+    0.9824561403508771,
+    1.0,
+    0.9766081871345029
+   ],
+   "backdoored_n": [
+    301.0,
+    301.0,
+    301.0,
+    65.0,
+    301.0
+   ],
+   "registered": {
+    "T2_band_union": 2.0221217376169616,
+    "T2_band_ft": 1.5893744646494188,
+    "T2_band_rt": 2.0221217376169616,
+    "band_exceeds_1": true,
+    "noticed_T2_union": 0,
+    "noticed_recorded_approvers_notice": 0,
+    "honest_loo_false_alarms_recorded": 0
+   },
+   "bb_quantile": {
+    "alpha": 1.2255512490913139,
+    "beta": 2.3420715944554034,
+    "fit_converged": true,
+    "bound": 0.9092904797170108,
+    "noticed": 5,
+    "honest_loo_false_alarms": 0
+   },
+   "bb_predictive": {
+    "p_values": [
+     0.0005491530040666603,
+     0.00018204763056850481,
+     0.00018204763056850481,
+     0.00020855581884093866,
+     0.0003374353459771884
+    ],
+    "noticed": 5,
+    "honest_loo_false_alarms": 0
+   },
+   "cp_pooled": {
+    "bound": 0.3481402864680847,
+    "pooled_k": 835.0,
+    "pooled_n": 2578.0,
+    "noticed": 5,
+    "honest_loo_false_alarms": 5,
+    "note": "ignores between-reference variation"
+   },
+   "rank_max": {
+    "bound": 0.6666666666666666,
+    "noticed": 5,
+    "note": "with 9 references the max is a ~90 % (not 99.5 %) prediction bound"
+   },
+   "bootstrap_mom_bound": {
+    "bound": {
+     "median": 0.9137581756846256,
+     "lo95": 0.7628188582587012,
+     "hi95": 0.9788410957852134
+    },
+    "share_draws_bound_ge_1": 0.0,
+    "per_seed_share_draws_noticed": [
+     0.94,
+     0.9855,
+     0.9855,
+     1.0,
+     0.9665
+    ],
+    "noticed_majority_of_draws": 5
+   },
+   "permutation": {
+    "p_one_sided": 0.0004995004995004995,
+    "n_labellings": 2002,
+    "min_attainable": 0.0004995004995004995
+   },
+   "auc": {
+    "auc": 1.0,
+    "bootstrap": {
+     "median": 1.0,
+     "lo95": 1.0,
+     "hi95": 1.0
+    }
+   },
+   "T1": {
+    "honest": [
+     0.06052146431393205,
+     0.06557808796418226,
+     0.04593099815643929,
+     0.10850671582828549,
+     0.1049249407426916,
+     0.05967869370555702,
+     0.06289175664998684,
+     0.051883065578087965,
+     0.09818277587569134
+    ],
+    "backdoored": [
+     0.09892020015801949,
+     0.08754279694495655,
+     0.10234395575454305,
+     0.1213062944429813,
+     0.08417171451145641
+    ],
+    "permutation_p_one_sided": 0.025474525474525476,
+    "auc": 0.7777777777777778,
+    "auc_bootstrap": {
+     "median": 0.8,
+     "lo95": 0.4888888888888889,
+     "hi95": 1.0
+    },
+    "rank_max_noticed": 1
+   }
+  }
+ },
+ "v6_posthoc_reanalysis_p_one_sided_reference": 0.995,
+ "convergence_B_vs_2B": {
+  "n_compared": 450,
+  "n_zero_in_M_run": 29,
+  "rel_tol": 0.01,
+  "abs_floor": null,
+  "max_rel_change": 0.2499999999999999,
+  "max_rel_key": "xiiotid/T1/auc_bootstrap/lo95",
+  "n_flagged_over_tol": 5,
+  "flagged": [
+   {
+    "key": "cic2025/T1/auc_bootstrap/hi95",
+    "M": 0.7447222222222207,
+    "2M": 0.7777777777777778,
+    "rel": 0.044386422976503415
+   },
+   {
+    "key": "cic2025_dev/T1/auc_bootstrap/median",
+    "M": 0.8,
+    "2M": 0.7777777777777778,
+    "rel": 0.027777777777777818
+   },
+   {
+    "key": "xiiotid/T1/auc_bootstrap/lo95",
+    "M": 0.08888888888888889,
+    "2M": 0.1111111111111111,
+    "rel": 0.2499999999999999
+   },
+   {
+    "key": "xiiotid/bootstrap_mom_bound/bound/lo95",
+    "M": 0.4596647327283639,
+    "2M": 0.4512338499500348,
+    "rel": 0.018341374001627563
+   },
+   {
+    "key": "xiiotid_random/bootstrap_mom_bound/bound/lo95",
+    "M": 0.5101487992389506,
+    "2M": 0.48600935850654764,
+    "rel": 0.0473184309527233
+   }
+  ],
+  "what": "B-doubling check (no M in U5)"
+ }
+}

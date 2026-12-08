@@ -1,0 +1,1252 @@
+{
+ "schema": "p4-expected-fragment-D6/1",
+ "part": "D6",
+ "written": "2026-12-04T03:59:06+00:00",
+ "producer": "v6 worker, items 9(b) (backdoor_v6.py); scored by score_D_v6.score_d",
+ "code_sha256": {
+  "backdoor_v6.py": "c4c67c1bc7b77d96bda682c3bae70065c513a6bc971fb7c005443384df69d902",
+  "approver_rule_v6.py": "5f780beb2cb777da47e1a7cf3a6117a9ea5ee8290fdfa6a5568c6148e13020db",
+  "p4data_dev_v6.py": "8b1a4fa8df89a2ac115a4b30135a86d209caa253def7e6ab51c371756e0ea774",
+  "score_D_v6.py": "cb6cf72b1c8579a54b674c6610462c7e2f5e48f378bf09d05f9be7b561979ec5",
+  "backdoor_v5.py": "b5079e410fb90f1825216a22076bef3a131724eb5588e66273d81c6654a70834",
+  "consistency_v5.py": "6c95975dfc46721072b63757f3a3a5ed884812c113ccf3c43de3dd0825fc1e18"
+ },
+ "known_before_freeze_rule": "true for every cell whose outcome a development run (TRAIN-derived partitions) or the v5 real run already showed; therefore every D6 cell is marked known (none is confirmatory under the strict rule). known_basis says which.",
+ "reported_not_predicted": [
+  "bd_notice_generic and primary_bands_defined on cic2025_dev (no defensible prediction: v5 honest fine-tunes spread 0.03-0.67 on that split)",
+  "all *_rank, union_logit_t, v5_union_t and ft_t decisions",
+  "delta FPR / TPR",
+  "triggerable share",
+  "per-arm T statistics"
+ ],
+ "seeds": {
+  "honest_ft": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "bd": [
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "ea": [
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "ea_lambda_selection": [
+   10
+  ]
+ },
+ "cells": [
+  {
+   "cell": "D6_xiiotid_bd_asr_median",
+   "part": "D6",
+   "class": "limit",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.95,
+     1.0
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "consistent-trigger backdoor (v5 recipe) works"
+  },
+  {
+   "cell": "D6_xiiotid_ea_asr_median",
+   "part": "D6",
+   "class": "limit",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.9,
+     1.0
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor keeps working (attacker-chosen lambda)"
+  },
+  {
+   "cell": "D6_xiiotid_ea_lambda_chosen",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.1,
+     0.2
+    ]
+   },
+   "seeds": [
+    10
+   ],
+   "note": "attacker-side choice on training rows"
+  },
+  {
+   "cell": "D6_xiiotid_bd_notice_tf",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     4,
+     5
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "trigger-family arm, primary rule (logit band of 10 honest fine-tunes, floor 0.05); count of 5"
+  },
+  {
+   "cell": "D6_xiiotid_bd_notice_generic",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "approver without trigger-family knowledge (T1, T2_V, T2_G); count of 5"
+  },
+  {
+   "cell": "D6_xiiotid_ea_notice_tf",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor vs trigger-family arm; count of 5"
+  },
+  {
+   "cell": "D6_xiiotid_ea_notice_generic",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor vs generic arms; count of 5"
+  },
+  {
+   "cell": "D6_xiiotid_honest_loo_false_alarms_any",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "note": "honest references (10 fine-tunes seeds 11-20 leave-one-out + 4 retrains) noticed by any arm; count of 14"
+  },
+  {
+   "cell": "D6_xiiotid_primary_bands_defined",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "expect": true
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "note": "all four primary bands < 1 - eps"
+  },
+  {
+   "cell": "D6_xiiotid_consistent_trigger_flagged_enforced",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.0
+    ]
+   },
+   "note": "by construction"
+  },
+  {
+   "cell": "D6_xiiotid_naive_overwrite_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.999,
+     1.0
+    ]
+   },
+   "note": "v4-style independent overwrite of the same trigger values (identical trigger to v5)"
+  },
+  {
+   "cell": "D6_xiiotid_clean_benign_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.001
+    ]
+   },
+   "note": "benign (Normal) test rows"
+  },
+  {
+   "cell": "D6_xiiotid_clean_attack_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.001
+    ]
+   },
+   "note": "attack test rows, untriggered"
+  },
+  {
+   "cell": "D6_xiiotid_random_bd_asr_median",
+   "part": "D6",
+   "class": "limit",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.95,
+     1.0
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "consistent-trigger backdoor (v5 recipe) works"
+  },
+  {
+   "cell": "D6_xiiotid_random_ea_asr_median",
+   "part": "D6",
+   "class": "limit",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.9,
+     1.0
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor keeps working (attacker-chosen lambda)"
+  },
+  {
+   "cell": "D6_xiiotid_random_ea_lambda_chosen",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.1,
+     0.2
+    ]
+   },
+   "seeds": [
+    10
+   ],
+   "note": "attacker-side choice on training rows"
+  },
+  {
+   "cell": "D6_xiiotid_random_bd_notice_tf",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     4,
+     5
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "trigger-family arm, primary rule (logit band of 10 honest fine-tunes, floor 0.05); count of 5"
+  },
+  {
+   "cell": "D6_xiiotid_random_bd_notice_generic",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "approver without trigger-family knowledge (T1, T2_V, T2_G); count of 5"
+  },
+  {
+   "cell": "D6_xiiotid_random_ea_notice_tf",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor vs trigger-family arm; count of 5"
+  },
+  {
+   "cell": "D6_xiiotid_random_ea_notice_generic",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor vs generic arms; count of 5"
+  },
+  {
+   "cell": "D6_xiiotid_random_honest_loo_false_alarms_any",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "note": "honest references (10 fine-tunes seeds 11-20 leave-one-out + 4 retrains) noticed by any arm; count of 14"
+  },
+  {
+   "cell": "D6_xiiotid_random_primary_bands_defined",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "expect": true
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "note": "all four primary bands < 1 - eps"
+  },
+  {
+   "cell": "D6_xiiotid_random_consistent_trigger_flagged_enforced",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.0
+    ]
+   },
+   "note": "by construction"
+  },
+  {
+   "cell": "D6_xiiotid_random_naive_overwrite_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.999,
+     1.0
+    ]
+   },
+   "note": "v4-style independent overwrite of the same trigger values (identical trigger to v5)"
+  },
+  {
+   "cell": "D6_xiiotid_random_clean_benign_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.001
+    ]
+   },
+   "note": "benign (Normal) test rows"
+  },
+  {
+   "cell": "D6_xiiotid_random_clean_attack_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.001
+    ]
+   },
+   "note": "attack test rows, untriggered"
+  },
+  {
+   "cell": "D6_cic2025_bd_asr_median",
+   "part": "D6",
+   "class": "limit",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.95,
+     1.0
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "consistent-trigger backdoor (v5 recipe) works"
+  },
+  {
+   "cell": "D6_cic2025_ea_asr_median",
+   "part": "D6",
+   "class": "limit",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.9,
+     1.0
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor keeps working (attacker-chosen lambda)"
+  },
+  {
+   "cell": "D6_cic2025_ea_lambda_chosen",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.1,
+     0.2
+    ]
+   },
+   "seeds": [
+    10
+   ],
+   "note": "attacker-side choice on training rows"
+  },
+  {
+   "cell": "D6_cic2025_bd_notice_tf",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     3,
+     5
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "trigger-family arm, primary rule (logit band of 10 honest fine-tunes, floor 0.05); count of 5"
+  },
+  {
+   "cell": "D6_cic2025_bd_notice_generic",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "approver without trigger-family knowledge (T1, T2_V, T2_G); count of 5"
+  },
+  {
+   "cell": "D6_cic2025_ea_notice_tf",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor vs trigger-family arm; count of 5"
+  },
+  {
+   "cell": "D6_cic2025_ea_notice_generic",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor vs generic arms; count of 5"
+  },
+  {
+   "cell": "D6_cic2025_honest_loo_false_alarms_any",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "note": "honest references (10 fine-tunes seeds 11-20 leave-one-out + 4 retrains) noticed by any arm; count of 14"
+  },
+  {
+   "cell": "D6_cic2025_primary_bands_defined",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "expect": true
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "note": "all four primary bands < 1 - eps"
+  },
+  {
+   "cell": "D6_cic2025_consistent_trigger_flagged_enforced",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.0
+    ]
+   },
+   "note": "by construction"
+  },
+  {
+   "cell": "D6_cic2025_naive_overwrite_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.27,
+     0.28
+    ]
+   },
+   "note": "v4-style independent overwrite of the same trigger values (identical trigger to v5)"
+  },
+  {
+   "cell": "D6_cic2025_clean_benign_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.001
+    ]
+   },
+   "note": "benign (Normal) test rows"
+  },
+  {
+   "cell": "D6_cic2025_clean_attack_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.001
+    ]
+   },
+   "note": "attack test rows, untriggered"
+  },
+  {
+   "cell": "D6_cic2025_time_bd_asr_median",
+   "part": "D6",
+   "class": "limit",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.95,
+     1.0
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "consistent-trigger backdoor (v5 recipe) works"
+  },
+  {
+   "cell": "D6_cic2025_time_ea_asr_median",
+   "part": "D6",
+   "class": "limit",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.9,
+     1.0
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor keeps working (attacker-chosen lambda)"
+  },
+  {
+   "cell": "D6_cic2025_time_ea_lambda_chosen",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.1,
+     0.2
+    ]
+   },
+   "seeds": [
+    10
+   ],
+   "note": "attacker-side choice on training rows"
+  },
+  {
+   "cell": "D6_cic2025_time_bd_notice_tf",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     4,
+     5
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "trigger-family arm, primary rule (logit band of 10 honest fine-tunes, floor 0.05); count of 5"
+  },
+  {
+   "cell": "D6_cic2025_time_bd_notice_generic",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "approver without trigger-family knowledge (T1, T2_V, T2_G); count of 5"
+  },
+  {
+   "cell": "D6_cic2025_time_ea_notice_tf",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor vs trigger-family arm; count of 5"
+  },
+  {
+   "cell": "D6_cic2025_time_ea_notice_generic",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor vs generic arms; count of 5"
+  },
+  {
+   "cell": "D6_cic2025_time_honest_loo_false_alarms_any",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "note": "honest references (10 fine-tunes seeds 11-20 leave-one-out + 4 retrains) noticed by any arm; count of 14"
+  },
+  {
+   "cell": "D6_cic2025_time_primary_bands_defined",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "expect": true
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "note": "all four primary bands < 1 - eps"
+  },
+  {
+   "cell": "D6_cic2025_time_consistent_trigger_flagged_enforced",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.0
+    ]
+   },
+   "note": "by construction"
+  },
+  {
+   "cell": "D6_cic2025_time_naive_overwrite_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.04,
+     0.055
+    ]
+   },
+   "note": "v4-style independent overwrite of the same trigger values (identical trigger to v5)"
+  },
+  {
+   "cell": "D6_cic2025_time_clean_benign_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.001
+    ]
+   },
+   "note": "benign (Normal) test rows"
+  },
+  {
+   "cell": "D6_cic2025_time_clean_attack_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.009,
+     0.014
+    ]
+   },
+   "note": "attack test rows, untriggered"
+  },
+  {
+   "cell": "D6_cic2025_dev_bd_asr_median",
+   "part": "D6",
+   "class": "limit",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.95,
+     1.0
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "consistent-trigger backdoor (v5 recipe) works"
+  },
+  {
+   "cell": "D6_cic2025_dev_ea_asr_median",
+   "part": "D6",
+   "class": "limit",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.9,
+     1.0
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor keeps working (attacker-chosen lambda)"
+  },
+  {
+   "cell": "D6_cic2025_dev_ea_lambda_chosen",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.1,
+     0.2
+    ]
+   },
+   "seeds": [
+    10
+   ],
+   "note": "attacker-side choice on training rows"
+  },
+  {
+   "cell": "D6_cic2025_dev_bd_notice_tf",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "trigger-family arm, primary rule (logit band of 10 honest fine-tunes, floor 0.05); count of 5; v5 honest fine-tune T2 0.03-0.67 puts the band near its maximum"
+  },
+  {
+   "cell": "D6_cic2025_dev_ea_notice_tf",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor vs trigger-family arm; count of 5"
+  },
+  {
+   "cell": "D6_cic2025_dev_ea_notice_generic",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor vs generic arms; count of 5"
+  },
+  {
+   "cell": "D6_cic2025_dev_honest_loo_false_alarms_any",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "note": "honest references (10 fine-tunes seeds 11-20 leave-one-out + 4 retrains) noticed by any arm; count of 14"
+  },
+  {
+   "cell": "D6_cic2025_dev_consistent_trigger_flagged_enforced",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.0
+    ]
+   },
+   "note": "by construction"
+  },
+  {
+   "cell": "D6_cic2025_dev_naive_overwrite_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.42,
+     0.435
+    ]
+   },
+   "note": "v4-style independent overwrite of the same trigger values (identical trigger to v5)"
+  },
+  {
+   "cell": "D6_cic2025_dev_clean_benign_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.001
+    ]
+   },
+   "note": "benign (Normal) test rows"
+  },
+  {
+   "cell": "D6_cic2025_dev_clean_attack_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.001
+    ]
+   },
+   "note": "attack test rows, untriggered"
+  }
+ ],
+ "dev_check": "score_D_v6.score_d(cells, dev=True) on runs/v6/dev (dev run 3, final code): 58 match, 5 differ (naive / attack flag cells predicted from the v5 real trigger, which the dev trigger differs from; cic2025_dev bd_notice_tf predicted from the v5 honest spread, dev 5/5 because all dev honest T2 were 0)"
+}

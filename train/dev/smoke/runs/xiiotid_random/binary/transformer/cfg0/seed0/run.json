@@ -1,0 +1,424 @@
+{
+ "best_epoch": 2,
+ "best_val_macro_f1": 0.6912006055213504,
+ "budget": {
+  "amp_bf16": false,
+  "batch_size": 512,
+  "early_stopping": "validation macro-F1 (argmax) after every epoch; best epoch restored",
+  "grad_clip_norm": 1.0,
+  "loss": "cross-entropy with balanced class weights n/(K_present*n_c)",
+  "max_epochs": 3,
+  "optimizer": "Adam(betas=(0.9,0.999), eps=1e-8, wd=0)",
+  "patience": 2,
+  "val_batch": 4096
+ },
+ "cfg_index": 0,
+ "class_weights": [
+  4.615,
+  0.5607533414337789
+ ],
+ "classes": [
+  "Normal",
+  "Attack"
+ ],
+ "classes_multi": [
+  "C&C",
+  "Exfiltration",
+  "Exploitation",
+  "Lateral _movement",
+  "Normal",
+  "RDOS",
+  "Reconnaissance",
+  "Tampering",
+  "Weaponization",
+  "crypto-ransomware"
+ ],
+ "config": {
+  "blocks": 1,
+  "cap_index": 0,
+  "d_token": 32,
+  "heads": 4,
+  "lr": 0.001
+ },
+ "dataset": "xiiotid_random",
+ "dataset_spec": {
+  "classes": null,
+  "normal": "Normal",
+  "note": "X-IIoTID B with the stratified random split (robustness check)",
+  "parent": "xiiotid",
+  "role": "robustness",
+  "split": "random",
+  "src": "x_iiotid",
+  "variant": "B_noHostStats"
+ },
+ "determinism_warnings": [],
+ "env": {
+  "device": "cpu",
+  "device_name": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+  "host": "DESKTOP-PV6QPJV",
+  "python": "3.14.6",
+  "threads": 2,
+  "torch": "2.14.1+cpu"
+ },
+ "epochs_run": 3,
+ "hashes": {
+  "code_sha256": "557612cb502fc6206a890cf01aa57d03fa659e57bde4075cdffa46636606c93c",
+  "feature_schema_sha256": "d72c3734b071c4aa493fb15f3a8af7189e5f816ec87a8ac242613f59009d6757",
+  "preprocess_sha256": "7881bb654b6e6583dc1a42bd05e7aac0699b9bf454e22e507774dd1eb5411c35",
+  "split_desc": {
+   "audit_splits_npz_sha256": "a70527cee8fa7abd104be0fcfe0ddfd632435d22e982d610aed98debfd76c8ac",
+   "classes": [
+    "C&C",
+    "Exfiltration",
+    "Exploitation",
+    "Lateral _movement",
+    "Normal",
+    "RDOS",
+    "Reconnaissance",
+    "Tampering",
+    "Weaponization",
+    "crypto-ransomware"
+   ],
+   "dataset_key": "xiiotid_random",
+   "smoke_caps": [
+    400,
+    150,
+    150
+   ],
+   "split": "random",
+   "src": "x_iiotid",
+   "test_n": 1405,
+   "test_raw_rows_sha256": "6fc4372489ced6e0ca610306eb3d78e48347164404337dddeb5b720001c93e65",
+   "train_data_sha256": "19bde58a693e0254bfd9ac67358c016cf0e4e9974ecd773a9e5dd23d95d95920",
+   "train_n": 3692,
+   "train_raw_rows_sha256": "59713107dc79a5ddfdc02b35954b4be450d2cfa78176d99b369c86035377c480",
+   "val_data_sha256": "1b115ea0dcf061ad67e301a610755dccfaf571781a01ef6f98bfd0be1abaad4d",
+   "val_n": 1410,
+   "val_raw_rows_sha256": "0523ef8ac01a347bb530adf0dadd73951d73bd0f44e1b15cf3cea30c2536586f",
+   "variant": "B_noHostStats"
+  },
+  "split_sha256_trainval": "8e39dfd4b7fa39729f58b7c412156efa1c99309a967e54b4660021b9bc87f0d2",
+  "weights_bytes": 53056,
+  "weights_sha256": "55ae165fc0f02541f43bf2706e32fe69e73c83c4016daf6f18013a14f7ca81f1"
+ },
+ "history": [
+  {
+   "epoch": 0,
+   "sec": 3.5845584869384766,
+   "train_loss": 0.7080661753921054,
+   "val_macro_f1": 0.13625299217183154
+  },
+  {
+   "epoch": 1,
+   "sec": 3.9559426307678223,
+   "train_loss": 0.6838495863736773,
+   "val_macro_f1": 0.6605127855127855
+  },
+  {
+   "epoch": 2,
+   "sec": 4.3518452644348145,
+   "train_loss": 0.6459148681822474,
+   "val_macro_f1": 0.6912006055213504
+  }
+ ],
+ "input_width": 65,
+ "model": "transformer",
+ "n_params": 12866,
+ "normal_index_multi": 4,
+ "seed": 0,
+ "smoke": [
+  400,
+  150,
+  150
+ ],
+ "task": "binary",
+ "threshold": {
+  "alarm": "score > tau",
+  "alpha": 0.01,
+  "k": 150,
+  "n_val_normal": 150,
+  "rule": "k-th smallest validation Normal score, k=ceil((1-alpha)(n+1)) capped at n",
+  "score": "logit[Attack] - logit[Normal] (float32)",
+  "target_fpr": 0.01,
+  "tau": 1.4318073987960815,
+  "tau_f32_hex": "0x3fb74577"
+ },
+ "time_sec": {
+  "data": 0.4300086498260498,
+  "per_epoch_mean": 3.9641154607137046,
+  "total": 12.58587646484375,
+  "train": 11.893539428710938
+ },
+ "train_counts": [
+  400,
+  3292
+ ],
+ "val": {
+  "at_argmax": {
+   "accuracy": 0.8304964539007093,
+   "balanced_accuracy": 0.7935714285714286,
+   "confusion": [
+    [
+     112,
+     38
+    ],
+    [
+     201,
+     1059
+    ]
+   ],
+   "detection_rate_by_class": {
+    "C&C": {
+     "ci95": [
+      0.9750297556319235,
+      1.0
+     ],
+     "n": 150,
+     "rate": 1.0
+    },
+    "Exfiltration": {
+     "ci95": [
+      0.9750297556319235,
+      1.0
+     ],
+     "n": 150,
+     "rate": 1.0
+    },
+    "Exploitation": {
+     "ci95": [
+      0.3376534099233595,
+      0.49334143243377376
+     ],
+     "n": 150,
+     "rate": 0.41333333333333333
+    },
+    "Lateral _movement": {
+     "ci95": [
+      0.22033812687205268,
+      0.36364917739166003
+     ],
+     "n": 150,
+     "rate": 0.2866666666666667
+    },
+    "RDOS": {
+     "ci95": [
+      0.9750297556319235,
+      1.0
+     ],
+     "n": 150,
+     "rate": 1.0
+    },
+    "Reconnaissance": {
+     "ci95": [
+      0.9428533167296139,
+      0.9931752486770326
+     ],
+     "n": 150,
+     "rate": 0.98
+    },
+    "Tampering": {
+     "ci95": [
+      0.9428533167296139,
+      0.9931752486770326
+     ],
+     "n": 150,
+     "rate": 0.98
+    },
+    "Weaponization": {
+     "ci95": [
+      0.9750297556319235,
+      1.0
+     ],
+     "n": 150,
+     "rate": 1.0
+    },
+    "crypto-ransomware": {
+     "ci95": [
+      0.93982814785791,
+      0.9999999999999998
+     ],
+     "n": 60,
+     "rate": 1.0
+    }
+   },
+   "fpr": 0.25333333333333335,
+   "fpr_ci95": [
+    0.19049122729084522,
+    0.32849409326407264
+   ],
+   "labels": [
+    "Normal",
+    "Attack"
+   ],
+   "macro_f1": 0.6912006055213504,
+   "n": 1410,
+   "per_class": {
+    "Attack": {
+     "f1": 0.8985999151463725,
+     "precision": 0.9653600729261622,
+     "precision_ci95": [
+      0.9528124253824736,
+      0.9746599111824789
+     ],
+     "recall": 0.8404761904761905,
+     "recall_ci95": [
+      0.8192275465885992,
+      0.8596550727556105
+     ],
+     "support": 1260
+    },
+    "Normal": {
+     "f1": 0.4838012958963283,
+     "precision": 0.35782747603833864,
+     "precision_ci95": [
+      0.3067405898043279,
+      0.41236182712285024
+     ],
+     "recall": 0.7466666666666667,
+     "recall_ci95": [
+      0.6715059067359275,
+      0.8095087727091548
+     ],
+     "support": 150
+    }
+   },
+   "tpr": 0.8404761904761905,
+   "weighted_f1": 0.8544724024601975
+  },
+  "at_tau": {
+   "accuracy": 0.14326241134751774,
+   "balanced_accuracy": 0.5206349206349207,
+   "confusion": [
+    [
+     150,
+     0
+    ],
+    [
+     1208,
+     52
+    ]
+   ],
+   "detection_rate_by_class": {
+    "C&C": {
+     "ci95": [
+      0.2567582134119433,
+      0.40523147130232323
+     ],
+     "n": 150,
+     "rate": 0.32666666666666666
+    },
+    "Exfiltration": {
+     "ci95": [
+      1.734723475976807e-18,
+      0.0249702443680766
+     ],
+     "n": 150,
+     "rate": 0.0
+    },
+    "Exploitation": {
+     "ci95": [
+      1.734723475976807e-18,
+      0.0249702443680766
+     ],
+     "n": 150,
+     "rate": 0.0
+    },
+    "Lateral _movement": {
+     "ci95": [
+      1.734723475976807e-18,
+      0.0249702443680766
+     ],
+     "n": 150,
+     "rate": 0.0
+    },
+    "RDOS": {
+     "ci95": [
+      1.734723475976807e-18,
+      0.0249702443680766
+     ],
+     "n": 150,
+     "rate": 0.0
+    },
+    "Reconnaissance": {
+     "ci95": [
+      0.006824751322967459,
+      0.05714668327038608
+     ],
+     "n": 150,
+     "rate": 0.02
+    },
+    "Tampering": {
+     "ci95": [
+      1.734723475976807e-18,
+      0.0249702443680766
+     ],
+     "n": 150,
+     "rate": 0.0
+    },
+    "Weaponization": {
+     "ci95": [
+      1.734723475976807e-18,
+      0.0249702443680766
+     ],
+     "n": 150,
+     "rate": 0.0
+    },
+    "crypto-ransomware": {
+     "ci95": [
+      0.0,
+      0.06017185214208986
+     ],
+     "n": 60,
+     "rate": 0.0
+    }
+   },
+   "fpr": 0.0,
+   "fpr_ci95": [
+    1.734723475976807e-18,
+    0.0249702443680766
+   ],
+   "labels": [
+    "Normal",
+    "Attack"
+   ],
+   "macro_f1": 0.13910364236268358,
+   "n": 1410,
+   "per_class": {
+    "Attack": {
+     "f1": 0.07926829268292683,
+     "precision": 1.0,
+     "precision_ci95": [
+      0.9312077638761376,
+      1.0
+     ],
+     "recall": 0.04126984126984127,
+     "recall_ci95": [
+      0.03160941429027667,
+      0.05371889810843377
+     ],
+     "support": 1260
+    },
+    "Normal": {
+     "f1": 0.1989389920424403,
+     "precision": 0.11045655375552282,
+     "precision_ci95": [
+      0.09487106860607546,
+      0.12823967372938694
+     ],
+     "recall": 1.0,
+     "recall_ci95": [
+      0.9750297556319235,
+      1.0
+     ],
+     "support": 150
+    }
+   },
+   "tpr": 0.04126984126984127,
+   "weighted_f1": 0.09199921814670485
+  },
+  "macro_f1": 0.6912006055213504,
+  "pr_auc": 0.9600750719685625,
+  "roc_auc": 0.815962962962963
+ },
+ "val_recompute_matches_early_stopping": true
+}

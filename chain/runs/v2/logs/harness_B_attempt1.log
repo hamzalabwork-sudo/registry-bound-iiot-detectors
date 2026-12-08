@@ -1,0 +1,61 @@
+--- backend ledger
+  [OK  ] B1    L2  ledger degraded    xiiotid  -> no_effect OK 
+  [OK  ] B2    L2  ledger degraded    xiiotid  -> no_effect OK 
+  [OK  ] B3    L2  ledger degraded    xiiotid  -> keep+alert SUSPECT 
+  [OK  ] B3    L2  ledger fail_closed xiiotid  -> keep+alert SUSPECT 
+  [OK  ] B4    L2  ledger *           xiiotid  -> rejected None 
+  [OK  ] B5    L2  ledger *           xiiotid  -> rejected None 
+  [OK  ] B6    L2  ledger *           xiiotid  -> rejected None 
+  [OK  ] B7    L2  ledger degraded    xiiotid  -> keep+alert REGISTRY_UNREACHABLE 
+  [OK  ] B7    L2  ledger fail_closed xiiotid  -> refuse REGISTRY_UNREACHABLE 
+  [DIFF] B7r   L2  ledger fail_closed xiiotid  -> resume OK ttd=243ms
+  [OK  ] B8    L2  ledger degraded    xiiotid  -> no_effect OK 
+  [OK  ] B9a   L2  ledger degraded    xiiotid  -> keep+alert STALE 
+  [OK  ] B9b   L2  ledger degraded    xiiotid  -> keep+alert STALE 
+  [OK  ] B9c   L2  ledger degraded    xiiotid  -> accepted OK 
+  [DIFF] B9d   L2  ledger degraded    xiiotid  -> accepted None 
+  [DIFF] B9d   L2  ledger fail_closed xiiotid  -> accepted None 
+  [OK  ] B10   L2  ledger degraded    xiiotid  -> accepted OK 
+  [OK  ] B11   L2  ledger degraded    xiiotid  -> detected REVOKED 
+  [OK  ] B12   L2  ledger degraded    xiiotid  -> keep+alert EXPIRED 
+  [OK  ] B12r  L2  ledger degraded    xiiotid  -> resume OK 
+  [OK  ] B12   L2  ledger fail_closed xiiotid  -> refuse EXPIRED 
+  [OK  ] B13   L2  ledger degraded    xiiotid  -> switch_no_gap SWITCHED ttd=1090ms
+  [OK  ] B13   L3  ledger degraded    xiiotid  -> switch_no_gap SWITCHED ttd=2963ms
+  [OK  ] B15   L2  ledger degraded    xiiotid  -> rejected MISMATCH 
+  [OK  ] B16   L2  ledger degraded    xiiotid  -> rejected None 
+  [OK  ] B17   L2  ledger degraded    xiiotid  -> accepted OK 
+--- backend tuf
+  [OK  ] B1    L2  tuf    degraded    xiiotid  -> keep+alert METADATA_REJECTED 
+  [OK  ] B3    L2  tuf    degraded    xiiotid  -> keep+alert METADATA_REJECTED 
+  [OK  ] B3    L2  tuf    fail_closed xiiotid  -> refuse METADATA_REJECTED 
+  [OK  ] B5    L2  tuf    degraded    xiiotid  -> keep+alert METADATA_REJECTED 
+  [OK  ] B6    L2  tuf    *           xiiotid  -> rejected None 
+  [OK  ] B7    L2  tuf    degraded    xiiotid  -> keep+alert REGISTRY_UNREACHABLE 
+  [OK  ] B7    L2  tuf    fail_closed xiiotid  -> refuse REGISTRY_UNREACHABLE 
+  [DIFF] B7r   L2  tuf    fail_closed xiiotid  -> resume OK ttd=4ms
+  [OK  ] B11   L2  tuf    degraded    xiiotid  -> accepted OK 
+  [OK  ] B11b  L2  tuf    degraded    xiiotid  -> detected REVOKED 
+  [OK  ] B11c  L2  tuf    degraded    xiiotid  -> keep+alert METADATA_REJECTED 
+  [OK  ] B12   L2  tuf    degraded    xiiotid  -> keep+alert EXPIRED 
+  [OK  ] B12r  L2  tuf    degraded    xiiotid  -> resume OK 
+  [OK  ] B12   L2  tuf    fail_closed xiiotid  -> refuse EXPIRED 
+  [OK  ] B13   L2  tuf    degraded    xiiotid  -> switch_no_gap SWITCHED ttd=1099ms
+  [OK  ] B15   L2  tuf    degraded    xiiotid  -> rejected METADATA_REJECTED 
+  [OK  ] B16   L2  tuf    degraded    xiiotid  -> keep+alert METADATA_REJECTED 
+  [OK  ] B17   L2  tuf    degraded    xiiotid  -> accepted OK 
+--- backend log
+  [OK  ] B1    L2  log    degraded    xiiotid  -> accepted NOT_ACTIVE 
+  [OK  ] B2    L2  log    degraded    xiiotid  -> accepted REVOKED 
+  [OK  ] B3    L2  log    degraded    xiiotid  -> accepted REVOKED 
+  [OK  ] B5    L2  log    degraded    xiiotid  -> keep+alert LOG_INVALID 
+  [OK  ] B7    L2  log    degraded    xiiotid  -> keep+alert REGISTRY_UNREACHABLE 
+  [OK  ] B7    L2  log    fail_closed xiiotid  -> refuse REGISTRY_UNREACHABLE 
+  [DIFF] B7r   L2  log    fail_closed xiiotid  -> resume OK ttd=245ms
+  [OK  ] B11   L2  log    degraded    xiiotid  -> accepted OK 
+  [OK  ] B11m  L2  log    degraded    xiiotid  -> keep+alert STALE 
+  [OK  ] B12   L2  log    degraded    xiiotid  -> keep+alert EXPIRED 
+  [OK  ] B12r  L2  log    degraded    xiiotid  -> rejected EXPIRED 
+  [OK  ] B15   L2  log    degraded    xiiotid  -> accepted OK 
+  [OK  ] B16   L2  log    degraded    xiiotid  -> keep+alert LOG_INVALID 
+-> harness_B.json: {'rows': 57, 'match': 52, 'differ': 5, 'unspecified': 0, 'errors': 0}

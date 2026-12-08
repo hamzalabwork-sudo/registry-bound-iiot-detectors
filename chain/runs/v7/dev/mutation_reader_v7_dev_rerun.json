@@ -1,0 +1,186 @@
+{
+ "what": "mutation testing of the v7 ledger reader over lightclient_v7.py, the v6 code it reaches and the v4 parsing primitives (round-6 R2 M2 (d))",
+ "label": "dev-rerun-gaps",
+ "phase": "development (pre-freeze)",
+ "utc": "2026-12-04T14:29:24Z",
+ "files_sha256": {
+  "lightclient_v7.py": "a6b846127aea9cda6fa2585836a6c82ce202fa0a7675202f3780d581d7b2f13e",
+  "lightclient_v6.py": "50e0745f3714c49551d478f9548c8b8a8f6a226a461017829906c99fc5a3803c",
+  "lightclient_v4.py": "db5122f9ab0409ea4e460cee6ba64c40ca7a910d5dd64679634224d2d2747739"
+ },
+ "suite": {
+  "tests/test_reader_guards_v7.py": "428fdf4507a7df01fb1fb02830086a645828ec6604160134c15e68459a2cf890",
+  "tests/test_regression_v7.py": "0749724c82fd85cd27839032617202d63ae617ecdf2d21d897892bd81a37fc21",
+  "tests/test_lyingnode_v7.py": "d3a14b853ebb5eff26f433c4c7887c7fa349913efd6d1e284cdc634ac727e082",
+  "tests/test_lightclient_v6.py": "113c3e3b1e143ece3e573fcd6d7ae91f9ed0c1b867128592f954f50932d60a17"
+ },
+ "deselected": [
+  "tests/test_regression_v7.py::test_a1_selfcheck_fails_closed_on_nan_parameter[v6-bit62]",
+  "tests/test_regression_v7.py::test_a1_selfcheck_fails_closed_on_nan_parameter[v6-bits62_44_35]",
+  "tests/test_regression_v7.py::test_a1_serving_guard_refuses_nonfinite[v6]",
+  "tests/test_regression_v7.py::test_a2_planted_root_in_state_dir_not_trusted[v6]",
+  "tests/test_regression_v7.py::test_a3_superseded_release_not_reaccepted[v6]",
+  "tests/test_regression_v7.py::test_a4_older_genuine_reanchor_replay_refused[v6]",
+  "tests/test_regression_v7.py::test_a10_old_anchor_refused_until_fresh_reanchor[v6]",
+  "tests/test_regression_v7.py::test_a9_tuf_cold_gateway_accepts_k_signed_revocation[v6]",
+  "tests/test_regression_v7.py::test_a9_ledger_old_epoch_revocation_push_refused_after_rotation[v6]"
+ ],
+ "python": "3.14.6",
+ "workers": 4,
+ "timeout_s": 600,
+ "baseline": {
+  "status": "survived",
+  "rc": 0,
+  "killed_by": null,
+  "seconds": 85.3,
+  "summary": "..................................................................... [ 90%]\n........                                                                 [100%]\n80 passed, 9 deselected in 83.97s (0:01:23)"
+ },
+ "baseline_end": {
+  "status": "survived",
+  "rc": 0,
+  "killed_by": null,
+  "seconds": 82.1,
+  "summary": "..................................................................... [ 90%]\n........                                                                 [100%]\n80 passed, 9 deselected in 80.84s (0:01:20)"
+ },
+ "runtime_s": 283.8,
+ "n_mutants": 7,
+ "killed": 7,
+ "survived": 0,
+ "equivalent_survivors": 0,
+ "score_all": 1.0,
+ "score_excl_equivalent": 1.0,
+ "by_file": {
+  "lightclient_v7.py": {
+   "n": 4,
+   "killed": 4,
+   "survived": 0,
+   "equivalent": 0
+  },
+  "lightclient_v4.py": {
+   "n": 1,
+   "killed": 1,
+   "survived": 0,
+   "equivalent": 0
+  },
+  "lightclient_v6.py": {
+   "n": 2,
+   "killed": 2,
+   "survived": 0,
+   "equivalent": 0
+  }
+ },
+ "survivors": [],
+ "equivalent_declared": {
+  "G32": "(v6 study) _quorum's word check is only reachable with words from _auth_at, which already enforced count and parity",
+  "G37": "(v6 study) a record signed in an epoch > E is then refused by _set(ep) in _quorum with the same SIGNATURE_INVALID",
+  "G41": "(v6 study) counter 0 of a closed epoch: ds[-1] is the closed chain's last digest, never the forged one -> refused by the digest-chain rule with the same SIGNATURE_INVALID",
+  "G84": "v7 A9 lets only revocations of the CURRENT epoch E reach the v6 push path; _epoch_rule(ep == E) does nothing (its ep > E and ep < E branches are unreachable from the push channel)",
+  "V09": "after the restore, self.last (if any) refers to the restored checkpoint block; sync() then returns that same header object instead of re-fetching the identical header",
+  "V58": "the superseded set is only tested for MEMBERSHIP of the fingerprint; the stored version value is never read",
+  "P06": "self.hash is only assigned after h == the served hash was checked",
+  "P10": "a recovery id 2 / 3 makes eth_keys raise in the seal recovery, which is reported as the same SEAL_INVALID",
+  "P28": "a node with another arity is decoded from the same hash again in the next loop iteration and ends in 'proof too deep' (the same PROOF_INVALID); besides, hash-referenced nodes are genuine trie nodes",
+  "P30": "a value in a branch's 17th slot at the END of the path needs a key that is a prefix of another key; all keys are 32-byte keccak hashes (64 nibbles), so the branch is unreachable",
+  "P37": "every bytes mapping key the reader uses (manifest hash, gateway id, track) is exactly 32 bytes, so rjust and ljust are the identity"
+ },
+ "mutants": [
+  {
+   "id": "V61",
+   "file": "lightclient_v7.py",
+   "rule": "A3 observation persisted (important)",
+   "line": 199,
+   "original": "        if changed:\n            self._persist()",
+   "mutant": "        if changed:\n            pass",
+   "operator": "replace 'self._persist()' -> 'pass'",
+   "status": "killed",
+   "rc": 1,
+   "killed_by": "tests/test_reader_guards_v7.py::test_v7_a3_observation_persisted_at_once_with_rate_limited_state",
+   "seconds": 29.8,
+   "summary": "ards_v7.py::test_v7_a3_observation_persisted_at_once_with_rate_limited_state\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 36 passed, 9 deselected in 28.58s"
+  },
+  {
+   "id": "V63",
+   "file": "lightclient_v7.py",
+   "rule": "A3 tracked active record restored",
+   "line": 65,
+   "original": "            self.track_active = dict(d.get(\"track_active\", {}))",
+   "mutant": "            self.track_active = {}",
+   "operator": "replace 'dict(d.get(\"track_active\", {}))' -> '{}'",
+   "status": "killed",
+   "rc": 1,
+   "killed_by": "tests/test_reader_guards_v7.py::test_v7_a3_tracked_active_record_survives_restart",
+   "seconds": 30.5,
+   "summary": "/test_reader_guards_v7.py::test_v7_a3_tracked_active_record_survives_restart\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 37 passed, 9 deselected in 29.15s"
+  },
+  {
+   "id": "V65",
+   "file": "lightclient_v7.py",
+   "rule": "A3 tracked active record persisted",
+   "line": 83,
+   "original": "                         \"track_active\": getattr(self, \"track_active\", {})}, important=important)",
+   "mutant": "                         \"track_active\": {}}, important=important)",
+   "operator": "replace 'getattr(self, \"track_active\", {})' -> '{}'",
+   "status": "killed",
+   "rc": 1,
+   "killed_by": "tests/test_reader_guards_v7.py::test_v7_a3_tracked_active_record_survives_restart",
+   "seconds": 30.4,
+   "summary": "/test_reader_guards_v7.py::test_v7_a3_tracked_active_record_survives_restart\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 37 passed, 9 deselected in 29.08s"
+  },
+  {
+   "id": "V76",
+   "file": "lightclient_v7.py",
+   "rule": "release id of the queried manifest",
+   "line": 241,
+   "original": "        rid = aid if (rec is not None and rec[\"mh\"] == mh) else v2[s_rof]",
+   "mutant": "        rid = v2[s_rof]",
+   "operator": "replace 'aid if (rec is not None and rec[\"mh\"] == mh) else v2[s_rof]' -> 'v2[s_rof]'",
+   "status": "killed",
+   "rc": 1,
+   "killed_by": "tests/test_reader_guards_v7.py::test_v7_active_record_without_release_of_entry",
+   "seconds": 30.8,
+   "summary": "sts/test_reader_guards_v7.py::test_v7_active_record_without_release_of_entry\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 38 passed, 9 deselected in 29.59s"
+  },
+  {
+   "id": "P35",
+   "file": "lightclient_v4.py",
+   "rule": "invalid signature word -> None (typed)",
+   "line": 325,
+   "original": "        except Exception:  # noqa: BLE001\n            out.append(None)",
+   "mutant": "        except ValueError:  # noqa: BLE001\n            out.append(None)",
+   "operator": "replace 'except Exception:' -> 'except ValueError:'",
+   "status": "killed",
+   "rc": 1,
+   "killed_by": "tests/test_reader_guards_v7.py::test_a2_unrecoverable_signature_words_ignored",
+   "seconds": 27.6,
+   "summary": "ests/test_reader_guards_v7.py::test_a2_unrecoverable_signature_words_ignored\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 39 passed, 9 deselected in 26.32s"
+  },
+  {
+   "id": "P62",
+   "file": "lightclient_v6.py",
+   "rule": "header time future tolerance",
+   "line": 335,
+   "original": "        if h.ts > self.now() + self.future_tol:",
+   "mutant": "        if h.ts > self.now() + self.future_tol + 7200:",
+   "operator": "replace '+ self.future_tol' -> '+ self.future_tol + 7200'",
+   "status": "killed",
+   "rc": 1,
+   "killed_by": "tests/test_lyingnode_v7.py::test_header_future_tolerance",
+   "seconds": 85.2,
+   "summary": "est_lyingnode_v7.py::test_header_future_tolerance - Failed: DID...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 68 passed, 9 deselected in 83.76s (0:01:23)"
+  },
+  {
+   "id": "P63",
+   "file": "lightclient_v6.py",
+   "rule": "checkpoint header unchanged",
+   "line": 430,
+   "original": "        if H.hash != h:",
+   "mutant": "        if False:",
+   "operator": "replace 'H.hash != h' -> 'False'",
+   "status": "killed",
+   "rc": 1,
+   "killed_by": "tests/test_lyingnode_v7.py::test_header_checkpoint_header_replaced",
+   "seconds": 85.9,
+   "summary": "est_lyingnode_v7.py::test_header_checkpoint_header_replaced - F...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 69 passed, 9 deselected in 84.59s (0:01:24)"
+  }
+ ]
+}

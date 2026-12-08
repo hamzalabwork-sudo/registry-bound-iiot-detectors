@@ -1,0 +1,394 @@
+{
+ "schema": "p4-v8-xiiotid-netonly-split/1",
+ "post_hoc": true,
+ "dataset_key": "xiiotid_netonly_v8",
+ "parent_key": "xiiotid",
+ "feature_subset": "network-only (25 features; 8 host-log features removed)",
+ "dropped_features": [
+  "OSSEC_alert",
+  "OSSEC_alert_level",
+  "Login_attempt",
+  "Succesful_login",
+  "File_activity",
+  "Process_activity",
+  "read_write_physical.process",
+  "is_privileged"
+ ],
+ "features": [
+  "Protocol",
+  "Service",
+  "Duration",
+  "Scr_bytes",
+  "Des_bytes",
+  "Conn_state",
+  "missed_bytes",
+  "is_syn_only",
+  "Is_SYN_ACK",
+  "is_pure_ack",
+  "is_with_payload",
+  "FIN or RST",
+  "Scr_pkts",
+  "Scr_ip_bytes",
+  "Des_pkts",
+  "Des_ip_bytes",
+  "anomaly_alert",
+  "total_bytes",
+  "total_packet",
+  "paket_rate",
+  "byte_rate",
+  "Scr_packts_ratio",
+  "Des_pkts_ratio",
+  "Scr_bytes_ratio",
+  "Des_bytes_ratio"
+ ],
+ "rule": ", on RAW rows of the audit variant (posthoc/out/rawmap_x_iiotid__B_noHostStats.npz: every raw row of\nthe variant, including the rows of the 926 removed 33-feature conflict vectors), projected to the 25 network features:\n  1. Period of a raw row: its own position (time, NaN -> +inf, then raw row id) against the FROZEN per-class cuts of\n     the per-class chronological split (r3 / detector_stream_v7 definition; the re-derived test period is asserted\n     equal to posthoc/out/period_xiiotid.npy). train = before the class's validation cut, val = [val cut, test cut),\n     test = from the test cut on.\n  2. Owner of a 25-feature vector = the EARLIEST period in which any of its raw rows occurs (train < val < test).\n     A vector belongs to exactly one split: rows of a vector in a later period than its owner are removed from that\n     split (never moved into training). Uses feature values and periods only - no label.\n  3. Training set: one row per train-owned vector (its first occurrence); vectors whose TRAIN rows carry both binary\n     labels (Normal and attack) are dropped (train labels only). Label = the class of the first occurrence.\n  4. Validation set (early stopping, the run's own per-vector tau): one row per val-owned vector; vectors whose VAL\n     rows carry both binary labels are dropped (validation labels only).\n  5. Test: every raw test-period row of a test-owned vector; NO label-based cleaning (test labels are never used to\n     build the split). Conflicting test vectors are kept at their raw labels (counted for the report only).\nResidual dependences (stated): the per-class cut positions are those of the frozen split, which was built after the\naudit's 33-feature dedup / conflict removal over all rows; and a per-class chronological split by construction places\na row by its own class label (also for test-period rows). The audit itself is not changed.",
+ "cuts": {
+  "C&C": {
+   "val_cut": [
+    1582097728.0,
+    599284
+   ],
+   "test_cut": [
+    1582268689.0,
+    736315
+   ]
+  },
+  "Exfiltration": {
+   "val_cut": [
+    1582762674.0,
+    635550
+   ],
+   "test_cut": [
+    1582775245.0,
+    248658
+   ]
+  },
+  "Exploitation": {
+   "val_cut": [
+    1580106963.0,
+    298502
+   ],
+   "test_cut": [
+    1580167796.0,
+    38105
+   ]
+  },
+  "Lateral _movement": {
+   "val_cut": [
+    1580969370.0,
+    290761
+   ],
+   "test_cut": [
+    1581304351.0,
+    158710
+   ]
+  },
+  "Normal": {
+   "val_cut": [
+    1580693279.0,
+    185448
+   ],
+   "test_cut": [
+    1582099021.0,
+    450378
+   ]
+  },
+  "RDOS": {
+   "val_cut": [
+    1582504309.0,
+    297782
+   ],
+   "test_cut": [
+    1582504434.0,
+    539753
+   ]
+  },
+  "Reconnaissance": {
+   "val_cut": [
+    1578541459.0,
+    221679
+   ],
+   "test_cut": [
+    1578542274.0,
+    817428
+   ]
+  },
+  "Tampering": {
+   "val_cut": [
+    1583387336.0,
+    774175
+   ],
+   "test_cut": [
+    1583468297.0,
+    115314
+   ]
+  },
+  "Weaponization": {
+   "val_cut": [
+    1579041508.0,
+    169848
+   ],
+   "test_cut": [
+    1579493814.0,
+    582136
+   ]
+  },
+  "crypto-ransomware": {
+   "val_cut": [
+    Infinity,
+    492736
+   ],
+   "test_cut": [
+    Infinity,
+    641373
+   ]
+  }
+ },
+ "counts": {
+  "raw_rows_total": 820834,
+  "unique_25_vectors_total": 420237,
+  "unique_33_vectors": 436155,
+  "per_class": {
+   "C&C": {
+    "train_period_raw_rows": 1728,
+    "train_period_vectors": 1339,
+    "val_period_raw_rows": 567,
+    "val_period_vectors": 461,
+    "val_raw_rows_removed_vector_in_earlier_split": 112,
+    "val_vectors_removed_vector_in_earlier_split": 6,
+    "test_period_raw_rows": 568,
+    "test_period_vectors": 465,
+    "test_raw_rows_removed_vector_in_earlier_split": 113,
+    "test_vectors_removed_vector_in_earlier_split": 10,
+    "train_vectors_dropped_binary_conflict": 3,
+    "val_vectors_dropped_binary_conflict": 0,
+    "train_set_rows": 1336,
+    "val_set_rows": 455,
+    "test_raw_rows_kept": 455,
+    "test_vectors_kept": 455
+   },
+   "Exfiltration": {
+    "train_period_raw_rows": 12902,
+    "train_period_vectors": 12339,
+    "val_period_raw_rows": 4550,
+    "val_period_vectors": 4454,
+    "val_raw_rows_removed_vector_in_earlier_split": 415,
+    "val_vectors_removed_vector_in_earlier_split": 403,
+    "test_period_raw_rows": 4682,
+    "test_period_vectors": 4583,
+    "test_raw_rows_removed_vector_in_earlier_split": 571,
+    "test_vectors_removed_vector_in_earlier_split": 546,
+    "train_vectors_dropped_binary_conflict": 0,
+    "val_vectors_dropped_binary_conflict": 0,
+    "train_set_rows": 12337,
+    "val_set_rows": 4051,
+    "test_raw_rows_kept": 4111,
+    "test_vectors_kept": 4037
+   },
+   "Exploitation": {
+    "train_period_raw_rows": 701,
+    "train_period_vectors": 642,
+    "val_period_raw_rows": 197,
+    "val_period_vectors": 194,
+    "val_raw_rows_removed_vector_in_earlier_split": 21,
+    "val_vectors_removed_vector_in_earlier_split": 18,
+    "test_period_raw_rows": 235,
+    "test_period_vectors": 233,
+    "test_raw_rows_removed_vector_in_earlier_split": 56,
+    "test_vectors_removed_vector_in_earlier_split": 54,
+    "train_vectors_dropped_binary_conflict": 1,
+    "val_vectors_dropped_binary_conflict": 0,
+    "train_set_rows": 555,
+    "val_set_rows": 175,
+    "test_raw_rows_kept": 179,
+    "test_vectors_kept": 179
+   },
+   "Lateral _movement": {
+    "train_period_raw_rows": 15659,
+    "train_period_vectors": 9656,
+    "val_period_raw_rows": 7932,
+    "val_period_vectors": 4386,
+    "val_raw_rows_removed_vector_in_earlier_split": 4052,
+    "val_vectors_removed_vector_in_earlier_split": 1257,
+    "test_period_raw_rows": 8005,
+    "test_period_vectors": 4719,
+    "test_raw_rows_removed_vector_in_earlier_split": 4635,
+    "test_vectors_removed_vector_in_earlier_split": 1411,
+    "train_vectors_dropped_binary_conflict": 0,
+    "val_vectors_dropped_binary_conflict": 0,
+    "train_set_rows": 9653,
+    "val_set_rows": 3129,
+    "test_raw_rows_kept": 3370,
+    "test_vectors_kept": 3308
+   },
+   "Normal": {
+    "train_period_raw_rows": 274845,
+    "train_period_vectors": 128030,
+    "val_period_raw_rows": 79906,
+    "val_period_vectors": 50418,
+    "val_raw_rows_removed_vector_in_earlier_split": 34439,
+    "val_vectors_removed_vector_in_earlier_split": 6910,
+    "test_period_raw_rows": 66666,
+    "test_period_vectors": 48427,
+    "test_raw_rows_removed_vector_in_earlier_split": 23543,
+    "test_vectors_removed_vector_in_earlier_split": 5554,
+    "train_vectors_dropped_binary_conflict": 664,
+    "val_vectors_dropped_binary_conflict": 43,
+    "train_set_rows": 127366,
+    "val_set_rows": 43465,
+    "test_raw_rows_kept": 43123,
+    "test_vectors_kept": 42873
+   },
+   "RDOS": {
+    "train_period_raw_rows": 83111,
+    "train_period_vectors": 46116,
+    "val_period_raw_rows": 27186,
+    "val_period_vectors": 15400,
+    "val_raw_rows_removed_vector_in_earlier_split": 11843,
+    "val_vectors_removed_vector_in_earlier_split": 66,
+    "test_period_raw_rows": 30964,
+    "test_period_vectors": 15441,
+    "test_raw_rows_removed_vector_in_earlier_split": 15619,
+    "test_vectors_removed_vector_in_earlier_split": 111,
+    "train_vectors_dropped_binary_conflict": 13,
+    "val_vectors_dropped_binary_conflict": 0,
+    "train_set_rows": 46000,
+    "val_set_rows": 15334,
+    "test_raw_rows_kept": 15345,
+    "test_vectors_kept": 15330
+   },
+   "Reconnaissance": {
+    "train_period_raw_rows": 99199,
+    "train_period_vectors": 26934,
+    "val_period_raw_rows": 13757,
+    "val_period_vectors": 9454,
+    "val_raw_rows_removed_vector_in_earlier_split": 4815,
+    "val_vectors_removed_vector_in_earlier_split": 728,
+    "test_period_raw_rows": 14634,
+    "test_period_vectors": 9623,
+    "test_raw_rows_removed_vector_in_earlier_split": 5772,
+    "test_vectors_removed_vector_in_earlier_split": 1013,
+    "train_vectors_dropped_binary_conflict": 649,
+    "val_vectors_dropped_binary_conflict": 32,
+    "train_set_rows": 26285,
+    "val_set_rows": 8694,
+    "test_raw_rows_kept": 8862,
+    "test_vectors_kept": 8610
+   },
+   "Tampering": {
+    "train_period_raw_rows": 2887,
+    "train_period_vectors": 2041,
+    "val_period_raw_rows": 1099,
+    "val_period_vectors": 801,
+    "val_raw_rows_removed_vector_in_earlier_split": 397,
+    "val_vectors_removed_vector_in_earlier_split": 122,
+    "test_period_raw_rows": 1136,
+    "test_period_vectors": 808,
+    "test_raw_rows_removed_vector_in_earlier_split": 439,
+    "test_vectors_removed_vector_in_earlier_split": 127,
+    "train_vectors_dropped_binary_conflict": 0,
+    "val_vectors_dropped_binary_conflict": 0,
+    "train_set_rows": 2041,
+    "val_set_rows": 679,
+    "test_raw_rows_kept": 697,
+    "test_vectors_kept": 681
+   },
+   "Weaponization": {
+    "train_period_raw_rows": 36354,
+    "train_period_vectors": 26578,
+    "val_period_raw_rows": 13528,
+    "val_period_vectors": 12197,
+    "val_raw_rows_removed_vector_in_earlier_split": 4919,
+    "val_vectors_removed_vector_in_earlier_split": 4030,
+    "test_period_raw_rows": 17378,
+    "test_period_vectors": 9143,
+    "test_raw_rows_removed_vector_in_earlier_split": 2567,
+    "test_vectors_removed_vector_in_earlier_split": 1341,
+    "train_vectors_dropped_binary_conflict": 6,
+    "val_vectors_dropped_binary_conflict": 11,
+    "train_set_rows": 26571,
+    "val_set_rows": 8145,
+    "test_raw_rows_kept": 14811,
+    "test_vectors_kept": 7802
+   },
+   "crypto-ransomware": {
+    "train_period_raw_rows": 256,
+    "train_period_vectors": 179,
+    "val_period_raw_rows": 93,
+    "val_period_vectors": 62,
+    "val_raw_rows_removed_vector_in_earlier_split": 33,
+    "val_vectors_removed_vector_in_earlier_split": 2,
+    "test_period_raw_rows": 109,
+    "test_period_vectors": 62,
+    "test_raw_rows_removed_vector_in_earlier_split": 49,
+    "test_vectors_removed_vector_in_earlier_split": 2,
+    "train_vectors_dropped_binary_conflict": 0,
+    "val_vectors_dropped_binary_conflict": 0,
+    "train_set_rows": 179,
+    "val_set_rows": 60,
+    "test_raw_rows_kept": 60,
+    "test_vectors_kept": 60
+   }
+  },
+  "totals": {
+   "train_period_raw_rows": 527642,
+   "val_period_raw_rows": 148815,
+   "val_raw_rows_removed_vector_in_earlier_split": 61046,
+   "test_period_raw_rows": 144377,
+   "test_raw_rows_removed_vector_in_earlier_split": 53364,
+   "train_vectors_dropped_binary_conflict": 664,
+   "val_vectors_dropped_binary_conflict": 43,
+   "train_set_rows": 252323,
+   "val_set_rows": 84187,
+   "test_raw_rows_kept": 91013,
+   "val_vectors_removed_vector_in_earlier_split": 13498,
+   "val_period_vectors": 97728,
+   "test_vectors_removed_vector_in_earlier_split": 9867,
+   "test_period_vectors": 92887,
+   "test_vectors_kept": 83020,
+   "test_vectors_with_both_binary_labels_REPORT_ONLY": 161,
+   "train_vectors_with_several_attack_classes_label_first_occurrence": 195,
+   "val_vectors_with_several_attack_classes_label_first_occurrence": 12
+  }
+ },
+ "disjointness": {
+  "train_val": 0,
+  "train_test": 0,
+  "val_test": 0,
+  "test_vectors_seen_in_any_train_or_val_period_row": 0
+ },
+ "v7_comparison": {
+  "v7_test_unique_33_vectors": 87045,
+  "v7_test_vectors_25_projection_in_train": 1837,
+  "v7_test_of_which_opposite_label_only": 781,
+  "v7_val_vectors_25_projection_in_train": 2498,
+  "note": "recomputation of R7 M2 (33-feature clean split projected to 25 features)"
+ },
+ "classes_train_val": [
+  "C&C",
+  "Exfiltration",
+  "Exploitation",
+  "Lateral _movement",
+  "Normal",
+  "RDOS",
+  "Reconnaissance",
+  "Tampering",
+  "Weaponization",
+  "crypto-ransomware"
+ ],
+ "train_raw_rows_sha256": "61ab758b4816e7c07d0cf35bab91774618858f0f400e04a53e6467e216e78406",
+ "val_raw_rows_sha256": "b8f6a6c90668165aa8a66abc1e3f931eadc0cef58beaee356dd33ae467a3304f",
+ "test_raw_rows_sha256": "11bad59114d5e359236e87fef1d89cc53471d54a6dac79eb46d91f49ff2eeda9",
+ "inputs": {
+  "rawmap": "posthoc/out/rawmap_x_iiotid__B_noHostStats.npz",
+  "rawmap_sha256": "2beb0e86164a96d0bd6b46802edcc5995134d79d50aa2099dff9a8b09e94a6f1",
+  "cache_sha256": "f3ab757d53480591dcfa8cf811bf54a80627f81e4f8c66cc8e7f1c462e537596"
+ },
+ "files": {
+  "xiiotid_v8_trainval.npz": "3f2c0943a942b0637d33a250020f19d941d456f2fcfa6bae332968dc74c77bf8",
+  "xiiotid_v8_vectors.npz": "5ae54d8d6277366aec38b153ae706bc3b512e78a588f5bfdae53f6b405c2feb9",
+  "xiiotid_v8_split.npz": "b48b8f2dd592f1a84ad37378aad5d9a8ee14deb6d000ae5a71dccbdbd59e0fa4"
+ },
+ "created": "2026-12-05T00:57:01+00:00",
+ "script_sha256": "1589e7eaacf1c522ae48b893c6019e60638d06f51a0e97b9dc9b5da294e27790"
+}

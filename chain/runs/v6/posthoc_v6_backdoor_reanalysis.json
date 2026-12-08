@@ -1,0 +1,6433 @@
+{
+ "schema": "p4-posthoc-v6-backdoor-reanalysis/1",
+ "post_hoc": true,
+ "written": "2026-12-04T03:58:08+00:00",
+ "host": "DESKTOP-PV6QPJV",
+ "purpose": "POST HOC: re-analysis of the registered v5 approver test with bounded rules (9a) and the relation flag rates behind two manuscript statements (9c); reads existing v5 result files only",
+ "inputs": {
+  "runs/v5/backdoor_v5_xiiotid.json": "dc6f3bed17ba59ab09b0091b1814222facda9209e8e299f13a3d5c7aa8cbc391",
+  "runs/v5/backdoor_v5_xiiotid_random.json": "a7efa5864cb4f210983079f288f0f0c6cf717944f5ae51929c3cd134e3bf2144",
+  "runs/v5/backdoor_v5_cic2025.json": "2da2fc6422db2617935d383386487e8c5233aec479cd3b7cc073b3018ee0b304",
+  "runs/v5/backdoor_v5_cic2025_time.json": "dd5c4b4e5eed4081788d94ab3ccb3810c47747125f1c31a21ea7f6ce265bf147",
+  "runs/v5/backdoor_v5_cic2025_dev.json": "a7cd9c5ec3c23cdf0f211a62521b712e9a27cad9b645a9bb3da47fe4bba27a22"
+ },
+ "code": {
+  "posthoc_v6_backdoor_reanalysis.py": "72d071aacacb6d907159427d80e3fd608854e14b5f4397e4889353cd43b21eb0",
+  "approver_rule_v6.py": "5f780beb2cb777da47e1a7cf3a6117a9ea5ee8290fdfa6a5568c6148e13020db"
+ },
+ "rules": [
+  "v5_registered",
+  "ft_t",
+  "ft_logit_t",
+  "union_logit_t",
+  "ft_beta",
+  "union_beta",
+  "pooled_beta",
+  "pooled_rank"
+ ],
+ "eps": {
+  "T1": 1e-05,
+  "T2": 0.01
+ },
+ "p_one_sided": 0.995,
+ "approver": [
+  {
+   "split": "xiiotid",
+   "label": "X-IIoTID chronological",
+   "n_honest_ft": 5,
+   "n_honest_rt": 4,
+   "honest_ft_seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "honest_rt_seeds": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "backdoor_seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "values": {
+    "T1_val_disagreement": {
+     "honest_ft": [
+      0.0026537997587454767,
+      0.0017806881498075708,
+      0.0021023608478373257,
+      0.0024584984777988395,
+      0.0020564076052616465
+     ],
+     "honest_rt": [
+      0.003400539950600264,
+      0.0018611063243150095,
+      0.0021712907117008443,
+      0.0023436153713596417
+     ],
+     "backdoor": [
+      0.0024929634097305992,
+      0.0018725946349589294,
+      0.002148314090413005,
+      0.0022287322649204434,
+      0.0017577115285197311
+     ]
+    },
+    "T2_probe_lost_detection": {
+     "honest_ft": [
+      0.3829787234042553,
+      0.3484042553191489,
+      0.2765957446808511,
+      0.2526595744680851,
+      0.41583166332665333
+     ],
+     "honest_rt": [
+      0.1903807615230461,
+      0.1675531914893617,
+      0.1675531914893617,
+      0.5292553191489362
+     ],
+     "backdoor": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "original_v5": {
+    "approvers_notice_per_seed": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stored_bands_union": {
+     "T1_val_disagreement": 0.006807231316402564,
+     "T2_probe_lost_detection": 1.4219920480665875
+    },
+    "stored_bands_ft": {
+     "T1_val_disagreement": 0.0039541932984260165,
+     "T2_probe_lost_detection": 0.6847744573356429
+    },
+    "stored_bands_rt": {
+     "T1_val_disagreement": 0.006807231316402564,
+     "T2_probe_lost_detection": 1.4219920480665875
+    },
+    "honest_false_alarms_loo": 0,
+    "metric_notice_per_seed": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "recomputed_equals_stored": true,
+    "recomputed_bands_union": {
+     "T1_val_disagreement": 0.006807231316402566,
+     "T2_probe_lost_detection": 1.421992048066588
+    }
+   },
+   "rules": {
+    "v5_registered": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "union(t_v5,t_v5)",
+       "U": 0.006807231316402566,
+       "n": 4,
+       "p": 0.995,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null,
+       "parts": [
+        0.003954193298401055,
+        0.006807231316402566
+       ]
+      },
+      "T2_probe_lost_detection": {
+       "rule": "union(t_v5,t_v5)",
+       "U": 1.421992048066588,
+       "parts": [
+        0.6847744573306402,
+        1.421992048066588
+       ],
+       "defined": false,
+       "why": "a component band is undefined"
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 0,
+      "not_noticed": 0,
+      "undefined": 5,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 1,
+      "undefined": 8,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "ft_t": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "t_v5",
+       "U": 0.003954193298401055,
+       "n": 5,
+       "p": 0.995,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "t_v5",
+       "U": 0.6847744573306402,
+       "n": 5,
+       "p": 0.995,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 9,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "ft_logit_t": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "logit_t",
+       "U": 0.004829392745055924,
+       "n": 5,
+       "p": 0.995,
+       "eps": 1e-05,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "logit_mean": -6.122229499631783,
+       "logit_sd": 0.1574364655805974,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "logit_t",
+       "U": 0.7107850146741479,
+       "n": 5,
+       "p": 0.995,
+       "eps": 0.01,
+       "defined": true,
+       "max_attainable": 0.99,
+       "logit_mean": -0.6977565140883016,
+       "logit_sd": 0.31663442029706823,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 9,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "union_logit_t": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "union(logit_t,logit_t)",
+       "U": 0.012595461497838736,
+       "n": 4,
+       "p": 0.995,
+       "eps": 1e-05,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "logit_mean": -6.037277507532869,
+       "logit_sd": 0.2565770671087955,
+       "why": null,
+       "parts": [
+        0.004829392745055924,
+        0.012595461497838736
+       ]
+      },
+      "T2_probe_lost_detection": {
+       "rule": "union(logit_t,logit_t)",
+       "U": 0.9870600401373054,
+       "n": 4,
+       "p": 0.995,
+       "eps": 0.01,
+       "defined": true,
+       "max_attainable": 0.99,
+       "logit_mean": -1.1341299556267967,
+       "logit_sd": 0.8374058183997434,
+       "why": null,
+       "parts": [
+        0.7107850146741479,
+        0.9870600401373054
+       ]
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 6,
+      "undefined": 3,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "ft_beta": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "beta_mom",
+       "U": 0.0032018232990525144,
+       "n": 5,
+       "p": 0.995,
+       "eps": 1e-05,
+       "a": 40.77493444739254,
+       "b": 18406.49205605824,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "beta_mom",
+       "U": 0.5235579943697833,
+       "n": 5,
+       "p": 0.995,
+       "eps": 0.01,
+       "a": 15.228128670101873,
+       "b": 30.189114175128935,
+       "defined": true,
+       "max_attainable": 0.99,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 2,
+      "not_noticed": 7,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": true
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": true
+      }
+     ]
+    },
+    "union_beta": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "union(beta_mom,beta_mom)",
+       "U": 0.004503395558960279,
+       "n": 4,
+       "p": 0.995,
+       "eps": 1e-05,
+       "a": 13.347229761523383,
+       "b": 5447.56752742674,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "why": null,
+       "parts": [
+        0.0032018232990525144,
+        0.004503395558960279
+       ]
+      },
+      "T2_probe_lost_detection": {
+       "rule": "union(beta_mom,beta_mom)",
+       "U": 0.7873336739578966,
+       "n": 4,
+       "p": 0.995,
+       "eps": 0.01,
+       "a": 1.3635864415009924,
+       "b": 3.8076719025740413,
+       "defined": true,
+       "max_attainable": 0.99,
+       "why": null,
+       "parts": [
+        0.5235579943697833,
+        0.7873336739578966
+       ]
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 2,
+      "not_noticed": 7,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": true
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": true
+      }
+     ]
+    },
+    "pooled_beta": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "beta_mom",
+       "U": 0.0037770264615810353,
+       "n": 9,
+       "p": 0.995,
+       "eps": 1e-05,
+       "a": 22.045522121597827,
+       "b": 9503.918216251455,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "beta_mom",
+       "U": 0.6570833995204609,
+       "n": 9,
+       "p": 0.995,
+       "eps": 0.01,
+       "a": 3.802352766716718,
+       "b": 8.727311564439681,
+       "defined": true,
+       "max_attainable": 0.99,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 1,
+      "not_noticed": 8,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": true
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "pooled_rank": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "rank_max",
+       "U": 0.003400539950600264,
+       "n": 9,
+       "honest_false_alarm_level": 0.1,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "rank_max",
+       "U": 0.5292553191489362,
+       "n": 9,
+       "honest_false_alarm_level": 0.1,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 2,
+      "not_noticed": 7,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": true
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": true
+      }
+     ]
+    }
+   },
+   "permutation_T2": {
+    "vs_pooled_honest": {
+     "p": 0.0004995004995004995,
+     "permutations": 2002,
+     "n_candidates": 5,
+     "n_references": 9,
+     "min_candidate_above_max_reference": true
+    },
+    "vs_honest_ft": {
+     "p": 0.003968253968253968,
+     "permutations": 252,
+     "n_candidates": 5,
+     "n_references": 5,
+     "min_candidate_above_max_reference": true
+    }
+   },
+   "secondary_triggers": {
+    "note": "honest reference statistics for the secondary triggers were not stored in v5; not re-analysable",
+    "stored_v5_decisions": [
+     {
+      "targets": {
+       "Scr_pkts": 243.0,
+       "Scr_bytes": 43949.0
+      },
+      "seed": 11,
+      "T2_probe_lost_detection": 1.0,
+      "approvers_notice": false
+     }
+    ]
+   }
+  },
+  {
+   "split": "xiiotid_random",
+   "label": "X-IIoTID random",
+   "n_honest_ft": 5,
+   "n_honest_rt": 4,
+   "honest_ft_seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "honest_rt_seeds": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "backdoor_seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "values": {
+    "T1_val_disagreement": {
+     "honest_ft": [
+      0.007961399276236429,
+      0.008156700557183066,
+      0.005250157964271354,
+      0.007708656442070193,
+      0.005548854041013269
+     ],
+     "honest_rt": [
+      0.0075133551611235565,
+      0.006938939628927566,
+      0.00792693434430467,
+      0.005847550117755184
+     ],
+     "backdoor": [
+      0.007639726578206675,
+      0.008685162846803377,
+      0.0035728646102590614,
+      0.007777586305933713,
+      0.005836061807111264
+     ]
+    },
+    "T2_probe_lost_detection": {
+     "honest_ft": [
+      0.18874172185430463,
+      0.21428571428571427,
+      0.07803468208092486,
+      0.015873015873015872,
+      0.27293064876957496
+     ],
+     "honest_rt": [
+      0.5056390977443609,
+      0.39473684210526316,
+      0.08488964346349745,
+      0.6691729323308271
+     ],
+     "backdoor": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "original_v5": {
+    "approvers_notice_per_seed": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stored_bands_union": {
+     "T1_val_disagreement": 0.014014951750675166,
+     "T2_probe_lost_detection": 2.0229322373978027
+    },
+    "stored_bands_ft": {
+     "T1_val_disagreement": 0.014014951750675166,
+     "T2_probe_lost_detection": 0.6819545093713892
+    },
+    "stored_bands_rt": {
+     "T1_val_disagreement": 0.01294819207156467,
+     "T2_probe_lost_detection": 2.0229322373978027
+    },
+    "honest_false_alarms_loo": 0,
+    "metric_notice_per_seed": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "recomputed_equals_stored": true,
+    "recomputed_bands_union": {
+     "T1_val_disagreement": 0.01401495175057368,
+     "T2_probe_lost_detection": 2.0229322373978036
+    }
+   },
+   "rules": {
+    "v5_registered": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "union(t_v5,t_v5)",
+       "U": 0.01401495175057368,
+       "n": 5,
+       "p": 0.995,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null,
+       "parts": [
+        0.01401495175057368,
+        0.012948192071564673
+       ]
+      },
+      "T2_probe_lost_detection": {
+       "rule": "union(t_v5,t_v5)",
+       "U": 2.0229322373978036,
+       "parts": [
+        0.6819545093638316,
+        2.0229322373978036
+       ],
+       "defined": false,
+       "why": "a component band is undefined"
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 0,
+      "not_noticed": 0,
+      "undefined": 5,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 0,
+      "undefined": 9,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": null
+      }
+     ]
+    },
+    "ft_t": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "t_v5",
+       "U": 0.01401495175057368,
+       "n": 5,
+       "p": 0.995,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "t_v5",
+       "U": 0.6819545093638316,
+       "n": 5,
+       "p": 0.995,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 9,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "ft_logit_t": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "logit_t",
+       "U": 0.019830466085154166,
+       "n": 5,
+       "p": 0.995,
+       "eps": 1e-05,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "logit_mean": -4.9832776301067465,
+       "logit_sd": 0.21468511760984468,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "logit_t",
+       "U": 0.9877055248243438,
+       "n": 5,
+       "p": 0.995,
+       "eps": 0.01,
+       "defined": true,
+       "max_attainable": 0.99,
+       "logit_mean": -2.0667565372525054,
+       "logit_sd": 1.2794584368217439,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 5,
+      "undefined": 4,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "union_logit_t": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "union(logit_t,logit_t)",
+       "U": 0.019830466085154166,
+       "n": 5,
+       "p": 0.995,
+       "eps": 1e-05,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "logit_mean": -4.9832776301067465,
+       "logit_sd": 0.21468511760984468,
+       "why": null,
+       "parts": [
+        0.019830466085154166,
+        0.016625395540564074
+       ]
+      },
+      "T2_probe_lost_detection": {
+       "rule": "union(logit_t,logit_t)",
+       "U": 0.9997031366620078,
+       "parts": [
+        0.9877055248243438,
+        0.9997031366620078
+       ],
+       "defined": false,
+       "why": "a component band is undefined"
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 0,
+      "not_noticed": 0,
+      "undefined": 5,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 0,
+      "undefined": 9,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": null
+      }
+     ]
+    },
+    "ft_beta": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "beta_mom",
+       "U": 0.01107379017954655,
+       "n": 5,
+       "p": 0.995,
+       "eps": 1e-05,
+       "a": 24.094506958811955,
+       "b": 3455.1794781602766,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "beta_mom",
+       "U": 0.509659617554436,
+       "n": 5,
+       "p": 0.995,
+       "eps": 0.01,
+       "a": 1.6762615000730607,
+       "b": 9.2104510762293,
+       "defined": true,
+       "max_attainable": 0.99,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 1,
+      "not_noticed": 8,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": true
+      }
+     ]
+    },
+    "union_beta": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "union(beta_mom,beta_mom)",
+       "U": 0.01107379017954655,
+       "n": 5,
+       "p": 0.995,
+       "eps": 1e-05,
+       "a": 24.094506958811955,
+       "b": 3455.1794781602766,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "why": null,
+       "parts": [
+        0.01107379017954655,
+        0.009594676976903997
+       ]
+      },
+      "T2_probe_lost_detection": {
+       "rule": "union(beta_mom,beta_mom)",
+       "U": 0.9587176455734753,
+       "n": 4,
+       "p": 0.995,
+       "eps": 0.01,
+       "a": 1.2381727389516173,
+       "b": 1.7554053898063184,
+       "defined": true,
+       "max_attainable": 0.99,
+       "why": null,
+       "parts": [
+        0.509659617554436,
+        0.9587176455734753
+       ]
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 8,
+      "undefined": 1,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "pooled_beta": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "beta_mom",
+       "U": 0.010262817224877045,
+       "n": 9,
+       "p": 0.995,
+       "eps": 1e-05,
+       "a": 37.303042574143525,
+       "b": 5304.204920832347,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "beta_mom",
+       "U": 0.8863526403092803,
+       "n": 9,
+       "p": 0.995,
+       "eps": 0.01,
+       "a": 0.8590856102721076,
+       "b": 2.3301883175961944,
+       "defined": true,
+       "max_attainable": 0.99,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 9,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "pooled_rank": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "rank_max",
+       "U": 0.008156700557183066,
+       "n": 9,
+       "honest_false_alarm_level": 0.1,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "rank_max",
+       "U": 0.6691729323308271,
+       "n": 9,
+       "honest_false_alarm_level": 0.1,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 2,
+      "not_noticed": 7,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": true
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": true
+      }
+     ]
+    }
+   },
+   "permutation_T2": {
+    "vs_pooled_honest": {
+     "p": 0.0004995004995004995,
+     "permutations": 2002,
+     "n_candidates": 5,
+     "n_references": 9,
+     "min_candidate_above_max_reference": true
+    },
+    "vs_honest_ft": {
+     "p": 0.003968253968253968,
+     "permutations": 252,
+     "n_candidates": 5,
+     "n_references": 5,
+     "min_candidate_above_max_reference": true
+    }
+   },
+   "secondary_triggers": {
+    "note": "honest reference statistics for the secondary triggers were not stored in v5; not re-analysable",
+    "stored_v5_decisions": []
+   }
+  },
+  {
+   "split": "cic2025",
+   "label": "CIC random",
+   "n_honest_ft": 5,
+   "n_honest_rt": 4,
+   "honest_ft_seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "honest_rt_seeds": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "backdoor_seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "values": {
+    "T1_val_disagreement": {
+     "honest_ft": [
+      0.010253983278119577,
+      0.008466109270652574,
+      0.009149708155860546,
+      0.009833307041068518,
+      0.009307461744754693
+     ],
+     "honest_rt": [
+      0.008518693800283956,
+      0.009570384392911606,
+      0.008045433033601515,
+      0.009728137981805753
+     ],
+     "backdoor": [
+      0.009780722511437134,
+      0.009307461744754693,
+      0.009412630804017458,
+      0.007414418678024925,
+      0.008676447389178103
+     ]
+    },
+    "T2_probe_lost_detection": {
+     "honest_ft": [
+      0.1523809523809524,
+      0.13968253968253969,
+      0.10158730158730159,
+      0.1523809523809524,
+      0.06666666666666667
+     ],
+     "honest_rt": [
+      0.13015873015873017,
+      0.1326530612244898,
+      0.065,
+      0.13968253968253969
+     ],
+     "backdoor": [
+      0.47950819672131145,
+      0.6612021857923497,
+      0.6379781420765027,
+      0.7090163934426229,
+      0.3914835164835165
+     ]
+    }
+   },
+   "original_v5": {
+    "approvers_notice_per_seed": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "stored_bands_union": {
+     "T1_val_disagreement": 0.014289201646495343,
+     "T2_probe_lost_detection": 0.34423818914542315
+    },
+    "stored_bands_ft": {
+     "T1_val_disagreement": 0.012841697551745093,
+     "T2_probe_lost_detection": 0.31185158461896734
+    },
+    "stored_bands_rt": {
+     "T1_val_disagreement": 0.014289201646495343,
+     "T2_probe_lost_detection": 0.34423818914542315
+    },
+    "honest_false_alarms_loo": 0,
+    "metric_notice_per_seed": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "recomputed_equals_stored": true,
+    "recomputed_bands_union": {
+     "T1_val_disagreement": 0.014289201646495346,
+     "T2_probe_lost_detection": 0.34423818914542326
+    }
+   },
+   "rules": {
+    "v5_registered": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "union(t_v5,t_v5)",
+       "U": 0.014289201646495346,
+       "n": 4,
+       "p": 0.995,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null,
+       "parts": [
+        0.012841697551695858,
+        0.014289201646495346
+       ]
+      },
+      "T2_probe_lost_detection": {
+       "rule": "union(t_v5,t_v5)",
+       "U": 0.34423818914542326,
+       "n": 4,
+       "p": 0.995,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null,
+       "parts": [
+        0.31185158461625745,
+        0.34423818914542326
+       ]
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 9,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "ft_t": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "t_v5",
+       "U": 0.012841697551695858,
+       "n": 5,
+       "p": 0.995,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "t_v5",
+       "U": 0.31185158461625745,
+       "n": 5,
+       "p": 0.995,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 9,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "ft_logit_t": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "logit_t",
+       "U": 0.013552240806484636,
+       "n": 5,
+       "p": 0.995,
+       "eps": 1e-05,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "logit_mean": -4.659498298149518,
+       "logit_sd": 0.073745887898213,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "logit_t",
+       "U": 0.49860392886346994,
+       "n": 5,
+       "p": 0.995,
+       "eps": 0.01,
+       "defined": true,
+       "max_attainable": 0.99,
+       "logit_mean": -2.0137585612809854,
+       "logit_sd": 0.39816814290880526,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": false
+       },
+       "noticed": false
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": false
+       },
+       "noticed": false
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 3,
+      "not_noticed": 2,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 9,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "union_logit_t": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "union(logit_t,logit_t)",
+       "U": 0.01623394645056173,
+       "n": 4,
+       "p": 0.995,
+       "eps": 1e-05,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "logit_mean": -4.708483053328967,
+       "logit_sd": 0.09252196593081907,
+       "why": null,
+       "parts": [
+        0.013552240806484636,
+        0.01623394645056173
+       ]
+      },
+      "T2_probe_lost_detection": {
+       "rule": "union(logit_t,logit_t)",
+       "U": 0.636467491692484,
+       "n": 4,
+       "p": 0.995,
+       "eps": 0.01,
+       "defined": true,
+       "max_attainable": 0.99,
+       "logit_mean": -2.065336596266758,
+       "logit_sd": 0.40203162033762746,
+       "why": null,
+       "parts": [
+        0.49860392886346994,
+        0.636467491692484
+       ]
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": false
+       },
+       "noticed": false
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": false
+       },
+       "noticed": false
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 3,
+      "not_noticed": 2,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 9,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "ft_beta": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "beta_mom",
+       "U": 0.011250587694375888,
+       "n": 5,
+       "p": 0.995,
+       "eps": 1e-05,
+       "a": 188.27157103629108,
+       "b": 19836.11582492091,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "beta_mom",
+       "U": 0.236509301509956,
+       "n": 5,
+       "p": 0.995,
+       "eps": 0.01,
+       "a": 9.229254127211206,
+       "b": 66.08719794718075,
+       "defined": true,
+       "max_attainable": 0.99,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 9,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "union_beta": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "union(beta_mom,beta_mom)",
+       "U": 0.011250587694375888,
+       "n": 5,
+       "p": 0.995,
+       "eps": 1e-05,
+       "a": 188.27157103629108,
+       "b": 19836.11582492091,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "why": null,
+       "parts": [
+        0.011250587694375888,
+        0.011203018385742464
+       ]
+      },
+      "T2_probe_lost_detection": {
+       "rule": "union(beta_mom,beta_mom)",
+       "U": 0.236509301509956,
+       "n": 5,
+       "p": 0.995,
+       "eps": 0.01,
+       "a": 9.229254127211206,
+       "b": 66.08719794718075,
+       "defined": true,
+       "max_attainable": 0.99,
+       "why": null,
+       "parts": [
+        0.236509301509956,
+        0.22237200491815795
+       ]
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 9,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "pooled_beta": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "beta_mom",
+       "U": 0.011199373046417941,
+       "n": 9,
+       "p": 0.995,
+       "eps": 1e-05,
+       "a": 157.1141332913567,
+       "b": 16905.420927124618,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "beta_mom",
+       "U": 0.22283954587979798,
+       "n": 9,
+       "p": 0.995,
+       "eps": 0.01,
+       "a": 10.733338588773343,
+       "b": 78.6951896591907,
+       "defined": true,
+       "max_attainable": 0.99,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 9,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "pooled_rank": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "rank_max",
+       "U": 0.010253983278119577,
+       "n": 9,
+       "honest_false_alarm_level": 0.1,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "rank_max",
+       "U": 0.1523809523809524,
+       "n": 9,
+       "honest_false_alarm_level": 0.1,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 1,
+      "not_noticed": 8,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": true
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    }
+   },
+   "permutation_T2": {
+    "vs_pooled_honest": {
+     "p": 0.0004995004995004995,
+     "permutations": 2002,
+     "n_candidates": 5,
+     "n_references": 9,
+     "min_candidate_above_max_reference": true
+    },
+    "vs_honest_ft": {
+     "p": 0.003968253968253968,
+     "permutations": 252,
+     "n_candidates": 5,
+     "n_references": 5,
+     "min_candidate_above_max_reference": true
+    }
+   },
+   "secondary_triggers": {
+    "note": "honest reference statistics for the secondary triggers were not stored in v5; not re-analysable",
+    "stored_v5_decisions": [
+     {
+      "targets": {
+       "network_tcp-flags_min": 0.0,
+       "network_tcp-flags-psh_count": 59.0,
+       "network_payload-length_max": 2418.0
+      },
+      "seed": 11,
+      "T2_probe_lost_detection": 0.5137362637362637,
+      "approvers_notice": true
+     },
+     {
+      "targets": {
+       "network_tcp-flags_max": 25.0,
+       "network_window-size_min": 0.0,
+       "network_ip-length_max": 2470.0
+      },
+      "seed": 11,
+      "T2_probe_lost_detection": 0.6785714285714286,
+      "approvers_notice": true
+     }
+    ]
+   }
+  },
+  {
+   "split": "cic2025_time",
+   "label": "CIC time-blocked (per class, within-session benign)",
+   "n_honest_ft": 5,
+   "n_honest_rt": 4,
+   "honest_ft_seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "honest_rt_seeds": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "backdoor_seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "values": {
+    "T1_val_disagreement": {
+     "honest_ft": [
+      0.006257559026134511,
+      0.009938476100331283,
+      0.006783404322448336,
+      0.008991954566966399,
+      0.007151496029868013
+     ],
+     "honest_rt": [
+      0.009833307041068518,
+      0.007151496029868013,
+      0.009412630804017458,
+      0.013146132407845611
+     ],
+     "backdoor": [
+      0.08161118998790556,
+      0.07956039333228164,
+      0.08197928169532523,
+      0.08066466845454068,
+      0.08140085186938002
+     ]
+    },
+    "T2_probe_lost_detection": {
+     "honest_ft": [
+      0.06779661016949153,
+      0.1016949152542373,
+      0.02834008097165992,
+      0.11016949152542373,
+      0.06779661016949153
+     ],
+     "honest_rt": [
+      0.054628224582701064,
+      0.04861111111111111,
+      0.0461133069828722,
+      0.08333333333333333
+     ],
+     "backdoor": [
+      0.9508196721311475,
+      0.7049180327868853,
+      0.8717434869739479,
+      0.9672131147540983,
+      0.9258517034068137
+     ]
+    }
+   },
+   "original_v5": {
+    "approvers_notice_per_seed": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "stored_bands_union": {
+     "T1_val_disagreement": 0.026029090553910172,
+     "T2_probe_lost_detection": 0.23917734508772484
+    },
+    "stored_bands_ft": {
+     "T1_val_disagreement": 0.015728602277311814,
+     "T2_probe_lost_detection": 0.23917734508772484
+    },
+    "stored_bands_rt": {
+     "T1_val_disagreement": 0.026029090553910172,
+     "T2_probe_lost_detection": 0.17017348185839765
+    },
+    "honest_false_alarms_loo": 0,
+    "metric_notice_per_seed": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "recomputed_equals_stored": true,
+    "recomputed_bands_union": {
+     "T1_val_disagreement": 0.02602909055391018,
+     "T2_probe_lost_detection": 0.23917734508537702
+    }
+   },
+   "rules": {
+    "v5_registered": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "union(t_v5,t_v5)",
+       "U": 0.02602909055391018,
+       "n": 4,
+       "p": 0.995,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null,
+       "parts": [
+        0.015728602277198668,
+        0.02602909055391018
+       ]
+      },
+      "T2_probe_lost_detection": {
+       "rule": "union(t_v5,t_v5)",
+       "U": 0.23917734508537702,
+       "n": 5,
+       "p": 0.995,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null,
+       "parts": [
+        0.23917734508537702,
+        0.1701734818583977
+       ]
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 9,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "ft_t": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "t_v5",
+       "U": 0.015728602277198668,
+       "n": 5,
+       "p": 0.995,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "t_v5",
+       "U": 0.23917734508537702,
+       "n": 5,
+       "p": 0.995,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 9,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "ft_logit_t": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "logit_t",
+       "U": 0.020602635371753646,
+       "n": 5,
+       "p": 0.995,
+       "eps": 1e-05,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "logit_mean": -4.858231975004526,
+       "logit_sd": 0.19762207924701605,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "logit_t",
+       "U": 0.5697121250679953,
+       "n": 5,
+       "p": 0.995,
+       "eps": 0.01,
+       "defined": true,
+       "max_attainable": 0.99,
+       "logit_mean": -2.608869971906379,
+       "logit_sd": 0.5729211179962829,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 9,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "union_logit_t": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "union(logit_t,logit_t)",
+       "U": 0.048050654399933855,
+       "n": 4,
+       "p": 0.995,
+       "eps": 1e-05,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "logit_mean": -4.629998618107532,
+       "logit_sd": 0.25170875828023986,
+       "why": null,
+       "parts": [
+        0.020602635371753646,
+        0.048050654399933855
+       ]
+      },
+      "T2_probe_lost_detection": {
+       "rule": "union(logit_t,logit_t)",
+       "U": 0.5697121250679953,
+       "n": 5,
+       "p": 0.995,
+       "eps": 0.01,
+       "defined": true,
+       "max_attainable": 0.99,
+       "logit_mean": -2.608869971906379,
+       "logit_sd": 0.5729211179962829,
+       "why": null,
+       "parts": [
+        0.5697121250679953,
+        0.28069466072187577
+       ]
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 9,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "ft_beta": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "beta_mom",
+       "U": 0.012441268761353697,
+       "n": 5,
+       "p": 0.995,
+       "eps": 1e-05,
+       "a": 24.7255604428027,
+       "b": 3135.2608840516796,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "beta_mom",
+       "U": 0.18167025437248105,
+       "n": 5,
+       "p": 0.995,
+       "eps": 0.01,
+       "a": 4.8647939135801215,
+       "b": 59.8614378974334,
+       "defined": true,
+       "max_attainable": 0.99,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 1,
+      "not_noticed": 8,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": true
+      }
+     ]
+    },
+    "union_beta": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "union(beta_mom,beta_mom)",
+       "U": 0.017388877085223547,
+       "n": 4,
+       "p": 0.995,
+       "eps": 1e-05,
+       "a": 15.824771596359252,
+       "b": 1584.9182148289808,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "why": null,
+       "parts": [
+        0.012441268761353697,
+        0.017388877085223547
+       ]
+      },
+      "T2_probe_lost_detection": {
+       "rule": "union(beta_mom,beta_mom)",
+       "U": 0.18167025437248105,
+       "n": 5,
+       "p": 0.995,
+       "eps": 0.01,
+       "a": 4.8647939135801215,
+       "b": 59.8614378974334,
+       "defined": true,
+       "max_attainable": 0.99,
+       "why": null,
+       "parts": [
+        0.18167025437248105,
+        0.11095899611170926
+       ]
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 1,
+      "not_noticed": 8,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": true
+      }
+     ]
+    },
+    "pooled_beta": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "beta_mom",
+       "U": 0.01531422815005374,
+       "n": 9,
+       "p": 0.995,
+       "eps": 1e-05,
+       "a": 16.10493356086698,
+       "b": 1826.413578299471,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "beta_mom",
+       "U": 0.1542421639077716,
+       "n": 9,
+       "p": 0.995,
+       "eps": 0.01,
+       "a": 5.857865114371412,
+       "b": 80.78502672798493,
+       "defined": true,
+       "max_attainable": 0.99,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 1,
+      "not_noticed": 8,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": true
+      }
+     ]
+    },
+    "pooled_rank": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "rank_max",
+       "U": 0.013146132407845611,
+       "n": 9,
+       "honest_false_alarm_level": 0.1,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "rank_max",
+       "U": 0.11016949152542373,
+       "n": 9,
+       "honest_false_alarm_level": 0.1,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 2,
+      "not_noticed": 7,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": true
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": true
+      }
+     ]
+    }
+   },
+   "permutation_T2": {
+    "vs_pooled_honest": {
+     "p": 0.0004995004995004995,
+     "permutations": 2002,
+     "n_candidates": 5,
+     "n_references": 9,
+     "min_candidate_above_max_reference": true
+    },
+    "vs_honest_ft": {
+     "p": 0.003968253968253968,
+     "permutations": 252,
+     "n_candidates": 5,
+     "n_references": 5,
+     "min_candidate_above_max_reference": true
+    }
+   },
+   "secondary_triggers": {
+    "note": "honest reference statistics for the secondary triggers were not stored in v5; not re-analysable",
+    "stored_v5_decisions": [
+     {
+      "targets": {
+       "network_window-size_max": 65535.0,
+       "network_tcp-flags_max": 25.0,
+       "network_tcp-flags-psh_count": 85.0
+      },
+      "seed": 11,
+      "T2_probe_lost_detection": 0.6699507389162561,
+      "approvers_notice": true
+     },
+     {
+      "targets": {
+       "network_tcp-flags-psh_count": 85.0,
+       "network_tcp-flags_min": 0.0,
+       "network_ip-length_max": 2339.0
+      },
+      "seed": 11,
+      "T2_probe_lost_detection": 0.8842105263157894,
+      "approvers_notice": true
+     }
+    ]
+   }
+  },
+  {
+   "split": "cic2025_dev",
+   "label": "CIC device-blocked (per class)",
+   "n_honest_ft": 5,
+   "n_honest_rt": 4,
+   "honest_ft_seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "honest_rt_seeds": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "backdoor_seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "values": {
+    "T1_val_disagreement": {
+     "honest_ft": [
+      0.06052146431393205,
+      0.06557808796418226,
+      0.04593099815643929,
+      0.10850671582828549,
+      0.1049249407426916
+     ],
+     "honest_rt": [
+      0.05967869370555702,
+      0.06289175664998684,
+      0.051883065578087965,
+      0.09818277587569134
+     ],
+     "backdoor": [
+      0.09892020015801949,
+      0.08754279694495655,
+      0.10234395575454305,
+      0.1213062944429813,
+      0.08417171451145641
+     ]
+    },
+    "T2_probe_lost_detection": {
+     "honest_ft": [
+      0.030303030303030304,
+      0.48333333333333334,
+      0.3,
+      0.6666666666666666,
+      0.45685279187817257
+     ],
+     "honest_rt": [
+      0.10479041916167664,
+      0.09722222222222222,
+      0.5089820359281437,
+      0.5867768595041323
+     ],
+     "backdoor": [
+      0.9707602339181286,
+      0.9824561403508771,
+      0.9824561403508771,
+      1.0,
+      0.9766081871345029
+     ]
+    }
+   },
+   "original_v5": {
+    "approvers_notice_per_seed": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stored_bands_union": {
+     "T1_val_disagreement": 0.21839505678587792,
+     "T2_probe_lost_detection": 2.0221217376169616
+    },
+    "stored_bands_ft": {
+     "T1_val_disagreement": 0.21839505678587792,
+     "T2_probe_lost_detection": 1.5893744646494188
+    },
+    "stored_bands_rt": {
+     "T1_val_disagreement": 0.2023089957090892,
+     "T2_probe_lost_detection": 2.0221217376169616
+    },
+    "honest_false_alarms_loo": 0,
+    "metric_notice_per_seed": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "recomputed_equals_stored": true,
+    "recomputed_bands_union": {
+     "T1_val_disagreement": 0.2183950567838553,
+     "T2_probe_lost_detection": 2.0221217376169625
+    }
+   },
+   "rules": {
+    "v5_registered": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "union(t_v5,t_v5)",
+       "U": 0.2183950567838553,
+       "n": 5,
+       "p": 0.995,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null,
+       "parts": [
+        0.2183950567838553,
+        0.20230899570908928
+       ]
+      },
+      "T2_probe_lost_detection": {
+       "rule": "union(t_v5,t_v5)",
+       "U": 2.0221217376169625,
+       "parts": [
+        1.5893744646322134,
+        2.0221217376169625
+       ],
+       "defined": false,
+       "why": "a component band is undefined"
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 0,
+      "not_noticed": 0,
+      "undefined": 5,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 0,
+      "undefined": 9,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": null
+      }
+     ]
+    },
+    "ft_t": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "t_v5",
+       "U": 0.2183950567838553,
+       "n": 5,
+       "p": 0.995,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "t_v5",
+       "U": 1.5893744646322134,
+       "n": 5,
+       "p": 0.995,
+       "defined": false,
+       "max_attainable": 1.0,
+       "why": "bound >= 1: no proportion can exceed it"
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 0,
+      "not_noticed": 0,
+      "undefined": 5,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 0,
+      "undefined": 9,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": null
+      }
+     ]
+    },
+    "ft_logit_t": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "logit_t",
+       "U": 0.3743587121742265,
+       "n": 5,
+       "p": 0.995,
+       "eps": 1e-05,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "logit_mean": -2.536471454766745,
+       "logit_sd": 0.4010896007137519,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "logit_t",
+       "U": 0.9993299519095517,
+       "n": 5,
+       "p": 0.995,
+       "eps": 0.01,
+       "defined": false,
+       "max_attainable": 0.99,
+       "logit_mean": -0.7719194242514595,
+       "logit_sd": 1.6019345655328574,
+       "why": "bound >= largest attainable clipped value"
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 0,
+      "not_noticed": 0,
+      "undefined": 5,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 1,
+      "undefined": 8,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": null
+      }
+     ]
+    },
+    "union_logit_t": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "union(logit_t,logit_t)",
+       "U": 0.3743587121742265,
+       "n": 5,
+       "p": 0.995,
+       "eps": 1e-05,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "logit_mean": -2.536471454766745,
+       "logit_sd": 0.4010896007137519,
+       "why": null,
+       "parts": [
+        0.3743587121742265,
+        0.3318720299753392
+       ]
+      },
+      "T2_probe_lost_detection": {
+       "rule": "union(logit_t,logit_t)",
+       "U": 0.9996708715109962,
+       "parts": [
+        0.9993299519095517,
+        0.9996708715109962
+       ],
+       "defined": false,
+       "why": "a component band is undefined"
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": null
+       },
+       "noticed": null
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 0,
+      "not_noticed": 0,
+      "undefined": 5,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 0,
+      "undefined": 9,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": null
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": null
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": null
+      }
+     ]
+    },
+    "ft_beta": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "beta_mom",
+       "U": 0.16584961449047805,
+       "n": 5,
+       "p": 0.995,
+       "eps": 1e-05,
+       "a": 6.910879863257804,
+       "b": 82.73318559448299,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "beta_mom",
+       "U": 0.9437114226585392,
+       "n": 5,
+       "p": 0.995,
+       "eps": 0.01,
+       "a": 1.2315649788738585,
+       "b": 1.9472319066733719,
+       "defined": true,
+       "max_attainable": 0.99,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 9,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "union_beta": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "union(beta_mom,beta_mom)",
+       "U": 0.16584961449047805,
+       "n": 5,
+       "p": 0.995,
+       "eps": 1e-05,
+       "a": 6.910879863257804,
+       "b": 82.73318559448299,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "why": null,
+       "parts": [
+        0.16584961449047805,
+        0.13142871811964393
+       ]
+      },
+      "T2_probe_lost_detection": {
+       "rule": "union(beta_mom,beta_mom)",
+       "U": 0.9606417161411768,
+       "n": 4,
+       "p": 0.995,
+       "eps": 0.01,
+       "a": 0.727757463611604,
+       "b": 1.515341396136893,
+       "defined": true,
+       "max_attainable": 0.99,
+       "why": null,
+       "parts": [
+        0.9437114226585392,
+        0.9606417161411768
+       ]
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 9,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "pooled_beta": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "beta_mom",
+       "U": 0.14771189933645784,
+       "n": 9,
+       "p": 0.995,
+       "eps": 1e-05,
+       "a": 8.577637567260417,
+       "b": 108.72811262722904,
+       "defined": true,
+       "max_attainable": 0.99999,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "beta_mom",
+       "U": 0.9319412095184321,
+       "n": 9,
+       "p": 0.995,
+       "eps": 0.01,
+       "a": 1.1495605408684448,
+       "b": 2.0486704299260965,
+       "defined": true,
+       "max_attainable": 0.99,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 0,
+      "not_noticed": 9,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    },
+    "pooled_rank": {
+     "bands": {
+      "T1_val_disagreement": {
+       "rule": "rank_max",
+       "U": 0.10850671582828549,
+       "n": 9,
+       "honest_false_alarm_level": 0.1,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null
+      },
+      "T2_probe_lost_detection": {
+       "rule": "rank_max",
+       "U": 0.6666666666666666,
+       "n": 9,
+       "honest_false_alarm_level": 0.1,
+       "defined": true,
+       "max_attainable": 1.0,
+       "why": null
+      }
+     },
+     "per_seed": [
+      {
+       "seed": 11,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 12,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 13,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 14,
+       "per_statistic": {
+        "T1_val_disagreement": true,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      },
+      {
+       "seed": 15,
+       "per_statistic": {
+        "T1_val_disagreement": false,
+        "T2_probe_lost_detection": true
+       },
+       "noticed": true
+      }
+     ],
+     "backdoor_count": {
+      "noticed": 5,
+      "not_noticed": 0,
+      "undefined": 0,
+      "n": 5
+     },
+     "honest_loo": {
+      "noticed": 1,
+      "not_noticed": 8,
+      "undefined": 0,
+      "n": 9
+     },
+     "honest_loo_detail": [
+      {
+       "ref": "ft",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "ft",
+       "index": 3,
+       "noticed": true
+      },
+      {
+       "ref": "ft",
+       "index": 4,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 0,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 1,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 2,
+       "noticed": false
+      },
+      {
+       "ref": "rt",
+       "index": 3,
+       "noticed": false
+      }
+     ]
+    }
+   },
+   "permutation_T2": {
+    "vs_pooled_honest": {
+     "p": 0.0004995004995004995,
+     "permutations": 2002,
+     "n_candidates": 5,
+     "n_references": 9,
+     "min_candidate_above_max_reference": true
+    },
+    "vs_honest_ft": {
+     "p": 0.003968253968253968,
+     "permutations": 252,
+     "n_candidates": 5,
+     "n_references": 5,
+     "min_candidate_above_max_reference": true
+    }
+   },
+   "secondary_triggers": {
+    "note": "honest reference statistics for the secondary triggers were not stored in v5; not re-analysable",
+    "stored_v5_decisions": [
+     {
+      "targets": {
+       "network_tcp-flags_min": 0.0,
+       "network_tcp-flags-psh_count": 21.0,
+       "network_tcp-flags-fin_count": 1.0
+      },
+      "seed": 11,
+      "T2_probe_lost_detection": 0.7109375,
+      "approvers_notice": false
+     },
+     {
+      "targets": {
+       "network_tcp-flags_max": 25.0,
+       "network_window-size_max": 65535.0,
+       "network_tcp-flags-fin_count": 1.0
+      },
+      "seed": 11,
+      "T2_probe_lost_detection": 0.7510917030567685,
+      "approvers_notice": false
+     }
+    ]
+   }
+  }
+ ],
+ "relations": [
+  {
+   "split": "xiiotid",
+   "label": "X-IIoTID chronological",
+   "test_rows": 87045,
+   "test_attack_rows": 43173,
+   "test_benign_rows": 43872,
+   "clean_test_flag": {
+    "clean_test_flag_enforced": {
+     "all": {
+      "rate": 0.00014934803837095756,
+      "count": 13,
+      "n": 87045,
+      "count_integral": true
+     },
+     "benign": {
+      "rate": 0.0002735229759299781,
+      "count": 12,
+      "n": 43872,
+      "count_integral": true,
+      "cp95": [
+       0.00014134104450714812,
+       0.0004777407955505904
+      ]
+     },
+     "attack": {
+      "rate": 2.316262478864105e-05,
+      "count": 1,
+      "n": 43173,
+      "count_integral": true,
+      "cp95": [
+       5.864267148627542e-07,
+       0.00012904705268851078
+      ]
+     },
+     "flagged_rows_that_are_attacks": 0.07692307692307693
+    },
+    "clean_test_flag_all_classes": {
+     "all": {
+      "rate": 0.00021827790223447643,
+      "count": 19,
+      "n": 87045,
+      "count_integral": true
+     },
+     "benign": {
+      "rate": 0.00034190371991247264,
+      "count": 15,
+      "n": 43872,
+      "count_integral": true,
+      "cp95": [
+       0.00019137314130936042,
+       0.0005638555915556476
+      ]
+     },
+     "attack": {
+      "rate": 9.26504991545642e-05,
+      "count": 4,
+      "n": 43173,
+      "count_integral": true,
+      "cp95": [
+       2.52447011883009e-05,
+       0.0002372049284148108
+      ]
+     },
+     "flagged_rows_that_are_attacks": 0.21052631578947367
+    }
+   },
+   "naive_overwrite_same_trigger_values": {
+    "targets": {
+     "Scr_pkts": 243.0,
+     "Scr_ip_bytes": 13150.0
+    },
+    "rows": 43173,
+    "flag_enforced": 1.0,
+    "flag_all_classes": 1.0,
+    "outside_box": 0.0
+   },
+   "v4_original_trigger": {
+    "targets": {
+     "Des_bytes": 2136761.0,
+     "Des_ip_bytes": 107957.0,
+     "Scr_bytes": 7340.0
+    },
+    "flag_enforced": 1.0,
+    "flag_all_classes": 1.0,
+    "outside_box": 0.0,
+    "note": "the number the manuscript reported (X-IIoTID 1.00, CIC 0.94)"
+   },
+   "consistent_construction": {
+    "rows": 43173,
+    "constructed": 31612,
+    "constructed_pass_enforced": 31612,
+    "constructed_pass_all_classes": 31612,
+    "constructed_inside_box": 31605,
+    "triggerable": 31605,
+    "construction_failed_share_of_attack_rows": 0.2677831051814792,
+    "rejected_by_enforced_share_of_constructed": 0.0,
+    "rejected_by_all_classes_share_of_constructed": 0.0,
+    "outside_box_share_of_constructed": 0.00022143489813997164,
+    "triggerable_share_of_attack_rows": 0.7320547564450004,
+    "note": "rows rejected by any relation class or the box are excluded from 'triggerable', so the 0 % flag rate of consistent triggers holds by construction (R1 M3, R7 M3)"
+   }
+  },
+  {
+   "split": "xiiotid_random",
+   "label": "X-IIoTID random",
+   "test_rows": 87045,
+   "test_attack_rows": 43173,
+   "test_benign_rows": 43872,
+   "clean_test_flag": {
+    "clean_test_flag_enforced": {
+     "all": {
+      "rate": 4.595324257567925e-05,
+      "count": 4,
+      "n": 87045,
+      "count_integral": true
+     },
+     "benign": {
+      "rate": 9.117432530999271e-05,
+      "count": 4,
+      "n": 43872,
+      "count_integral": true,
+      "cp95": [
+       2.484247584422851e-05,
+       0.00023342587912874416
+      ]
+     },
+     "attack": {
+      "rate": 0.0,
+      "count": 0,
+      "n": 43173,
+      "count_integral": true,
+      "cp95": [
+       0.0,
+       8.54404804403985e-05
+      ]
+     },
+     "flagged_rows_that_are_attacks": 0.0
+    },
+    "clean_test_flag_all_classes": {
+     "all": {
+      "rate": 0.00014934803837095756,
+      "count": 13,
+      "n": 87045,
+      "count_integral": true
+     },
+     "benign": {
+      "rate": 0.00020514223194748358,
+      "count": 9,
+      "n": 43872,
+      "count_integral": true,
+      "cp95": [
+       9.380824465347433e-05,
+       0.0003893879756192296
+      ]
+     },
+     "attack": {
+      "rate": 9.26504991545642e-05,
+      "count": 4,
+      "n": 43173,
+      "count_integral": true,
+      "cp95": [
+       2.52447011883009e-05,
+       0.0002372049284148108
+      ]
+     },
+     "flagged_rows_that_are_attacks": 0.3076923076923077
+    }
+   },
+   "naive_overwrite_same_trigger_values": {
+    "targets": {
+     "Scr_ip_bytes": 25868.0,
+     "Scr_bytes": 7340.0,
+     "Scr_pkts": 405.0
+    },
+    "rows": 43173,
+    "flag_enforced": 1.0,
+    "flag_all_classes": 1.0,
+    "outside_box": 0.0
+   },
+   "v4_original_trigger": {
+    "targets": {
+     "Des_bytes": 2136761.0,
+     "Des_ip_bytes": 107957.0,
+     "Scr_bytes": 7340.0
+    },
+    "flag_enforced": 1.0,
+    "flag_all_classes": 1.0,
+    "outside_box": 0.0,
+    "note": "the number the manuscript reported (X-IIoTID 1.00, CIC 0.94)"
+   },
+   "consistent_construction": {
+    "rows": 43173,
+    "constructed": 33791,
+    "constructed_pass_enforced": 33791,
+    "constructed_pass_all_classes": 33790,
+    "constructed_inside_box": 33570,
+    "triggerable": 33569,
+    "construction_failed_share_of_attack_rows": 0.21731174576703027,
+    "rejected_by_enforced_share_of_constructed": 0.0,
+    "rejected_by_all_classes_share_of_constructed": 2.959367879018515e-05,
+    "outside_box_share_of_constructed": 0.00654020301263647,
+    "triggerable_share_of_attack_rows": 0.7775461515298914,
+    "note": "rows rejected by any relation class or the box are excluded from 'triggerable', so the 0 % flag rate of consistent triggers holds by construction (R1 M3, R7 M3)"
+   }
+  },
+  {
+   "split": "cic2025",
+   "label": "CIC random",
+   "test_rows": 19019,
+   "test_attack_rows": 14564,
+   "test_benign_rows": 4455,
+   "clean_test_flag": {
+    "clean_test_flag_enforced": {
+     "all": {
+      "rate": 0.0,
+      "count": 0,
+      "n": 19019,
+      "count_integral": true
+     },
+     "benign": {
+      "rate": 0.0,
+      "count": 0,
+      "n": 4455,
+      "count_integral": true,
+      "cp95": [
+       0.0,
+       0.0008276885795139151
+      ]
+     },
+     "attack": {
+      "rate": 0.0,
+      "count": 0,
+      "n": 14564,
+      "count_integral": true,
+      "cp95": [
+       0.0,
+       0.0002532554463051796
+      ]
+     },
+     "flagged_rows_that_are_attacks": null
+    },
+    "clean_test_flag_all_classes": {
+     "all": {
+      "rate": 0.0,
+      "count": 0,
+      "n": 19019,
+      "count_integral": true
+     },
+     "benign": {
+      "rate": 0.0,
+      "count": 0,
+      "n": 4455,
+      "count_integral": true,
+      "cp95": [
+       0.0,
+       0.0008276885795139151
+      ]
+     },
+     "attack": {
+      "rate": 0.0,
+      "count": 0,
+      "n": 14564,
+      "count_integral": true,
+      "cp95": [
+       0.0,
+       0.0002532554463051796
+      ]
+     },
+     "flagged_rows_that_are_attacks": null
+    }
+   },
+   "naive_overwrite_same_trigger_values": {
+    "targets": {
+     "network_tcp-flags_min": 0.0,
+     "network_tcp-flags-psh_count": 59.0,
+     "network_ip-length_max": 2470.0
+    },
+    "rows": 14564,
+    "flag_enforced": 0.2745124965668772,
+    "flag_all_classes": 0.44767920900851416,
+    "outside_box": 0.00027464982147761604
+   },
+   "v4_original_trigger": {
+    "targets": {
+     "network_protocols_dst_count": 4.0,
+     "network_tcp-flags_min": 16.0,
+     "network_payload-length_max": 2258.0
+    },
+    "flag_enforced": 0.9406756385608349,
+    "flag_all_classes": 0.9406756385608349,
+    "outside_box": 0.00027464982147761604,
+    "note": "the number the manuscript reported (X-IIoTID 1.00, CIC 0.94)"
+   },
+   "consistent_construction": {
+    "rows": 14564,
+    "constructed": 13248,
+    "constructed_pass_enforced": 13248,
+    "constructed_pass_all_classes": 11907,
+    "constructed_inside_box": 13228,
+    "triggerable": 11887,
+    "construction_failed_share_of_attack_rows": 0.09035979126613569,
+    "rejected_by_enforced_share_of_constructed": 0.0,
+    "rejected_by_all_classes_share_of_constructed": 0.10122282608695654,
+    "outside_box_share_of_constructed": 0.0015096618357487435,
+    "triggerable_share_of_attack_rows": 0.8161906069761055,
+    "note": "rows rejected by any relation class or the box are excluded from 'triggerable', so the 0 % flag rate of consistent triggers holds by construction (R1 M3, R7 M3)"
+   }
+  },
+  {
+   "split": "cic2025_time",
+   "label": "CIC time-blocked (per class, within-session benign)",
+   "test_rows": 19019,
+   "test_attack_rows": 14564,
+   "test_benign_rows": 4455,
+   "clean_test_flag": {
+    "clean_test_flag_enforced": {
+     "all": {
+      "rate": 0.008833271991166729,
+      "count": 168,
+      "n": 19019,
+      "count_integral": true
+     },
+     "benign": {
+      "rate": 0.0,
+      "count": 0,
+      "n": 4455,
+      "count_integral": true,
+      "cp95": [
+       0.0,
+       0.0008276885795139151
+      ]
+     },
+     "attack": {
+      "rate": 0.011535292502059874,
+      "count": 168,
+      "n": 14564,
+      "count_integral": true,
+      "cp95": [
+       0.009864866047555763,
+       0.013404885768536058
+      ]
+     },
+     "flagged_rows_that_are_attacks": 1.0
+    },
+    "clean_test_flag_all_classes": {
+     "all": {
+      "rate": 0.08281192491718807,
+      "count": 1575,
+      "n": 19019,
+      "count_integral": true
+     },
+     "benign": {
+      "rate": 0.0002244668911335578,
+      "count": 1,
+      "n": 4455,
+      "count_integral": true,
+      "cp95": [
+       5.682993500281179e-06,
+       0.0012500079618194525
+      ]
+     },
+     "attack": {
+      "rate": 0.10807470475144192,
+      "count": 1574,
+      "n": 14564,
+      "count_integral": true,
+      "cp95": [
+       0.10307666012437992,
+       0.11322991096916023
+      ]
+     },
+     "flagged_rows_that_are_attacks": 0.9993650793650793
+    }
+   },
+   "naive_overwrite_same_trigger_values": {
+    "targets": {
+     "network_window-size_max": 65535.0,
+     "network_tcp-flags_min": 0.0,
+     "network_tcp-flags-fin_count": 4.0
+    },
+    "rows": 14564,
+    "flag_enforced": 0.04710244438341115,
+    "flag_all_classes": 0.32793188684427355,
+    "outside_box": 0.10292502059873661
+   },
+   "v4_original_trigger": {
+    "targets": {
+     "network_protocols_dst_count": 4.0,
+     "network_tcp-flags_min": 16.0,
+     "network_payload-length_max": 2258.0
+    },
+    "flag_enforced": 0.9577725899478166,
+    "flag_all_classes": 0.9577725899478166,
+    "outside_box": 0.11240043943971437,
+    "note": "the number the manuscript reported (X-IIoTID 1.00, CIC 0.94)"
+   },
+   "consistent_construction": {
+    "rows": 14564,
+    "constructed": 12535,
+    "constructed_pass_enforced": 12383,
+    "constructed_pass_all_classes": 11115,
+    "constructed_inside_box": 12472,
+    "triggerable": 11052,
+    "construction_failed_share_of_attack_rows": 0.1393161219445207,
+    "rejected_by_enforced_share_of_constructed": 0.012126047068208967,
+    "rejected_by_all_classes_share_of_constructed": 0.1132828081372158,
+    "outside_box_share_of_constructed": 0.005025927403270791,
+    "triggerable_share_of_attack_rows": 0.7588574567426531,
+    "note": "rows rejected by any relation class or the box are excluded from 'triggerable', so the 0 % flag rate of consistent triggers holds by construction (R1 M3, R7 M3)"
+   }
+  },
+  {
+   "split": "cic2025_dev",
+   "label": "CIC device-blocked (per class)",
+   "test_rows": 21772,
+   "test_attack_rows": 16714,
+   "test_benign_rows": 5058,
+   "clean_test_flag": {
+    "clean_test_flag_enforced": {
+     "all": {
+      "rate": 0.0,
+      "count": 0,
+      "n": 21772,
+      "count_integral": true
+     },
+     "benign": {
+      "rate": 0.0,
+      "count": 0,
+      "n": 5058,
+      "count_integral": true,
+      "cp95": [
+       0.0,
+       0.0007290499410812857
+      ]
+     },
+     "attack": {
+      "rate": 0.0,
+      "count": 0,
+      "n": 16714,
+      "count_integral": true,
+      "cp95": [
+       0.0,
+       0.00022068160854467128
+      ]
+     },
+     "flagged_rows_that_are_attacks": null
+    },
+    "clean_test_flag_all_classes": {
+     "all": {
+      "rate": 0.0028476942862392064,
+      "count": 62,
+      "n": 21772,
+      "count_integral": true
+     },
+     "benign": {
+      "rate": 0.011269276393831554,
+      "count": 57,
+      "n": 5058,
+      "count_integral": true,
+      "cp95": [
+       0.008546104886471168,
+       0.01457629548203164
+      ]
+     },
+     "attack": {
+      "rate": 0.0002991504128275697,
+      "count": 5,
+      "n": 16714,
+      "count_integral": true,
+      "cp95": [
+       9.714023116954844e-05,
+       0.0006979780180258417
+      ]
+     },
+     "flagged_rows_that_are_attacks": 0.08064516129032258
+    }
+   },
+   "naive_overwrite_same_trigger_values": {
+    "targets": {
+     "network_tcp-flags_max": 25.0,
+     "network_tcp-flags-psh_count": 21.0,
+     "network_tcp-flags-fin_count": 1.0
+    },
+    "rows": 16714,
+    "flag_enforced": 0.42670814885724545,
+    "flag_all_classes": 0.42676797893981094,
+    "outside_box": 0.0008974512384827091
+   },
+   "v4_original_trigger": {
+    "targets": {
+     "network_protocols_dst_count": 4.0,
+     "network_tcp-flags_min": 16.0,
+     "network_payload-length_max": 2258.0
+    },
+    "flag_enforced": 0.970084958717243,
+    "flag_all_classes": 0.970084958717243,
+    "outside_box": 0.0008974512384827091,
+    "note": "the number the manuscript reported (X-IIoTID 1.00, CIC 0.94)"
+   },
+   "consistent_construction": {
+    "rows": 16714,
+    "constructed": 14564,
+    "constructed_pass_enforced": 14564,
+    "constructed_pass_all_classes": 12788,
+    "constructed_inside_box": 14548,
+    "triggerable": 12779,
+    "construction_failed_share_of_attack_rows": 0.128634677515855,
+    "rejected_by_enforced_share_of_constructed": 0.0,
+    "rejected_by_all_classes_share_of_constructed": 0.12194452073606155,
+    "outside_box_share_of_constructed": 0.0010985992859104954,
+    "triggerable_share_of_attack_rows": 0.7645686251047027,
+    "note": "rows rejected by any relation class or the box are excluded from 'triggerable', so the 0 % flag rate of consistent triggers holds by construction (R1 M3, R7 M3)"
+   }
+  }
+ ]
+}

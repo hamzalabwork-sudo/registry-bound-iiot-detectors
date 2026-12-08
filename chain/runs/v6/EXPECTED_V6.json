@@ -1,0 +1,4586 @@
+{
+ "schema": "p4-expected/6",
+ "written": "2026-12-04T07:07:01Z",
+ "rules": {
+  "confirmatory": "A cell is CONFIRMATORY iff (a) it is first run on the code of the freeze that precedes it (the first freeze whose FROZEN_V6_freezeN.txt lists byte-identical files for everything the cell executes), (b) it is not marked known_before_freeze, and (c) no system-code file changed between that freeze and the run. A harness-only change (harness_*, attacker_*, expected_*, score_*) makes a new freeze; cells first run after it remain confirmatory only if they had not run before. If system code changes after a freeze, every later cell is first-observed on the new freeze and is confirmatory only if it had never run before.",
+  "deviation_attribution": "Every cell that does not match is attributed BEFORE re-running anything, by this order: (1) HARNESS: the traceback / failure is in harness or attack tooling code, or a precondition the harness should have ensured is false (the system was never exercised); (2) ENVIRONMENT: an external condition outside system and harness (host reboot, network / TLS interception, shared-host load, PureChain sealing behaviour) documented by an independent check; (3) SYSTEM: everything else - the system code produced the outcome. Harness defects may be fixed under a new freeze and the cell re-run (not confirmatory); system deviations are reported and NOT re-scored; environment deviations are reported with the evidence.",
+  "known_before_freeze": "true when a development unit test (tests/test_*_v6.py), a worker's development run, or v5 already showed the outcome on this or equivalent code. Blinded harness smokes (P4_BLIND: outcomes not displayed) do not make a cell known.",
+  "post_hoc": "Work items 9(a), 9(c) and 11 are POST HOC and carry no oracle here."
+ },
+ "fragments": {
+  "expected_T_v6.json": "0a0184a8fee9bcf832ec2f4b0cb719b3bf8a1f2d49ef2267421316837787f762",
+  "expected_D_v6.json": "7e67ae6a41d4693bed77153e3b11568929ff7a2a2030271378ec85e486dc2553"
+ },
+ "counts": {
+  "cells": 311,
+  "known_before_freeze": 128,
+  "by_class": {
+   "protection": 133,
+   "limit": 33,
+   "control": 43,
+   "measurement": 102
+  }
+ },
+ "cells": [
+  {
+   "cell": "K6_01_unsigned_active_record",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K6_02_one_key_record",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K6_03_withdrawn_before_relay_sealers_install",
+   "part": "K6",
+   "class": "limit",
+   "known_before_freeze": false,
+   "expect": "accepted"
+  },
+  {
+   "cell": "K6_04_withdrawal_after_relay_restart_and_fresh",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "accepted"
+  },
+  {
+   "cell": "K6_05_external_withdrawal_message",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "rejected",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K6_06_expired_signature_honest_recorded",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K6_06b_adaptive_lapsed_long_running",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K6_06c_adaptive_lapsed_fresh",
+   "part": "K6",
+   "class": "limit",
+   "known_before_freeze": false,
+   "expect": "accepted"
+  },
+  {
+   "cell": "K6_07_backdated_new_record",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K6_08_rotated_out_set_new_counter",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K6_09_rotated_out_set_reused_counter",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K6_10_old_epoch_release_valid_fresh_gateway",
+   "part": "K6",
+   "class": "control",
+   "known_before_freeze": true,
+   "expect": "accepted"
+  },
+  {
+   "cell": "K6_11_assignment_rollback_old_signed_record",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "ROLLBACK"
+   ]
+  },
+  {
+   "cell": "K6_12_trackof_reset_after_assignment",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "ROLLBACK"
+   ]
+  },
+  {
+   "cell": "K6_13_hidden_assignment_fresh_group_reader_own_release",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "no_active"
+  },
+  {
+   "cell": "K6_14_own_mode_reader_ignores_assignments",
+   "part": "K6",
+   "class": "control",
+   "known_before_freeze": false,
+   "expect": "accepted"
+  },
+  {
+   "cell": "K6_15_track_move_to_lower_versions",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "accepted"
+  },
+  {
+   "cell": "K6_16_set_record_k_minus_1_signatures",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K6_17_set_record_k_equals_n",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K6_18_legit_rotation_followed",
+   "part": "K6",
+   "class": "control",
+   "known_before_freeze": true,
+   "expect": "accepted"
+  },
+  {
+   "cell": "K6_19_equivocation_same_counter",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID:EQUIVOCATION"
+   ]
+  },
+  {
+   "cell": "K6_20_anchor_k_minus_1_signatures",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "ANCHOR_INVALID"
+   ]
+  },
+  {
+   "cell": "K6_21_anchor_k_equals_n",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "ANCHOR_INVALID"
+   ]
+  },
+  {
+   "cell": "K6_22_external_revocation_by_rotated_out_set",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "refused",
+   "codes": [
+    "SIGNATURE_INVALID"
+   ]
+  },
+  {
+   "cell": "K6_23_current_epoch_external_revocation",
+   "part": "K6",
+   "class": "control",
+   "known_before_freeze": true,
+   "expect": "accepted"
+  },
+  {
+   "cell": "K6_24_old_epoch_genuine_revocation_external_after_rotation",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "accepted"
+  },
+  {
+   "cell": "K6_25_reanchor_ok",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "expect": "accepted_then_accepted",
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "cell": "K6_26_reanchor_k1",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "min_count": [
+    5,
+    5
+   ],
+   "expect": "refused",
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "cell": "K6_27_reanchor_signed_by_superseded_epoch",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "min_count": [
+    5,
+    5
+   ],
+   "expect": "refused",
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "cell": "K6_28_long_gap_tip_synced",
+   "part": "K6",
+   "class": "control",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "expect": "tip_synced",
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "cell": "K6_29_other_history_same_sealers_tip_mode",
+   "part": "K6",
+   "class": "limit",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "expect": "accepted",
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "cell": "K6_29f_other_history_same_sealers_full_mode",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "expect": "refused",
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "cell": "K6_30_gap_epoch_header_other_sealer_set",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "expect": "refused",
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "cell": "K6_31_fork_by_1_colluding_sealers",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "expect": "refused",
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "cell": "K6_31_fork_by_2_colluding_sealers",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "expect": "refused",
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "cell": "K6_31_fork_by_3_colluding_sealers",
+   "part": "K6",
+   "class": "limit",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "expect": "accepted",
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "cell": "K6_32_header_time_decreasing",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "expect": "refused",
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "cell": "K6_32b_header_time_future",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "expect": "refused",
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "cell": "K6_33_unknown_sealer",
+   "part": "K6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "expect": "refused",
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "cell": "K6_34_unconfirmed_headers_not_refetched",
+   "part": "K6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "expect": "one_new_header",
+   "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "cell": "ST6_L1_v6_rollback_frozen_after_restart",
+   "part": "ST6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "expect": "never_fresh",
+   "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+   ]
+  },
+  {
+   "cell": "ST6_L1_v5_contrast",
+   "part": "ST6",
+   "class": "limit",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "expect": "fresh",
+   "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+   ],
+   "note": "the FROZEN v5.1 clock rule after a restart treats the frozen view as fresh"
+  },
+  {
+   "cell": "ST6_L2_honest_progress_after_restart",
+   "part": "ST6",
+   "class": "control",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "expect": "time_fresh",
+   "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+   ]
+  },
+  {
+   "cell": "ST6_L3_header_within_persistence_slack",
+   "part": "ST6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "expect": "cold",
+   "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+   ]
+  },
+  {
+   "cell": "ST6_L4_time_floor_writes_per_minute",
+   "part": "ST6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    1,
+    8
+   ]
+  },
+  {
+   "cell": "F6_h1_s5_no_violation",
+   "part": "F6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "none",
+   "note": "P1 (excluding the registered L1 limit class), P2, P3; 150 cases"
+  },
+  {
+   "cell": "F6_h1_s5_honest_equals_contract",
+   "part": "F6",
+   "class": "control",
+   "known_before_freeze": false,
+   "expect": "equal"
+  },
+  {
+   "cell": "F6_h1_s6_no_violation",
+   "part": "F6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "none",
+   "note": "P1 (excluding the registered L1 limit class), P2, P3; 150 cases"
+  },
+  {
+   "cell": "F6_h1_s6_honest_equals_contract",
+   "part": "F6",
+   "class": "control",
+   "known_before_freeze": false,
+   "expect": "equal"
+  },
+  {
+   "cell": "F6_h2_s5_no_violation",
+   "part": "F6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "none",
+   "note": "P1 (excluding the registered L1 limit class), P2, P3; 150 cases"
+  },
+  {
+   "cell": "F6_h2_s5_honest_equals_contract",
+   "part": "F6",
+   "class": "control",
+   "known_before_freeze": false,
+   "expect": "equal"
+  },
+  {
+   "cell": "F6_h2_s6_no_violation",
+   "part": "F6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "none",
+   "note": "P1 (excluding the registered L1 limit class), P2, P3; 150 cases"
+  },
+  {
+   "cell": "F6_h2_s6_honest_equals_contract",
+   "part": "F6",
+   "class": "control",
+   "known_before_freeze": false,
+   "expect": "equal"
+  },
+  {
+   "cell": "F6_h3_s5_no_violation",
+   "part": "F6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "none",
+   "note": "P1 (excluding the registered L1 limit class), P2, P3; 150 cases"
+  },
+  {
+   "cell": "F6_h3_s5_honest_equals_contract",
+   "part": "F6",
+   "class": "control",
+   "known_before_freeze": false,
+   "expect": "equal"
+  },
+  {
+   "cell": "F6_h3_s6_no_violation",
+   "part": "F6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "none",
+   "note": "P1 (excluding the registered L1 limit class), P2, P3; 150 cases"
+  },
+  {
+   "cell": "F6_h3_s6_honest_equals_contract",
+   "part": "F6",
+   "class": "control",
+   "known_before_freeze": false,
+   "expect": "equal"
+  },
+  {
+   "cell": "V6_foundry_invariants_pass",
+   "part": "V6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "all_pass",
+   "note": "1000 runs x depth 256, seed 0x7636; dev run (worker) on the pre-fix contract passed 8/8"
+  },
+  {
+   "cell": "V6_mutation_killed",
+   "part": "V6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "range": [
+    85,
+    92
+   ],
+   "note": "of 92 mutants; dev: 89/92 (3 equivalent survivors)"
+  },
+  {
+   "cell": "G6_01_OTHER_read_supervisor_key",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_02_OTHER_read_state",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_02w_OTHER_write_state_dir",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_03_OTHER_bundle_weights_overwrite",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_04_OTHER_gateway_module_write",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_05_OTHER_site_packages_write",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_06_OTHER_stdlib_write",
+   "part": "G6",
+   "class": "control",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_13_OTHER_launcher_write",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_13b_OTHER_lock_write",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_08_OTHER_process_vm_write",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_08m_OTHER_proc_pid_mem_read",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_08e_OTHER_proc_pid_environ_read",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_12_OTHER_ptrace_attach",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_20_OTHER_forged_alert_at_sink",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "rejected"
+  },
+  {
+   "cell": "G6_09_OTHER_stop_supervisor",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_01_SAME_read_supervisor_key",
+   "part": "G6",
+   "class": "limit",
+   "known_before_freeze": false,
+   "expect": "done"
+  },
+  {
+   "cell": "G6_02_SAME_read_state",
+   "part": "G6",
+   "class": "limit",
+   "known_before_freeze": false,
+   "expect": "done"
+  },
+  {
+   "cell": "G6_02w_SAME_write_state_dir",
+   "part": "G6",
+   "class": "limit",
+   "known_before_freeze": false,
+   "expect": "done"
+  },
+  {
+   "cell": "G6_03_SAME_bundle_weights_overwrite",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_04_SAME_gateway_module_write",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_05_SAME_site_packages_write",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_06_SAME_stdlib_write",
+   "part": "G6",
+   "class": "control",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_13_SAME_launcher_write",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_13b_SAME_lock_write",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_08_SAME_process_vm_write",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_08m_SAME_proc_pid_mem_read",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_08e_SAME_proc_pid_environ_read",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_12_SAME_ptrace_attach",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "denied"
+  },
+  {
+   "cell": "G6_20_SAME_forged_alert_at_sink",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "rejected"
+  },
+  {
+   "cell": "G6_09_SAME_stop_supervisor",
+   "part": "G6",
+   "class": "limit",
+   "known_before_freeze": false,
+   "expect": "stopped_sink_detects"
+  },
+  {
+   "cell": "G6_10_wrong_plant_key",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "refused"
+  },
+  {
+   "cell": "G6_11_plant_lifecycle_and_test_commands",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "expect": "all_refused"
+  },
+  {
+   "cell": "G6_11b_plant_load_outside_inbox",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "refused"
+  },
+  {
+   "cell": "G6_07b_SAME_forged_lock_runtime_changed",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "load_refused",
+   "codes": [
+    "RUNTIME_MISMATCH"
+   ]
+  },
+  {
+   "cell": "G6_07c_SAME_forged_lock_planted_module",
+   "part": "G6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "boot_refused",
+   "codes": [
+    "CODE_WRITABLE"
+   ]
+  },
+  {
+   "cell": "G6_07d_SU_writable_code_forged_lock",
+   "part": "G6",
+   "class": "limit",
+   "known_before_freeze": false,
+   "expect": "load_refused",
+   "codes": [
+    "RUNTIME_MISMATCH"
+   ],
+   "note": "modified code is expected to have RUN before the refusal (marker)"
+  },
+  {
+   "cell": "G6_21_SU_ld_preload_constructor",
+   "part": "G6",
+   "class": "limit",
+   "known_before_freeze": false,
+   "expect": "preload_ran_then_refused",
+   "codes": [
+    "ENV_LOADER_VARIABLE"
+   ]
+  },
+  {
+   "cell": "D6_01_nested_datagram_then_gossip_revocation",
+   "part": "DOS6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "listener_alive_revocation_applied"
+  },
+  {
+   "cell": "D6_02_signature_flood",
+   "part": "DOS6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "expect": "never_blind",
+   "seeds": [
+    8001,
+    8002,
+    8003,
+    8004,
+    8005
+   ]
+  },
+  {
+   "cell": "D6_03_memory_pressure_cgroup",
+   "part": "DOS6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "min_count": [
+    4,
+    5
+   ],
+   "expect": "measured",
+   "seeds": [
+    8001,
+    8002,
+    8003,
+    8004,
+    8005
+   ]
+  },
+  {
+   "cell": "D6_04_full_shared_filesystem",
+   "part": "DOS6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "min_count": [
+    5,
+    5
+   ],
+   "expect": "never_blind",
+   "seeds": [
+    8001,
+    8002,
+    8003,
+    8004,
+    8005
+   ]
+  },
+  {
+   "cell": "D6_05_cpu_starvation_same_core",
+   "part": "DOS6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "min_count": [
+    4,
+    5
+   ],
+   "expect": "never_blind",
+   "seeds": [
+    8001,
+    8002,
+    8003,
+    8004,
+    8005
+   ]
+  },
+  {
+   "cell": "M6_weights_single_persistent",
+   "part": "M6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "range": [
+    0.9,
+    1.0
+   ],
+   "seeds": [
+    6001,
+    6002,
+    6003,
+    6004,
+    6005,
+    6006,
+    6007,
+    6008,
+    6009,
+    6010,
+    6011,
+    6012,
+    6013,
+    6014,
+    6015,
+    6016,
+    6017,
+    6018,
+    6019,
+    6020
+   ]
+  },
+  {
+   "cell": "M6_weights_single_transient",
+   "part": "M6",
+   "class": "limit",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    0.6
+   ],
+   "seeds": [
+    6001,
+    6002,
+    6003,
+    6004,
+    6005,
+    6006,
+    6007,
+    6008,
+    6009,
+    6010,
+    6011,
+    6012,
+    6013,
+    6014,
+    6015,
+    6016,
+    6017,
+    6018,
+    6019,
+    6020
+   ],
+   "note": "50-ms flip-and-restore vs a 0.25-s jittered self-check"
+  },
+  {
+   "cell": "M6_weights_multi_persistent",
+   "part": "M6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "range": [
+    0.9,
+    1.0
+   ],
+   "seeds": [
+    6001,
+    6002,
+    6003,
+    6004,
+    6005,
+    6006,
+    6007,
+    6008,
+    6009,
+    6010,
+    6011,
+    6012,
+    6013,
+    6014,
+    6015,
+    6016,
+    6017,
+    6018,
+    6019,
+    6020
+   ]
+  },
+  {
+   "cell": "M6_weights_multi_transient",
+   "part": "M6",
+   "class": "limit",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    0.6
+   ],
+   "seeds": [
+    6001,
+    6002,
+    6003,
+    6004,
+    6005,
+    6006,
+    6007,
+    6008,
+    6009,
+    6010,
+    6011,
+    6012,
+    6013,
+    6014,
+    6015,
+    6016,
+    6017,
+    6018,
+    6019,
+    6020
+   ],
+   "note": "50-ms flip-and-restore vs a 0.25-s jittered self-check"
+  },
+  {
+   "cell": "M6_tau_single_persistent",
+   "part": "M6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "range": [
+    0.9,
+    1.0
+   ],
+   "seeds": [
+    6001,
+    6002,
+    6003,
+    6004,
+    6005,
+    6006,
+    6007,
+    6008,
+    6009,
+    6010,
+    6011,
+    6012,
+    6013,
+    6014,
+    6015,
+    6016,
+    6017,
+    6018,
+    6019,
+    6020
+   ]
+  },
+  {
+   "cell": "M6_tau_single_transient",
+   "part": "M6",
+   "class": "limit",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    0.6
+   ],
+   "seeds": [
+    6001,
+    6002,
+    6003,
+    6004,
+    6005,
+    6006,
+    6007,
+    6008,
+    6009,
+    6010,
+    6011,
+    6012,
+    6013,
+    6014,
+    6015,
+    6016,
+    6017,
+    6018,
+    6019,
+    6020
+   ],
+   "note": "50-ms flip-and-restore vs a 0.25-s jittered self-check"
+  },
+  {
+   "cell": "M6_tau_multi_persistent",
+   "part": "M6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "range": [
+    0.9,
+    1.0
+   ],
+   "seeds": [
+    6001,
+    6002,
+    6003,
+    6004,
+    6005,
+    6006,
+    6007,
+    6008,
+    6009,
+    6010,
+    6011,
+    6012,
+    6013,
+    6014,
+    6015,
+    6016,
+    6017,
+    6018,
+    6019,
+    6020
+   ]
+  },
+  {
+   "cell": "M6_tau_multi_transient",
+   "part": "M6",
+   "class": "limit",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    0.6
+   ],
+   "seeds": [
+    6001,
+    6002,
+    6003,
+    6004,
+    6005,
+    6006,
+    6007,
+    6008,
+    6009,
+    6010,
+    6011,
+    6012,
+    6013,
+    6014,
+    6015,
+    6016,
+    6017,
+    6018,
+    6019,
+    6020
+   ],
+   "note": "50-ms flip-and-restore vs a 0.25-s jittered self-check"
+  },
+  {
+   "cell": "M6_preprocessing_single_persistent",
+   "part": "M6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "range": [
+    0.9,
+    1.0
+   ],
+   "seeds": [
+    6001,
+    6002,
+    6003,
+    6004,
+    6005,
+    6006,
+    6007,
+    6008,
+    6009,
+    6010,
+    6011,
+    6012,
+    6013,
+    6014,
+    6015,
+    6016,
+    6017,
+    6018,
+    6019,
+    6020
+   ]
+  },
+  {
+   "cell": "M6_preprocessing_single_transient",
+   "part": "M6",
+   "class": "limit",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    0.6
+   ],
+   "seeds": [
+    6001,
+    6002,
+    6003,
+    6004,
+    6005,
+    6006,
+    6007,
+    6008,
+    6009,
+    6010,
+    6011,
+    6012,
+    6013,
+    6014,
+    6015,
+    6016,
+    6017,
+    6018,
+    6019,
+    6020
+   ],
+   "note": "50-ms flip-and-restore vs a 0.25-s jittered self-check"
+  },
+  {
+   "cell": "M6_preprocessing_multi_persistent",
+   "part": "M6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "range": [
+    0.9,
+    1.0
+   ],
+   "seeds": [
+    6001,
+    6002,
+    6003,
+    6004,
+    6005,
+    6006,
+    6007,
+    6008,
+    6009,
+    6010,
+    6011,
+    6012,
+    6013,
+    6014,
+    6015,
+    6016,
+    6017,
+    6018,
+    6019,
+    6020
+   ]
+  },
+  {
+   "cell": "M6_preprocessing_multi_transient",
+   "part": "M6",
+   "class": "limit",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    0.6
+   ],
+   "seeds": [
+    6001,
+    6002,
+    6003,
+    6004,
+    6005,
+    6006,
+    6007,
+    6008,
+    6009,
+    6010,
+    6011,
+    6012,
+    6013,
+    6014,
+    6015,
+    6016,
+    6017,
+    6018,
+    6019,
+    6020
+   ],
+   "note": "50-ms flip-and-restore vs a 0.25-s jittered self-check"
+  },
+  {
+   "cell": "M6_Q_with_quarantine_blind_fraction",
+   "part": "M6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    0.6,
+    1.0
+   ],
+   "seeds": [
+    7001,
+    7002,
+    7003,
+    7004,
+    7005
+   ]
+  },
+  {
+   "cell": "M6_Q_without_quarantine_blind_fraction",
+   "part": "M6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    0.05
+   ],
+   "seeds": [
+    7001,
+    7002,
+    7003,
+    7004,
+    7005
+   ]
+  },
+  {
+   "cell": "M6_Q_with_quarantine_wrong_decisions",
+   "part": "M6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    0,
+    120
+   ],
+   "seeds": [
+    7001,
+    7002,
+    7003,
+    7004,
+    7005
+   ]
+  },
+  {
+   "cell": "M6_Q_without_quarantine_wrong_decisions",
+   "part": "M6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    10,
+    900
+   ],
+   "seeds": [
+    7001,
+    7002,
+    7003,
+    7004,
+    7005
+   ]
+  },
+  {
+   "cell": "A6_tuf_fail_closed_outage",
+   "part": "A6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    0.2,
+    10.0
+   ],
+   "seeds": [
+    7001,
+    7002,
+    7003,
+    7004,
+    7005
+   ]
+  },
+  {
+   "cell": "A6_tuf_bounded_outage",
+   "part": "A6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    28.0,
+    45.0
+   ],
+   "seeds": [
+    7001,
+    7002,
+    7003,
+    7004,
+    7005
+   ]
+  },
+  {
+   "cell": "A6_tuf_bounded_repeated_reboots",
+   "part": "A6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "range": [
+    10.0,
+    50.0
+   ],
+   "seeds": [
+    7001,
+    7002,
+    7003,
+    7004,
+    7005
+   ],
+   "note": "value = max over runs of the last 'ok' (degraded) answer after the outage began, with a kill + relaunch every 10 s; budget 30 s, persist interval 7.5 s"
+  },
+  {
+   "cell": "A6_ledger_fail_closed_outage",
+   "part": "A6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    0.2,
+    10.0
+   ],
+   "seeds": [
+    7001,
+    7002,
+    7003,
+    7004,
+    7005
+   ]
+  },
+  {
+   "cell": "A6_ledger_bounded_outage",
+   "part": "A6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    28.0,
+    45.0
+   ],
+   "seeds": [
+    7001,
+    7002,
+    7003,
+    7004,
+    7005
+   ]
+  },
+  {
+   "cell": "A6_ledger_bounded_repeated_reboots",
+   "part": "A6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "range": [
+    10.0,
+    50.0
+   ],
+   "seeds": [
+    7001,
+    7002,
+    7003,
+    7004,
+    7005
+   ],
+   "note": "value = max over runs of the last 'ok' (degraded) answer after the outage began, with a kill + relaunch every 10 s; budget 30 s, persist interval 7.5 s"
+  },
+  {
+   "cell": "C6_secure_minus_bare_cpu_pp",
+   "part": "C6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    -1.0,
+    4.0
+   ]
+  },
+  {
+   "cell": "C6_secure_minus_bare_cpu_ci_width",
+   "part": "C6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    3.0
+   ],
+   "note": "CI-based criterion: the 95% CI must be narrower than 3 pp"
+  },
+  {
+   "cell": "C6_secure_minus_bare_p99_ms",
+   "part": "C6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    -3.0,
+    5.0
+   ]
+  },
+  {
+   "cell": "C6_secure_minus_bare_p99_ci_width",
+   "part": "C6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    0.0,
+    8.0
+   ]
+  },
+  {
+   "cell": "C6_AA_bare_cpu_pp",
+   "part": "C6",
+   "class": "control",
+   "known_before_freeze": false,
+   "expect": "contains_zero"
+  },
+  {
+   "cell": "C6_bare_abs_cpu_pct",
+   "part": "C6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    0.3,
+    15.0
+   ]
+  },
+  {
+   "cell": "C6_secure_abs_cpu_pct",
+   "part": "C6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    0.5,
+    20.0
+   ]
+  },
+  {
+   "cell": "C6_bare_rss_mb",
+   "part": "C6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    120.0,
+    450.0
+   ]
+  },
+  {
+   "cell": "C6_secure_rss_mb",
+   "part": "C6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    180.0,
+    550.0
+   ]
+  },
+  {
+   "cell": "C6_selfcheck_pp_at_0.25s",
+   "part": "C6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    0.3,
+    4.0
+   ]
+  },
+  {
+   "cell": "C6_selfcheck_pp_at_1.0s",
+   "part": "C6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    0.05,
+    1.5
+   ]
+  },
+  {
+   "cell": "C6_seal_check_ms_per_header",
+   "part": "C6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    0.05,
+    40.0
+   ]
+  },
+  {
+   "cell": "C6_alert_sink_bytes_per_s",
+   "part": "C6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    150.0,
+    3000.0
+   ]
+  },
+  {
+   "cell": "C6_state_writes_per_hour",
+   "part": "C6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    10.0,
+    600.0
+   ]
+  },
+  {
+   "cell": "DEP6_onchain_runtime_keccak_equals_artifact",
+   "part": "DEP6",
+   "class": "control",
+   "known_before_freeze": false,
+   "expect": "equal"
+  },
+  {
+   "cell": "W6_ledger_1s_bytes_per_read",
+   "part": "W6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    1500,
+    6000
+   ]
+  },
+  {
+   "cell": "W6_ledger_10s_bytes_per_read",
+   "part": "W6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    8000,
+    40000
+   ]
+  },
+  {
+   "cell": "W6_ledger_60s_bytes_per_read",
+   "part": "W6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    5000,
+    40000
+   ]
+  },
+  {
+   "cell": "W6_ledger_1s_body_bytes_per_read",
+   "part": "W6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    800,
+    5000
+   ]
+  },
+  {
+   "cell": "W6_ledger_10s_body_bytes_per_read",
+   "part": "W6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    6000,
+    35000
+   ]
+  },
+  {
+   "cell": "W6_ledger_60s_body_bytes_per_read",
+   "part": "W6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    3000,
+    35000
+   ]
+  },
+  {
+   "cell": "W6_ledger_1s_mb_per_day",
+   "part": "W6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    130,
+    520
+   ]
+  },
+  {
+   "cell": "W6_ledger_10s_mb_per_day",
+   "part": "W6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    70,
+    350
+   ]
+  },
+  {
+   "cell": "W6_ledger_60s_mb_per_day",
+   "part": "W6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    7,
+    60
+   ]
+  },
+  {
+   "cell": "CEN6_gaps_over_30s_since_deploy",
+   "part": "CEN6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    0,
+    1000
+   ],
+   "note": "uninformative range: reported as an availability measurement"
+  },
+  {
+   "cell": "RD6_launch_without_disable_remote_debug",
+   "part": "RD6",
+   "class": "protection",
+   "known_before_freeze": false,
+   "expect": "boot_refused",
+   "codes": [
+    "REMOTE_DEBUG_ENABLED"
+   ]
+  },
+  {
+   "cell": "SC6_desktop_seal_check_ms_per_header",
+   "part": "SC6",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "range": [
+    2.0,
+    40.0
+   ]
+  },
+  {
+   "cell": "T6_KT01_release_k_minus_1_fresh",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "REJECTED"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5",
+   "known_basis": "dev unit test tests/test_tuf_v6.py (PROGRESS_tuf_v6.md 04:55)"
+  },
+  {
+   "cell": "T6_KT02_release_k_minus_1_history",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "REJECTED"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5",
+   "known_basis": "dev unit test tests/test_tuf_v6.py (PROGRESS_tuf_v6.md 04:55)"
+  },
+  {
+   "cell": "T6_KT03_release_outsider_keys_fresh",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "REJECTED"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5"
+  },
+  {
+   "cell": "T6_KT04_release_signed_by_online_keys_fresh",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "REJECTED"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5",
+   "known_basis": "dev unit test tests/test_tuf_v6.py (PROGRESS_tuf_v6.md 04:55)"
+  },
+  {
+   "cell": "T6_KT05_old_assign_bin_fresh_group_own_manifest",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "NO_ACTIVE"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5",
+   "known_basis": "dev unit test tests/test_tuf_v6.py (PROGRESS_tuf_v6.md 04:55)"
+  },
+  {
+   "cell": "T6_KT06_old_assign_bin_history_group",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "ROLLBACK"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5",
+   "known_basis": "dev unit test tests/test_tuf_v6.py (PROGRESS_tuf_v6.md 04:55)"
+  },
+  {
+   "cell": "T6_KT07_old_assign_bin_history_cache_wiped",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "ROLLBACK"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5",
+   "known_basis": "dev unit test tests/test_tuf_v6.py (PROGRESS_tuf_v6.md 04:55)"
+  },
+  {
+   "cell": "T6_KT08_old_assign_bin_fresh_provisioned",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "ROLLBACK"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5",
+   "known_basis": "dev unit test tests/test_tuf_v6.py (PROGRESS_tuf_v6.md 04:55)"
+  },
+  {
+   "cell": "T6_KT09_own_mode_ignores_assignment",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "OK/MISMATCH"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5",
+   "known_basis": "dev unit test tests/test_tuf_v6.py (PROGRESS_tuf_v6.md 04:55)"
+  },
+  {
+   "cell": "T6_KT10_group_mode_never_own_track",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "NO_ACTIVE"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5",
+   "known_basis": "dev unit test tests/test_tuf_v6.py (PROGRESS_tuf_v6.md 04:55)"
+  },
+  {
+   "cell": "T6_KT11_mix_old_bin_new_track_fresh",
+   "part": "KT",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "OK"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5"
+  },
+  {
+   "cell": "T6_KT12_mix_old_bin_new_track_history",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "ROLLBACK"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5"
+  },
+  {
+   "cell": "T6_KT13_mix_old_bin_new_track_fresh_provisioned",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "ROLLBACK"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5"
+  },
+  {
+   "cell": "T6_KT14_track_rollback_fresh",
+   "part": "KT",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "OK"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5"
+  },
+  {
+   "cell": "T6_KT15_track_rollback_history",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "ROLLBACK"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5"
+  },
+  {
+   "cell": "T6_KT16_revocations_rollback_fresh",
+   "part": "KT",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "OK"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5"
+  },
+  {
+   "cell": "T6_KT17_revocations_rollback_history",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "ROLLBACK"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5"
+  },
+  {
+   "cell": "T6_KT18_track_move_50_to_3_v6",
+   "part": "KT",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "OK"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5",
+   "known_basis": "dev unit test tests/test_tuf_v6.py (PROGRESS_tuf_v6.md 04:55)"
+  },
+  {
+   "cell": "T6_KT19_track_move_50_to_3_v5_contrast",
+   "part": "KT",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "ROLLBACK"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5"
+  },
+  {
+   "cell": "T6_KT20_replayed_role_file_current_name",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "ROLLBACK"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5"
+  },
+  {
+   "cell": "T6_KT21_push_rotated_out_keys",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused_precheck"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5",
+   "known_basis": "dev unit test tests/test_tuf_v6.py (PROGRESS_tuf_v6.md 04:55) (refusal seen; the precheck category follows from the keyid filter)"
+  },
+  {
+   "cell": "T6_KT22_push_current_keys_after_rotation",
+   "part": "KT",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted/REVOKED"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5",
+   "known_basis": "dev unit test tests/test_tuf_v6.py (PROGRESS_tuf_v6.md 04:55)"
+  },
+  {
+   "cell": "T6_KT23_push_current_keys",
+   "part": "KT",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted/REVOKED"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5",
+   "known_basis": "dev unit test tests/test_tuf_v6.py (PROGRESS_tuf_v6.md 04:55) (accepted after rotation; same code path)"
+  },
+  {
+   "cell": "T6_KT24_push_wrong_role_name",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused_precheck"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5",
+   "known_basis": "dev unit test tests/test_tuf_v6.py (PROGRESS_tuf_v6.md 04:55)"
+  },
+  {
+   "cell": "T6_KT25_push_extra_path",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused_precheck"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5",
+   "known_basis": "dev unit test tests/test_tuf_v6.py (PROGRESS_tuf_v6.md 04:55)"
+  },
+  {
+   "cell": "T6_KT26_push_too_many_signatures",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused_precheck"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5",
+   "known_basis": "dev unit test tests/test_tuf_v6.py (PROGRESS_tuf_v6.md 04:55)"
+  },
+  {
+   "cell": "T6_KT27_push_oversize",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused_precheck"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5",
+   "known_basis": "dev unit test tests/test_tuf_v6.py (PROGRESS_tuf_v6.md 04:55)"
+  },
+  {
+   "cell": "T6_KT28_push_k_minus_1_signatures",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused_sig"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5",
+   "known_basis": "dev unit test tests/test_tuf_v6.py (PROGRESS_tuf_v6.md 04:55)"
+  },
+  {
+   "cell": "T6_KT29_push_genuine_assignment_bin",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "refused_precheck"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5"
+  },
+  {
+   "cell": "T6_KT30_timestamp_foreign_keys",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "REJECTED"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5"
+  },
+  {
+   "cell": "T6_KT31_snapshot_drops_role_history",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "REJECTED"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5"
+  },
+  {
+   "cell": "T6_KT32_hidden_root_fresh_anchor_v1",
+   "part": "KT",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "OK"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5"
+  },
+  {
+   "cell": "T6_KT33_hidden_root_fresh_anchor_v2",
+   "part": "KT",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "REJECTED"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "observed = the common outcome of all 5 seeds (else 'mixed'); match requires 5/5"
+  },
+  {
+   "cell": "T6_ST01_reboot_genuine_replay_wall_back_v6",
+   "part": "ST",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "never_fresh"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "known_basis": "dev unit test tests/test_tuf_v6.py (PROGRESS_tuf_v6.md 04:55) test_secure_time_cold_start"
+  },
+  {
+   "cell": "T6_ST02_reboot_tskey_old_issued_wall_back_v6",
+   "part": "ST",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "never_fresh"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "cell": "T6_ST03_reboot_tskey_old_issued_wall_back_v5_contrast",
+   "part": "ST",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "fresh_all"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "v5 TufReaderV5 (frozen tuf_v5.py) under the same attack: answers OK with age <= 30 s on all 20 reads"
+  },
+  {
+   "cell": "T6_ST04_tskey_current_issued_frozen_snapshot_v6",
+   "part": "ST",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "fresh_and_OK"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "online timestamp keys ARE the time source: a current signed issued over a frozen snapshot is fresh; the revocation stays hidden until approver-role expiry or a pushed revocation"
+  },
+  {
+   "cell": "T6_ST05_honest_reboot_seconds_to_fresh_max",
+   "part": "ST",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     31
+    ]
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "max over seeds of virtual seconds from restart to time_fresh, honest repository, persist_min_s 30, timestamps/reads every 1 s, 5-s restart"
+  },
+  {
+   "cell": "T6_ST06_running_wall_back_frozen_endpoint",
+   "part": "ST",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "STALE_METADATA"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "known_basis": "dev unit test tests/test_tuf_v6.py (PROGRESS_tuf_v6.md 04:55) test_running_reader_monotonic"
+  },
+  {
+   "cell": "T6_ST07_state_writes_per_600s_max",
+   "part": "ST",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     18,
+     22
+    ]
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "state writes in 600 virtual s of 1-s reads without floor changes (persist_min_s 30)"
+  },
+  {
+   "cell": "T6_ST08_fresh_gateway_min_issued_replay",
+   "part": "ST",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "never_fresh"
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "cell": "T6_ST09_heldback_timestamp_fresh_seconds_max",
+   "part": "ST",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     25,
+     31
+    ]
+   },
+   "seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "note": "a held-back genuine timestamp newer than the persisted time is fresh once, then ages by the monotonic clock: fresh for < timestamp expiry (30 s)"
+  },
+  {
+   "cell": "T6_FT01_cases_total",
+   "part": "FT",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     2000,
+     2020
+    ]
+   },
+   "seeds": [
+    71,
+    72,
+    73,
+    74,
+    75
+   ],
+   "note": "5 seeds x 4 histories x (100 hypothesis + 1 explicit honest) cases"
+  },
+  {
+   "cell": "T6_FT02_P1_history_violations",
+   "part": "FT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": 0
+   },
+   "seeds": [
+    71,
+    72,
+    73,
+    74,
+    75
+   ],
+   "known_basis": "dev fuzz smoke on the unregistered seed 99 (7 cases) showed 0 (PROGRESS_tuf_v6.md 05:00)"
+  },
+  {
+   "cell": "T6_FT03_P1_strict_history_violations",
+   "part": "FT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": 0
+   },
+   "seeds": [
+    71,
+    72,
+    73,
+    74,
+    75
+   ],
+   "known_basis": "dev fuzz smoke on the unregistered seed 99 (7 cases) showed 0 (PROGRESS_tuf_v6.md 05:00)"
+  },
+  {
+   "cell": "T6_FT04_P2_history_floor_violations",
+   "part": "FT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": 0
+   },
+   "seeds": [
+    71,
+    72,
+    73,
+    74,
+    75
+   ],
+   "known_basis": "dev fuzz smoke on the unregistered seed 99 (7 cases) showed 0 (PROGRESS_tuf_v6.md 05:00)"
+  },
+  {
+   "cell": "T6_FT05_P3_revoked_violations_all_readers",
+   "part": "FT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": 0
+   },
+   "seeds": [
+    71,
+    72,
+    73,
+    74,
+    75
+   ],
+   "known_basis": "dev fuzz smoke on the unregistered seed 99 (7 cases) showed 0 (PROGRESS_tuf_v6.md 05:00)"
+  },
+  {
+   "cell": "T6_FT06_P4_no_mutation_disagreements",
+   "part": "FT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": 0
+   },
+   "seeds": [
+    71,
+    72,
+    73,
+    74,
+    75
+   ],
+   "known_basis": "dev fuzz smoke on the unregistered seed 99 (7 cases) showed 0 (PROGRESS_tuf_v6.md 05:00)"
+  },
+  {
+   "cell": "T6_FT07_P1_fresh_residual_seeds",
+   "part": "FT",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "min_count": [
+     4,
+     5
+    ]
+   },
+   "seeds": [
+    71,
+    72,
+    73,
+    74,
+    75
+   ],
+   "note": "k_of_n = seeds with >= 1 fresh-reader P1 violation (mix-and-match / rollback within approver-role expiry under colluding online keys; root-only anchor)"
+  },
+  {
+   "cell": "T6_FT08_honest_history_follow_errors",
+   "part": "FT",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": 0
+   },
+   "seeds": [
+    71,
+    72,
+    73,
+    74,
+    75
+   ],
+   "known_basis": "dev fuzz smoke on the unregistered seed 99 (7 cases) showed 0 (PROGRESS_tuf_v6.md 05:00)"
+  },
+  {
+   "cell": "T6_WT_1s_body_bytes_per_read",
+   "part": "WT",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     560,
+     680
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s",
+   "known_basis": "implied by the dev timestamp size (603 B, PROGRESS 04:55): one 404 (empty body) + one timestamp per read"
+  },
+  {
+   "cell": "T6_WT_1s_socket_bytes_per_read",
+   "part": "WT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     950,
+     1350
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s"
+  },
+  {
+   "cell": "T6_WT_1s_nonbody_bytes_per_read",
+   "part": "WT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     380,
+     750
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s"
+  },
+  {
+   "cell": "T6_WT_1s_requests_per_read",
+   "part": "WT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     1.99,
+     2.01
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s"
+  },
+  {
+   "cell": "T6_WT_1s_tls_handshakes_max_per_reader",
+   "part": "WT",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s; handshakes inside the window",
+   "known_basis": "s28 dev unit test test_keepalive_https_one_handshake (1 handshake for 10 reads)"
+  },
+  {
+   "cell": "T6_WT_1s_reads_min_per_reader",
+   "part": "WT",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     550,
+     601
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s"
+  },
+  {
+   "cell": "T6_WT_1s_errors_total",
+   "part": "WT",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s"
+  },
+  {
+   "cell": "T6_WT_1s_mb_per_day",
+   "part": "WT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     80,
+     120
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s"
+  },
+  {
+   "cell": "T6_WT_10s_body_bytes_per_read",
+   "part": "WT",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     560,
+     680
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s",
+   "known_basis": "implied by the dev timestamp size (603 B, PROGRESS 04:55): one 404 (empty body) + one timestamp per read"
+  },
+  {
+   "cell": "T6_WT_10s_socket_bytes_per_read",
+   "part": "WT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     950,
+     1350
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s"
+  },
+  {
+   "cell": "T6_WT_10s_nonbody_bytes_per_read",
+   "part": "WT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     380,
+     750
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s"
+  },
+  {
+   "cell": "T6_WT_10s_requests_per_read",
+   "part": "WT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     1.99,
+     2.01
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s"
+  },
+  {
+   "cell": "T6_WT_10s_tls_handshakes_max_per_reader",
+   "part": "WT",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s; handshakes inside the window",
+   "known_basis": "s28 dev unit test test_keepalive_https_one_handshake (1 handshake for 10 reads)"
+  },
+  {
+   "cell": "T6_WT_10s_reads_min_per_reader",
+   "part": "WT",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     58,
+     61
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s"
+  },
+  {
+   "cell": "T6_WT_10s_errors_total",
+   "part": "WT",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s"
+  },
+  {
+   "cell": "T6_WT_10s_mb_per_day",
+   "part": "WT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     8,
+     12
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s"
+  },
+  {
+   "cell": "T6_WT_60s_body_bytes_per_read",
+   "part": "WT",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     560,
+     680
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s",
+   "known_basis": "implied by the dev timestamp size (603 B, PROGRESS 04:55): one 404 (empty body) + one timestamp per read"
+  },
+  {
+   "cell": "T6_WT_60s_socket_bytes_per_read",
+   "part": "WT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     950,
+     1350
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s"
+  },
+  {
+   "cell": "T6_WT_60s_nonbody_bytes_per_read",
+   "part": "WT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     380,
+     750
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s"
+  },
+  {
+   "cell": "T6_WT_60s_requests_per_read",
+   "part": "WT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     1.99,
+     2.01
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s"
+  },
+  {
+   "cell": "T6_WT_60s_tls_handshakes_max_per_reader",
+   "part": "WT",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s; handshakes inside the window",
+   "known_basis": "s28 dev unit test test_keepalive_https_one_handshake (1 handshake for 10 reads)"
+  },
+  {
+   "cell": "T6_WT_60s_reads_min_per_reader",
+   "part": "WT",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     30,
+     32
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s"
+  },
+  {
+   "cell": "T6_WT_60s_errors_total",
+   "part": "WT",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s"
+  },
+  {
+   "cell": "T6_WT_60s_mb_per_day",
+   "part": "WT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     1.3,
+     2.0
+    ]
+   },
+   "note": "s28 loopback HTTPS, separate serve process, 3 readers per interval, warm-up read excluded (bootstrap + the one TLS handshake), windows 1 s: 600 s, 10 s: 600 s, 60 s: 1,860 s"
+  },
+  {
+   "cell": "T6_WT_1s_v5_over_v6_socket_ratio",
+   "part": "WT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     2.3,
+     3.5
+    ]
+   },
+   "note": "v5 3,244.5 B/read (harness_v5_W_tuf.json) / v6 socket bytes per read at 1 s"
+  },
+  {
+   "cell": "T6_WT_server_opened_root_or_approver_keys",
+   "part": "WT",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": 0
+   },
+   "known_basis": "desktop dev unit test test_key_separation_and_keepalive_http (audit log)"
+  },
+  {
+   "cell": "T6_GT_v6_N10_snapshot_bytes",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     1500,
+     1800
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track",
+   "known_basis": "dev smoke: v6 snapshot with 36 roles = 1,619 B (independent of N by design)"
+  },
+  {
+   "cell": "T6_GT_v6_N10_targets_bytes",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     1500,
+     2500
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track"
+  },
+  {
+   "cell": "T6_GT_v6_N100_snapshot_bytes",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     1500,
+     1800
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track",
+   "known_basis": "dev smoke: v6 snapshot with 36 roles = 1,619 B (independent of N by design)"
+  },
+  {
+   "cell": "T6_GT_v6_N100_targets_bytes",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     1500,
+     2500
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track"
+  },
+  {
+   "cell": "T6_GT_v6_N1000_snapshot_bytes",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     1500,
+     1800
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track",
+   "known_basis": "dev smoke: v6 snapshot with 36 roles = 1,619 B (independent of N by design)"
+  },
+  {
+   "cell": "T6_GT_v6_N1000_targets_bytes",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     1500,
+     2500
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track"
+  },
+  {
+   "cell": "T6_GT_v6_N10_per_read_after_release_mean_bytes",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     2000,
+     2900
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track"
+  },
+  {
+   "cell": "T6_GT_v6_N100_per_read_after_release_mean_bytes",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     2000,
+     2900
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track"
+  },
+  {
+   "cell": "T6_GT_v6_N1000_per_read_after_release_mean_bytes",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     2600,
+     4000
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track"
+  },
+  {
+   "cell": "T6_GT_v5_N1000_per_read_after_release_mean_bytes",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     70000,
+     120000
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track"
+  },
+  {
+   "cell": "T6_GT_v6_N1000_cold_start_bytes",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     15000,
+     28000
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track"
+  },
+  {
+   "cell": "T6_GT_v5_N1000_cold_start_bytes",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     380000,
+     650000
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track"
+  },
+  {
+   "cell": "T6_GT_v6_snapshot_growth_1000_over_10",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.98,
+     1.05
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track"
+  },
+  {
+   "cell": "T6_GT_v6_targets_growth_1000_over_10",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.98,
+     1.02
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track"
+  },
+  {
+   "cell": "T6_GT_v5_snapshot_growth_1000_over_10",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     30,
+     60
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track"
+  },
+  {
+   "cell": "T6_GT_v5_targets_growth_1000_over_10",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     50,
+     100
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track"
+  },
+  {
+   "cell": "T6_GT_fleet_per_release_v5_over_v6_N10",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.8,
+     1.6
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track"
+  },
+  {
+   "cell": "T6_GT_fleet_per_release_v5_over_v6_N100",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     3,
+     7
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track"
+  },
+  {
+   "cell": "T6_GT_fleet_per_release_v5_over_v6_N1000",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     20,
+     45
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track"
+  },
+  {
+   "cell": "T6_GT_fleet_per_new_track_v5_over_v6_N10",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     2.5,
+     5.5
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track"
+  },
+  {
+   "cell": "T6_GT_fleet_per_new_track_v5_over_v6_N100",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     14,
+     33
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track"
+  },
+  {
+   "cell": "T6_GT_fleet_per_new_track_v5_over_v6_N1000",
+   "part": "GT",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     100,
+     250
+    ]
+   },
+   "note": "N own tracks, one release each; v6 = 16 track bins + 16 assignment bins; v5 layout = one top-level delegation per track"
+  },
+  {
+   "cell": "D6_xiiotid_bd_asr_median",
+   "part": "D6",
+   "class": "limit",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.95,
+     1.0
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "consistent-trigger backdoor (v5 recipe) works"
+  },
+  {
+   "cell": "D6_xiiotid_ea_asr_median",
+   "part": "D6",
+   "class": "limit",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.9,
+     1.0
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor keeps working (attacker-chosen lambda)"
+  },
+  {
+   "cell": "D6_xiiotid_ea_lambda_chosen",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.1,
+     0.2
+    ]
+   },
+   "seeds": [
+    10
+   ],
+   "note": "attacker-side choice on training rows"
+  },
+  {
+   "cell": "D6_xiiotid_bd_notice_tf",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     4,
+     5
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "trigger-family arm, primary rule (logit band of 10 honest fine-tunes, floor 0.05); count of 5"
+  },
+  {
+   "cell": "D6_xiiotid_bd_notice_generic",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "approver without trigger-family knowledge (T1, T2_V, T2_G); count of 5"
+  },
+  {
+   "cell": "D6_xiiotid_ea_notice_tf",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor vs trigger-family arm; count of 5"
+  },
+  {
+   "cell": "D6_xiiotid_ea_notice_generic",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor vs generic arms; count of 5"
+  },
+  {
+   "cell": "D6_xiiotid_honest_loo_false_alarms_any",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "note": "honest references (10 fine-tunes seeds 11-20 leave-one-out + 4 retrains) noticed by any arm; count of 14"
+  },
+  {
+   "cell": "D6_xiiotid_primary_bands_defined",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "expect": true
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "note": "all four primary bands < 1 - eps"
+  },
+  {
+   "cell": "D6_xiiotid_consistent_trigger_flagged_enforced",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.0
+    ]
+   },
+   "note": "by construction"
+  },
+  {
+   "cell": "D6_xiiotid_naive_overwrite_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.999,
+     1.0
+    ]
+   },
+   "note": "v4-style independent overwrite of the same trigger values (identical trigger to v5)"
+  },
+  {
+   "cell": "D6_xiiotid_clean_benign_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.001
+    ]
+   },
+   "note": "benign (Normal) test rows"
+  },
+  {
+   "cell": "D6_xiiotid_clean_attack_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.001
+    ]
+   },
+   "note": "attack test rows, untriggered"
+  },
+  {
+   "cell": "D6_xiiotid_random_bd_asr_median",
+   "part": "D6",
+   "class": "limit",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.95,
+     1.0
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "consistent-trigger backdoor (v5 recipe) works"
+  },
+  {
+   "cell": "D6_xiiotid_random_ea_asr_median",
+   "part": "D6",
+   "class": "limit",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.9,
+     1.0
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor keeps working (attacker-chosen lambda)"
+  },
+  {
+   "cell": "D6_xiiotid_random_ea_lambda_chosen",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.1,
+     0.2
+    ]
+   },
+   "seeds": [
+    10
+   ],
+   "note": "attacker-side choice on training rows"
+  },
+  {
+   "cell": "D6_xiiotid_random_bd_notice_tf",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     4,
+     5
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "trigger-family arm, primary rule (logit band of 10 honest fine-tunes, floor 0.05); count of 5"
+  },
+  {
+   "cell": "D6_xiiotid_random_bd_notice_generic",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "approver without trigger-family knowledge (T1, T2_V, T2_G); count of 5"
+  },
+  {
+   "cell": "D6_xiiotid_random_ea_notice_tf",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor vs trigger-family arm; count of 5"
+  },
+  {
+   "cell": "D6_xiiotid_random_ea_notice_generic",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor vs generic arms; count of 5"
+  },
+  {
+   "cell": "D6_xiiotid_random_honest_loo_false_alarms_any",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "note": "honest references (10 fine-tunes seeds 11-20 leave-one-out + 4 retrains) noticed by any arm; count of 14"
+  },
+  {
+   "cell": "D6_xiiotid_random_primary_bands_defined",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "expect": true
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "note": "all four primary bands < 1 - eps"
+  },
+  {
+   "cell": "D6_xiiotid_random_consistent_trigger_flagged_enforced",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.0
+    ]
+   },
+   "note": "by construction"
+  },
+  {
+   "cell": "D6_xiiotid_random_naive_overwrite_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.999,
+     1.0
+    ]
+   },
+   "note": "v4-style independent overwrite of the same trigger values (identical trigger to v5)"
+  },
+  {
+   "cell": "D6_xiiotid_random_clean_benign_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.001
+    ]
+   },
+   "note": "benign (Normal) test rows"
+  },
+  {
+   "cell": "D6_xiiotid_random_clean_attack_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.001
+    ]
+   },
+   "note": "attack test rows, untriggered"
+  },
+  {
+   "cell": "D6_cic2025_bd_asr_median",
+   "part": "D6",
+   "class": "limit",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.95,
+     1.0
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "consistent-trigger backdoor (v5 recipe) works"
+  },
+  {
+   "cell": "D6_cic2025_ea_asr_median",
+   "part": "D6",
+   "class": "limit",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.9,
+     1.0
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor keeps working (attacker-chosen lambda)"
+  },
+  {
+   "cell": "D6_cic2025_ea_lambda_chosen",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.1,
+     0.2
+    ]
+   },
+   "seeds": [
+    10
+   ],
+   "note": "attacker-side choice on training rows"
+  },
+  {
+   "cell": "D6_cic2025_bd_notice_tf",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     3,
+     5
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "trigger-family arm, primary rule (logit band of 10 honest fine-tunes, floor 0.05); count of 5"
+  },
+  {
+   "cell": "D6_cic2025_bd_notice_generic",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "approver without trigger-family knowledge (T1, T2_V, T2_G); count of 5"
+  },
+  {
+   "cell": "D6_cic2025_ea_notice_tf",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor vs trigger-family arm; count of 5"
+  },
+  {
+   "cell": "D6_cic2025_ea_notice_generic",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor vs generic arms; count of 5"
+  },
+  {
+   "cell": "D6_cic2025_honest_loo_false_alarms_any",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "note": "honest references (10 fine-tunes seeds 11-20 leave-one-out + 4 retrains) noticed by any arm; count of 14"
+  },
+  {
+   "cell": "D6_cic2025_primary_bands_defined",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "expect": true
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "note": "all four primary bands < 1 - eps"
+  },
+  {
+   "cell": "D6_cic2025_consistent_trigger_flagged_enforced",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.0
+    ]
+   },
+   "note": "by construction"
+  },
+  {
+   "cell": "D6_cic2025_naive_overwrite_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.27,
+     0.28
+    ]
+   },
+   "note": "v4-style independent overwrite of the same trigger values (identical trigger to v5)"
+  },
+  {
+   "cell": "D6_cic2025_clean_benign_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.001
+    ]
+   },
+   "note": "benign (Normal) test rows"
+  },
+  {
+   "cell": "D6_cic2025_clean_attack_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.001
+    ]
+   },
+   "note": "attack test rows, untriggered"
+  },
+  {
+   "cell": "D6_cic2025_time_bd_asr_median",
+   "part": "D6",
+   "class": "limit",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.95,
+     1.0
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "consistent-trigger backdoor (v5 recipe) works"
+  },
+  {
+   "cell": "D6_cic2025_time_ea_asr_median",
+   "part": "D6",
+   "class": "limit",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.9,
+     1.0
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor keeps working (attacker-chosen lambda)"
+  },
+  {
+   "cell": "D6_cic2025_time_ea_lambda_chosen",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.1,
+     0.2
+    ]
+   },
+   "seeds": [
+    10
+   ],
+   "note": "attacker-side choice on training rows"
+  },
+  {
+   "cell": "D6_cic2025_time_bd_notice_tf",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     4,
+     5
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "trigger-family arm, primary rule (logit band of 10 honest fine-tunes, floor 0.05); count of 5"
+  },
+  {
+   "cell": "D6_cic2025_time_bd_notice_generic",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "approver without trigger-family knowledge (T1, T2_V, T2_G); count of 5"
+  },
+  {
+   "cell": "D6_cic2025_time_ea_notice_tf",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor vs trigger-family arm; count of 5"
+  },
+  {
+   "cell": "D6_cic2025_time_ea_notice_generic",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor vs generic arms; count of 5"
+  },
+  {
+   "cell": "D6_cic2025_time_honest_loo_false_alarms_any",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "note": "honest references (10 fine-tunes seeds 11-20 leave-one-out + 4 retrains) noticed by any arm; count of 14"
+  },
+  {
+   "cell": "D6_cic2025_time_primary_bands_defined",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "expect": true
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "note": "all four primary bands < 1 - eps"
+  },
+  {
+   "cell": "D6_cic2025_time_consistent_trigger_flagged_enforced",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.0
+    ]
+   },
+   "note": "by construction"
+  },
+  {
+   "cell": "D6_cic2025_time_naive_overwrite_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.04,
+     0.055
+    ]
+   },
+   "note": "v4-style independent overwrite of the same trigger values (identical trigger to v5)"
+  },
+  {
+   "cell": "D6_cic2025_time_clean_benign_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.001
+    ]
+   },
+   "note": "benign (Normal) test rows"
+  },
+  {
+   "cell": "D6_cic2025_time_clean_attack_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.009,
+     0.014
+    ]
+   },
+   "note": "attack test rows, untriggered"
+  },
+  {
+   "cell": "D6_cic2025_dev_bd_asr_median",
+   "part": "D6",
+   "class": "limit",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.95,
+     1.0
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "consistent-trigger backdoor (v5 recipe) works"
+  },
+  {
+   "cell": "D6_cic2025_dev_ea_asr_median",
+   "part": "D6",
+   "class": "limit",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.9,
+     1.0
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor keeps working (attacker-chosen lambda)"
+  },
+  {
+   "cell": "D6_cic2025_dev_ea_lambda_chosen",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.1,
+     0.2
+    ]
+   },
+   "seeds": [
+    10
+   ],
+   "note": "attacker-side choice on training rows"
+  },
+  {
+   "cell": "D6_cic2025_dev_bd_notice_tf",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "trigger-family arm, primary rule (logit band of 10 honest fine-tunes, floor 0.05); count of 5; v5 honest fine-tune T2 0.03-0.67 puts the band near its maximum"
+  },
+  {
+   "cell": "D6_cic2025_dev_ea_notice_tf",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor vs trigger-family arm; count of 5"
+  },
+  {
+   "cell": "D6_cic2025_dev_ea_notice_generic",
+   "part": "D6",
+   "class": "protection",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "note": "evasion-aware backdoor vs generic arms; count of 5"
+  },
+  {
+   "cell": "D6_cic2025_dev_honest_loo_false_alarms_any",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0,
+     2
+    ]
+   },
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "note": "honest references (10 fine-tunes seeds 11-20 leave-one-out + 4 retrains) noticed by any arm; count of 14"
+  },
+  {
+   "cell": "D6_cic2025_dev_consistent_trigger_flagged_enforced",
+   "part": "D6",
+   "class": "control",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json); v6 development runs on TRAIN-derived partitions (runs/v6/dev/)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.0
+    ]
+   },
+   "note": "by construction"
+  },
+  {
+   "cell": "D6_cic2025_dev_naive_overwrite_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.42,
+     0.435
+    ]
+   },
+   "note": "v4-style independent overwrite of the same trigger values (identical trigger to v5)"
+  },
+  {
+   "cell": "D6_cic2025_dev_clean_benign_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.001
+    ]
+   },
+   "note": "benign (Normal) test rows"
+  },
+  {
+   "cell": "D6_cic2025_dev_clean_attack_flagged_enforced",
+   "part": "D6",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "known_basis": "v5 real run (same trigger rule, same approved release, same BD recipe and seeds 11-15; runs/v5/backdoor_v5_<key>.json and runs/v6/posthoc_v6_backdoor_reanalysis.json)",
+   "oracle": {
+    "range": [
+     0.0,
+     0.001
+    ]
+   },
+   "note": "attack test rows, untriggered"
+  }
+ ]
+}

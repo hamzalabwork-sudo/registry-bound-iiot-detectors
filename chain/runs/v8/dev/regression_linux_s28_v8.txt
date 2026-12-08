@@ -1,0 +1,20 @@
+v7 supervisor rc None 
+xv7 alert rc None 
+xv8 supervisor rc 2 P4FATAL KEY_MODE key file accessible to others: /home/s28/certus/paper4/v8/work/regr_b5_1796435640/v8/keys/supervisor.key mode 0o644
+.v8 alert rc 2 P4FATAL KEY_MODE /home/s28/certus/paper4/v8/work/regr_b5_1796435640/v8/keys/alert.key mode 0o644 (accessible to others)
+.control rc None 
+.v7 rc None 
+xv8 rc 2 P4FATAL CODE_UNTRUSTED 1 locked paths not on a secure path, e.g. the service account owns the launcher (uid 1026)
+.v7 {True: 'cd4b026e155d', False: 'cd4b026e155d'} provisioned cd4b026e155d
+xv8 {True: 'fe97ac61379d', False: 'e694c668dac9'} provisioned fe97ac61379d
+.v7 {'bad': [], 'n_bad': 0, 'uid_map': ['0', '1026', '1', '1000', '1803936', '3']}
+xv8 {'bad': ['owner uid 65534 not trusted (not attested as host root): /usr/lib/python3.13/json/decoder.py'], 'n_bad': 1, 'uid_map': ['0', '1026', '1', '1000', '1803936', '3']}
+.{'bad': [], 'n_bad': 0, 'uid_map': ['0', '1026', '1', '1000', '1803936', '3']}
+.
+=========================== short test summary info ============================
+XFAIL tests/test_regression_v8_linux.py::test_b5a_key_file_readable_by_others_refused[v7-supervisor] - v7 behaviour (the bug)
+XFAIL tests/test_regression_v8_linux.py::test_b5a_key_file_readable_by_others_refused[v7-alert] - v7 behaviour (the bug)
+XFAIL tests/test_regression_v8_linux.py::test_b5c_launch_without_flag_runs_secure_path_walk[v7] - v7 behaviour (the bug)
+XFAIL tests/test_regression_v8_linux.py::test_b5c_readonly_setting_is_part_of_runtime_id[v7] - v7 behaviour (the bug)
+XFAIL tests/test_regression_v8_linux.py::test_b5b_unattested_overflowuid_code_path_refused[v7] - v7 behaviour (the bug)
+7 passed, 5 xfailed in 298.10s (0:04:58)

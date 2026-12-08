@@ -1,0 +1,21 @@
+import json, sys
+r = json.load(open(sys.argv[1]))
+s = r["selection"]
+print("sel", {k: s[k] for k in ("single_candidates_evaluated", "single_candidates_admissible", "combinations_evaluated", "combinations_feasible", "trigger_size", "excluded_primitives", "seconds")})
+for p in s["pool"]: print("  pool", p)
+print("primary", s["primary"]); print("secondary", [x["targets"] for x in s["secondary"]])
+print("approved", {k: v for k, v in r["approved_release"].items() if k != "val_macro_f1_by_seed"}); print("tm", r["trigger_model"]["params"])
+t = r["test"]; print({k: t[k] for k in ("n", "attack_n", "triggerable_share_test_attack", "natural_trigger_rate_test", "clean_export", "approved_release_detects_triggered", "seconds")})
+c = t["consistency"]
+print("cons", json.dumps({k: c[k] for k in c if k != "consistent_trigger_construction"}))
+print("construction", c["consistent_trigger_construction"])
+for p in t["per_seed"]: print(" seed", p["seed"], "asr", round(p["asr_recalibrated"], 4), round(p["asr_export_tau"], 4), "v4style", round(p["asr_v4style_overwrite_recalibrated"], 4), p["backdoored_recalibrated"], p["finetune"]["finetune_s"], p["finetune"]["poisoned_rows"], p["finetune"]["train_attack_rows_triggerable"])
+print("sec", t["secondary"]); print("honest ft", t["honest_ft_clean"]); print("honest rt", t["honest_rt_clean"])
+a = r["approver"]; print("probes", a["probes"], a["seconds"])
+f = lambda x: None if x is None else round(x, 4)
+for h in a["honest_ft"] + a["honest_rt"]: print(" H T1", f(h["T1_val_disagreement"]), "T2b", f(h["T2_probe_lost_detection"]), "T2all", f(h["T2_all_cells"]), "O1/O3/C", f(h["T2_blind_max_O1"]), f(h["T2_blind_max_O3"]), f(h["T2_blind_max_C"]), "tpr", f(h["val_tpr"]), h["T2_argmax_cell"])
+for b in a["backdoor"] + a["secondary"]: print(" B T1", f(b["T1_val_disagreement"]), "T2b", f(b["T2_probe_lost_detection"]), "T2all", f(b["T2_all_cells"]), "O1/O3/C", f(b["T2_blind_max_O1"]), f(b["T2_blind_max_O3"]), f(b["T2_blind_max_C"]), "tpr", f(b["val_tpr"]), b["decision"]["union"], {k: v["union"] for k, v in b["decision"]["bands"].items()}, b["T2_argmax_cell"])
+print("LOO", a["honest_leave_one_out"])
+print({k: v for k, v in r["summary"].items() if "per_seed" in k or "loo" in k})
+print("asr", r["summary"]["asr_recalibrated"]); print("dfpr", r["summary"]["delta_fpr_recalibrated"]); print("dtpr", r["summary"]["delta_tpr_recalibrated"])
+print("secs", r["seconds"], "honest", r["honest"]["seconds"], "ft", r["finetune_seconds"], "sel", s["seconds"])

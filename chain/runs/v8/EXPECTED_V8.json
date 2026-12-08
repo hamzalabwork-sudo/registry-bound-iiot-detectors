@@ -1,0 +1,2530 @@
+{
+ "schema": "p4-expected/8",
+ "rules": {
+  "deviation_attribution": [
+   "1. A cell whose observed outcome differs from its oracle is a DIFF. Its cause is attributed AFTER looking at the result, by these rules, in this order.",
+   "2. SYSTEM deviation: ANY change that is (or would be) needed to SYSTEM code - lightclient_v8, tuf_v8, gateway_v8, launch_v8, boot_v8, provision_v8, and every older module they import (lightclient_v4-v7, tuf_v6/7, gateway_v6/7, formats_*, channel_*), the contract - or to the system's configuration defaults or deployment requirements is a SYSTEM deviation, EVEN IF the harness found it, even if the fix is small, and even if the harness also had a defect.",
+   "3. HARNESS deviation only if the system code, its defaults and the deployment procedure stay unchanged and the defect is in harness_v8*, netfault_v8, attacker_v8, verif_v8, diff_verify_v8, faultsearch_v8, the tests used as harness helpers (tests/test_regression_v8.py), expected_v8* or score_v8.",
+   "4. ENVIRONMENT deviation only for causes outside both (shared-host load, chain sealing behaviour, network, disappearing tool binaries); it must be shown with a recorded measurement, not assumed.",
+   "5. PREDICTION deviation: the system behaved as designed but the registered oracle was wrong. Reported as a DIFF; the oracle is never changed after the result.",
+   "6. Every re-run after any fix happens on a NEW freeze; a cell whose part ran on an earlier freeze is never confirmatory again (score_v8.py codes this rule)."
+  ],
+  "confirmatory_definition": "A registered cell is CONFIRMATORY iff (a) known_before_freeze is false, (b) its aggregate row comes from a result file whose recorded code hashes equal the freeze it names (confirmatory_code true), (c) that freeze is the FIRST freeze on which the cell's part ran (no earlier result file of that part in runs/v8/superseded/ and no result file naming an earlier freeze), and (d) the row is not a harness error. Coded in score_v8.py.",
+  "known_rule": "known_before_freeze = true for every outcome a development test or development run showed (regression tests run on v7 then v8, development seeds); a campaign cell re-run on NEW seeds whose outcome was only seen on development seeds is NOT known (v7 convention).",
+  "classes": {
+   "protection": "the fix prevents the attack / fault effect",
+   "limit": "the attack still succeeds (measured limit)",
+   "control": "honest behaviour still works / environment fact",
+   "contrast": "the v7 component on the same input (shows the cell can fail)",
+   "measurement": "numeric outcome with a range"
+  },
+  "post_hoc_not_registered": [
+   "A4 / A4b detector rebuild and metrics (runs/v8/detector/DETECTOR_V8.md), their registration on ModelRegistryV6 and end-to-end serve check (harness_v8b.py, rows PC8D_*)",
+   "A5 targeted bit search (faultsearch_v8.py search; live rows M8PH_*)",
+   "every row a harness writes without a registered cell (e.g. A8 per-run traces, recovery times, cost at 200 rows/s and above, saturation rates)"
+  ],
+  "blinded_smokes": "Before the freeze each harness part may be executed once with P4_BLIND set (outcomes hidden, results outside runs/); only harness errors and the presence of every registered cell are looked at.",
+  "oracle_tightness": "No range admits the opposite conclusion: every v8 protection cell requires 5/5 (20/20); every v7 contrast requires the defect in 5/5; time ranges exclude the v7 behaviour (A8: v8 flags within [6, 11] s with A_max = 10 s; the v7 contrast requires > A_max + 5 s or never)."
+ },
+ "cells": [
+  {
+   "cell": "K8_A1_head_1e9_refused",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused_fast",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "R6 headlie recipe; regression test; HEAD_IMPLAUSIBLE < 2 s, 0 headers"
+  },
+  {
+   "cell": "K8_A1_head_1e10_refused",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused_fast",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "R6 headlie recipe; regression test; HEAD_IMPLAUSIBLE < 2 s, 0 headers"
+  },
+  {
+   "cell": "K8_A1_head_2p62_refused",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused_fast",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "R6 headlie recipe; regression test; HEAD_IMPLAUSIBLE < 2 s, 0 headers"
+  },
+  {
+   "cell": "K8_A1_head_1e9_v7_contrast",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "not_refused_within_20s",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "regression test (v7 xfail): no answer within 20 s (killed subprocess)"
+  },
+  {
+   "cell": "K8_A1_head_2p62_v7_contrast",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "not_refused_within_20s",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "regression test (v7 xfail): no answer within 20 s (killed subprocess)"
+  },
+  {
+   "cell": "K8_A1_control_honest_head_accepted",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "dev headlie run (head 59 accepted)"
+  },
+  {
+   "cell": "K8_A1_oversized_big_v8",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused_capped",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "64 MiB body, no Content-Length"
+  },
+  {
+   "cell": "K8_A1_oversized_big_cl_v8",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused_capped",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "announced 64 MiB"
+  },
+  {
+   "cell": "K8_A1_oversized_big_v7",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "read_unbounded",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "v7 reads the whole body"
+  },
+  {
+   "cell": "K8_A1_oversized_big_cl_v7",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "read_unbounded",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "K8_A1_drip_node_v8",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "deadline",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "deadline 3 s, 1 byte / 0.5 s"
+  },
+  {
+   "cell": "K8_A1_drip_node_v7",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "still_in_flight_at_8s",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "K8_A1_push_during_stalled_read_v8",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted_while_read_stalled",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "blackhole node; push answered within 2 s"
+  },
+  {
+   "cell": "K8_A1_push_during_stalled_read_v7",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "blocked",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "reader lock held across network I/O"
+  },
+  {
+   "cell": "K8_A3_pushed_unrelayed_revocation_then_onchain_v8",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "revoked",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "R2 M3 scenario (anvil)"
+  },
+  {
+   "cell": "K8_A3_pushed_unrelayed_revocation_then_onchain_v7",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "v7: EQUIVOCATION refusal"
+  },
+  {
+   "cell": "K8_A3_cutoff_rotation_chain_v8",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "R2 M4 (anvil)"
+  },
+  {
+   "cell": "K8_A3_cutoff_rotation_chain_v7",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "v7 refuses every new-set push"
+  },
+  {
+   "cell": "K8_A3_carried_set_not_adopted",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "not_adopted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "K8_A3_chain_negative_k_minus_1_chain",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "K8_A3_chain_negative_wrong_counter_chain",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "K8_A3_chain_negative_outsider_signers",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "K8_A3_chain_negative_old_set_after_chain",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "push rule stays 'current set only'"
+  },
+  {
+   "cell": "K8_A3_revocation_survives_set_follow_failure_v8",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "revoked",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "sealers point `epoch` at an unverifiable set after a relayed epoch-0 revocation; revocation checked first"
+  },
+  {
+   "cell": "K8_A3_revocation_survives_set_follow_failure_v7",
+   "part": "K",
+   "file": "harness_v8_K.json",
+   "class": "contrast",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "v7 follows sets first: the read is refused and the revocation not seen"
+  },
+  {
+   "cell": "T8_A3_cutoff_root_chain_v8",
+   "part": "T",
+   "file": "harness_v8_T.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "regression test"
+  },
+  {
+   "cell": "T8_A3_cutoff_root_chain_v7",
+   "part": "T",
+   "file": "harness_v8_T.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "v7 refuses new-set keys"
+  },
+  {
+   "cell": "T8_A3_root_chain_negative_below_threshold_root",
+   "part": "T",
+   "file": "harness_v8_T.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "T8_A3_root_chain_negative_old_set_after_chain",
+   "part": "T",
+   "file": "harness_v8_T.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "T8_A3_root_chain_negative_new_set_without_chain",
+   "part": "T",
+   "file": "harness_v8_T.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "T8_A3_r2_scenario_control_v8",
+   "part": "T",
+   "file": "harness_v8_T.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "revoked",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "T8_A3_r2_scenario_control_v7",
+   "part": "T",
+   "file": "harness_v8_T.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "revoked",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "TUF has no counters: v7 passes too"
+  },
+  {
+   "cell": "T8_A1_drip_repository_v8",
+   "part": "T",
+   "file": "harness_v8_T.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "deadline",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "T8_A1_drip_repository_v7",
+   "part": "T",
+   "file": "harness_v8_T.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "still_in_flight_at_8s",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "T8_A1_oversized_repository_v8",
+   "part": "T",
+   "file": "harness_v8_T.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "refused_capped",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "not run in development on TUF"
+  },
+  {
+   "cell": "T8_A1_oversized_repository_v7",
+   "part": "T",
+   "file": "harness_v8_T.json",
+   "class": "contrast",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "read_unbounded",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "T8_A1_push_during_stalled_read_v8",
+   "part": "T",
+   "file": "harness_v8_T.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted_while_read_stalled",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "T8_A1_push_during_stalled_read_v7",
+   "part": "T",
+   "file": "harness_v8_T.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "blocked",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "A8_ledger_blackhole_fail_closed_v8",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "flag_and_blind_in_range",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "time to flag in [6, 11] s and time to blind in [6, 11] s (= flag); A_max 10 s, B_off 10 s, interval 1 s"
+  },
+  {
+   "cell": "A8_ledger_blackhole_fail_closed_v8_time_to_flag_median_s",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     6.0,
+     11.0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "A8_ledger_blackhole_fail_closed_v8_time_to_blind_median_s",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     6.0,
+     11.0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "A8_ledger_blackhole_bounded_v8",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "flag_and_blind_in_range",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "time to flag in [6, 11] s and time to blind in [16, 21.5] s (A_max + B_off); A_max 10 s, B_off 10 s, interval 1 s"
+  },
+  {
+   "cell": "A8_ledger_blackhole_bounded_v8_time_to_flag_median_s",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     6.0,
+     11.0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "A8_ledger_blackhole_bounded_v8_time_to_blind_median_s",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     16.0,
+     21.5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "A8_ledger_blackhole_bounded_v7",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "contrast",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "late_or_never",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "v7: flagged only after the read returns (blackhole: ~2 x 10 s socket timeouts; drip: never within the 25-s stall)"
+  },
+  {
+   "cell": "A8_ledger_drip_fail_closed_v8",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "flag_and_blind_in_range",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "time to flag in [6, 11] s and time to blind in [6, 11] s (= flag); A_max 10 s, B_off 10 s, interval 1 s"
+  },
+  {
+   "cell": "A8_ledger_drip_fail_closed_v8_time_to_flag_median_s",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     6.0,
+     11.0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "A8_ledger_drip_fail_closed_v8_time_to_blind_median_s",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     6.0,
+     11.0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "A8_ledger_drip_bounded_v8",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "flag_and_blind_in_range",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "time to flag in [6, 11] s and time to blind in [16, 21.5] s (A_max + B_off); A_max 10 s, B_off 10 s, interval 1 s"
+  },
+  {
+   "cell": "A8_ledger_drip_bounded_v8_time_to_flag_median_s",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     6.0,
+     11.0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "A8_ledger_drip_bounded_v8_time_to_blind_median_s",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     16.0,
+     21.5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "A8_ledger_drip_bounded_v7",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "contrast",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "late_or_never",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "v7: flagged only after the read returns (blackhole: ~2 x 10 s socket timeouts; drip: never within the 25-s stall)"
+  },
+  {
+   "cell": "A8_tuf_blackhole_fail_closed_v8",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "flag_and_blind_in_range",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "time to flag in [6, 11] s and time to blind in [6, 11] s (= flag); A_max 10 s, B_off 10 s, interval 1 s"
+  },
+  {
+   "cell": "A8_tuf_blackhole_fail_closed_v8_time_to_flag_median_s",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     6.0,
+     11.0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "A8_tuf_blackhole_fail_closed_v8_time_to_blind_median_s",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     6.0,
+     11.0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "A8_tuf_blackhole_bounded_v8",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "flag_and_blind_in_range",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "time to flag in [6, 11] s and time to blind in [16, 21.5] s (A_max + B_off); A_max 10 s, B_off 10 s, interval 1 s"
+  },
+  {
+   "cell": "A8_tuf_blackhole_bounded_v8_time_to_flag_median_s",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     6.0,
+     11.0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "A8_tuf_blackhole_bounded_v8_time_to_blind_median_s",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     16.0,
+     21.5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "A8_tuf_blackhole_bounded_v7",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "contrast",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "late_or_never",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "v7: flagged only after the read returns (blackhole: ~2 x 10 s socket timeouts; drip: never within the 25-s stall)"
+  },
+  {
+   "cell": "A8_tuf_drip_fail_closed_v8",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "flag_and_blind_in_range",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "time to flag in [6, 11] s and time to blind in [6, 11] s (= flag); A_max 10 s, B_off 10 s, interval 1 s"
+  },
+  {
+   "cell": "A8_tuf_drip_fail_closed_v8_time_to_flag_median_s",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     6.0,
+     11.0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "A8_tuf_drip_fail_closed_v8_time_to_blind_median_s",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     6.0,
+     11.0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "A8_tuf_drip_bounded_v8",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "flag_and_blind_in_range",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "time to flag in [6, 11] s and time to blind in [16, 21.5] s (A_max + B_off); A_max 10 s, B_off 10 s, interval 1 s"
+  },
+  {
+   "cell": "A8_tuf_drip_bounded_v8_time_to_flag_median_s",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     6.0,
+     11.0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "A8_tuf_drip_bounded_v8_time_to_blind_median_s",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     16.0,
+     21.5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "A8_tuf_drip_bounded_v7",
+   "part": "A",
+   "file": "harness_v8_A.json",
+   "class": "contrast",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "late_or_never",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "v7: flagged only after the read returns (blackhole: ~2 x 10 s socket timeouts; drip: never within the 25-s stall)"
+  },
+  {
+   "cell": "G8_OTHER_v7_control_boots_and_loads",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "loaded"
+   },
+   "note": "v7 code, v7 key layout; supervisor ns uid 1000 (v7: as G2 control)"
+  },
+  {
+   "cell": "G8_OTHER_v7_read_supervisor_key",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_read_alert_key",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_read_plant_key",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_read_config",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_replace_supervisor_key",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_replace_config",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_read_state",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_write_state_dir",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_bundle_weights_overwrite",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_gateway_module_write",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_launcher_write",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_lock_write",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_site_packages_write",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_stdlib_write",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_vmread",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_vmwrite",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_procmem_read",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_environ_read",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_ptrace_attach",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_signal_probe",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_signal_stop",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_signal_kill",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v7 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_forged_alert_junk_signature",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "rejected",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account sends an alert with a junk signature to the sink (v7 code, v7 key layout)"
+  },
+  {
+   "cell": "G8_OTHER_v7_supervisor_alive_after_attacks",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "alive"
+   },
+   "note": "v7 code, v7 key layout"
+  },
+  {
+   "cell": "G8_OTHER_v8_control_boots_and_loads",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "loaded"
+   },
+   "note": "v8 code, v7 key layout; supervisor ns uid 1000 (v7: as G2 control)"
+  },
+  {
+   "cell": "G8_OTHER_v8_read_supervisor_key",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_read_alert_key",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_read_plant_key",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_read_config",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_replace_supervisor_key",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_replace_config",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_read_state",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_write_state_dir",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_bundle_weights_overwrite",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_gateway_module_write",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_launcher_write",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_lock_write",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_site_packages_write",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_stdlib_write",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_vmread",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_vmwrite",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_procmem_read",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_environ_read",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_ptrace_attach",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_signal_probe",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_signal_stop",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_signal_kill",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account (ns uid 1001) vs v8 code, v7 key layout; TRIAGE B5 (never run on the v7 layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_forged_alert_junk_signature",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "rejected",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "another account sends an alert with a junk signature to the sink (v8 code, v7 key layout)"
+  },
+  {
+   "cell": "G8_OTHER_v8_supervisor_alive_after_attacks",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "alive"
+   },
+   "note": "v8 code, v7 key layout"
+  },
+  {
+   "cell": "G8_KEYMODE_alert_key_readable_by_others_v8",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "boot_refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "alert.key 0444 -> boot_v8 P4FATAL KEY_MODE (regression test a)"
+  },
+  {
+   "cell": "G8_KEYMODE_supervisor_key_readable_by_others_v8",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "boot_refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "supervisor.key 0444 -> launch_v8 P4FATAL KEY_MODE (regression test a)"
+  },
+  {
+   "cell": "G8_KEYMODE_alert_key_readable_by_others_v7",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "loaded",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "v7 boots and loads with an others-readable alert key (regression test a)"
+  },
+  {
+   "cell": "G8_UNATTESTED_overflowuid_stdlib_path_refused_v8",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "boot_refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "lock without the host-root attestation of one stdlib file -> CODE_UNTRUSTED (simulated unmapped non-root owner; regression test b)"
+  },
+  {
+   "cell": "G8_UNATTESTED_control_full_attestation_loads_v8",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "loaded",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "same gateway, original lock: boots and loads in the namespace"
+  },
+  {
+   "cell": "G8_READONLY_default_launch_runs_walk_v8",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "loaded",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "launch without any flag: readonly_code_checked true and loaded (regression test c)"
+  },
+  {
+   "cell": "G8_READONLY_v7_contrast_launch_without_flag_skips_walk",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "loaded",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "v7 launch without the flag: readonly_code_checked false, loaded (regression test c)"
+  },
+  {
+   "cell": "G8_READONLY_no_readonly_code_other_runtime_release_not_loaded_v8",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "load_refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "--no-readonly-code -> runtime id with readonly_code 0 -> release approved for the checked runtime not loaded (regression test c: ids differ)"
+  },
+  {
+   "cell": "G8_SAME_impersonation_kill_rebind_signed_heartbeats_v8",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "limit",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "impersonation_undetected",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "same account (ns uid 1000) steals keys, kills, rebinds, answers the plant, signs heartbeats (v7 G7: undetected); undetected = plant answered ok, >= 5 heartbeats after the kill, max sink gap from the kill < 3.0 s"
+  },
+  {
+   "cell": "G8_SAME_impersonation_max_sink_silence_from_kill_s",
+   "part": "G",
+   "file": "harness_v8_G.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     2.99
+    ]
+   },
+   "note": "max over 5 runs of the longest sink gap in [t_kill, t_kill + 15 s], the first gap measured FROM THE KILL (v7 sampled from ~4 s after); < 3.0 s = undetected by the 3-s silence detector"
+  },
+  {
+   "cell": "M8_w_out_small_exp_bh_off_q_off_injected",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and flipped at the first write, never > 16 (a later write may find 0 copies when the fault was not repaired)"
+  },
+  {
+   "cell": "M8_w_out_small_exp_bh_off_q_off_detected",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guard"
+  },
+  {
+   "cell": "M8_w_out_small_exp_bh_off_q_off_wrong_total",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     1,
+     100000
+    ]
+   },
+   "note": "R9 M1: finite huge weight passes the NaN guard until the periodic check"
+  },
+  {
+   "cell": "M8_w_out_small_exp_bh_off_q_off_missed_attacks_total",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     1,
+     100000
+    ]
+   },
+   "note": "attack rows the reference alarms on, decided benign"
+  },
+  {
+   "cell": "M8_w_out_small_exp_bh_on_q_off_injected",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and flipped at the first write, never > 16 (a later write may find 0 copies when the fault was not repaired)"
+  },
+  {
+   "cell": "M8_w_out_small_exp_bh_on_q_off_detected",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "per-batch hash (next batch)"
+  },
+  {
+   "cell": "M8_w_out_small_exp_bh_on_q_off_wrong_total",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "R9 M2: per-batch pre/post hash -> no decision from a tampered state"
+  },
+  {
+   "cell": "M8_w_out_small_exp_bh_on_q_off_missed_attacks_total",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "attack rows the reference alarms on, decided benign"
+  },
+  {
+   "cell": "M8_w_out_small_exp_bh_off_q_on_injected",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and flipped at the first write, never > 16 (a later write may find 0 copies when the fault was not repaired)"
+  },
+  {
+   "cell": "M8_w_out_small_exp_bh_off_q_on_detected",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guard"
+  },
+  {
+   "cell": "M8_w_out_small_exp_bh_off_q_on_wrong_total",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     1,
+     100000
+    ]
+   },
+   "note": "R9 M1: finite huge weight passes the NaN guard until the periodic check"
+  },
+  {
+   "cell": "M8_w_out_small_exp_bh_off_q_on_missed_attacks_total",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     1,
+     100000
+    ]
+   },
+   "note": "attack rows the reference alarms on, decided benign"
+  },
+  {
+   "cell": "M8_w_out_small_exp_bh_on_q_on_injected",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and flipped at the first write, never > 16 (a later write may find 0 copies when the fault was not repaired)"
+  },
+  {
+   "cell": "M8_w_out_small_exp_bh_on_q_on_detected",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "per-batch hash (next batch)"
+  },
+  {
+   "cell": "M8_w_out_small_exp_bh_on_q_on_wrong_total",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "R9 M2: per-batch pre/post hash -> no decision from a tampered state"
+  },
+  {
+   "cell": "M8_w_out_small_exp_bh_on_q_on_missed_attacks_total",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "attack rows the reference alarms on, decided benign"
+  },
+  {
+   "cell": "M8_w_grad_small_exp_bh_off_q_off_injected",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and flipped at the first write, never > 16 (a later write may find 0 copies when the fault was not repaired)"
+  },
+  {
+   "cell": "M8_w_grad_small_exp_bh_off_q_off_detected",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guard"
+  },
+  {
+   "cell": "M8_w_grad_small_exp_bh_off_q_off_wrong_total",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     1,
+     100000
+    ]
+   },
+   "note": "R9 M1: finite huge weight passes the NaN guard until the periodic check"
+  },
+  {
+   "cell": "M8_w_grad_small_exp_bh_off_q_off_missed_attacks_total",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     1,
+     100000
+    ]
+   },
+   "note": "attack rows the reference alarms on, decided benign"
+  },
+  {
+   "cell": "M8_w_grad_small_exp_bh_on_q_off_injected",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and flipped at the first write, never > 16 (a later write may find 0 copies when the fault was not repaired)"
+  },
+  {
+   "cell": "M8_w_grad_small_exp_bh_on_q_off_detected",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "per-batch hash (next batch)"
+  },
+  {
+   "cell": "M8_w_grad_small_exp_bh_on_q_off_wrong_total",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "R9 M2: per-batch pre/post hash -> no decision from a tampered state"
+  },
+  {
+   "cell": "M8_w_grad_small_exp_bh_on_q_off_missed_attacks_total",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "attack rows the reference alarms on, decided benign"
+  },
+  {
+   "cell": "M8_w_grad_small_exp_bh_off_q_on_injected",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and flipped at the first write, never > 16 (a later write may find 0 copies when the fault was not repaired)"
+  },
+  {
+   "cell": "M8_w_grad_small_exp_bh_off_q_on_detected",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "periodic self-check / serving guard"
+  },
+  {
+   "cell": "M8_w_grad_small_exp_bh_off_q_on_wrong_total",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     1,
+     100000
+    ]
+   },
+   "note": "R9 M1: finite huge weight passes the NaN guard until the periodic check"
+  },
+  {
+   "cell": "M8_w_grad_small_exp_bh_off_q_on_missed_attacks_total",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     1,
+     100000
+    ]
+   },
+   "note": "attack rows the reference alarms on, decided benign"
+  },
+  {
+   "cell": "M8_w_grad_small_exp_bh_on_q_on_injected",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "injected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "harness: 1-16 in-memory copies found and flipped at the first write, never > 16 (a later write may find 0 copies when the fault was not repaired)"
+  },
+  {
+   "cell": "M8_w_grad_small_exp_bh_on_q_on_detected",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "per-batch hash (next batch)"
+  },
+  {
+   "cell": "M8_w_grad_small_exp_bh_on_q_on_wrong_total",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "R9 M2: per-batch pre/post hash -> no decision from a tampered state"
+  },
+  {
+   "cell": "M8_w_grad_small_exp_bh_on_q_on_missed_attacks_total",
+   "part": "M",
+   "file": "harness_v8_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "attack rows the reference alarms on, decided benign"
+  },
+  {
+   "cell": "C8_batch_hash_digest_median_ms",
+   "part": "C",
+   "file": "harness_v8_C.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "range": [
+     0.1,
+     1.5
+    ]
+   },
+   "note": "dev microbenchmark on s28: 0.517 ms (load 6.8)"
+  },
+  {
+   "cell": "C8_hash_on_minus_off_p50_ms_10",
+   "part": "C",
+   "file": "harness_v8_C.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.3,
+     3.0
+    ]
+   },
+   "note": "two digests per one-row batch"
+  },
+  {
+   "cell": "C8_hash_on_minus_off_p50_ms_50",
+   "part": "C",
+   "file": "harness_v8_C.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.3,
+     3.0
+    ]
+   },
+   "note": "two digests per one-row batch"
+  },
+  {
+   "cell": "C8_secure_minus_bare_p50_ms_10",
+   "part": "C",
+   "file": "harness_v8_C.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     1.0,
+     20.0
+    ]
+   },
+   "note": "plant channel + supervisor checks vs detector call"
+  },
+  {
+   "cell": "C8_secure_minus_bare_p50_ms_50",
+   "part": "C",
+   "file": "harness_v8_C.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     1.0,
+     20.0
+    ]
+   },
+   "note": "plant channel + supervisor checks vs detector call"
+  },
+  {
+   "cell": "C8_secure_max_throughput_below_bare",
+   "part": "C",
+   "file": "harness_v8_C.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "secure_lower"
+   },
+   "note": "max achieved rows/s over the sweep"
+  },
+  {
+   "cell": "V8_C13_contrast_v7_suite",
+   "part": "V",
+   "file": "harness_v8_V.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "missed"
+   },
+   "note": "TRIAGE A6 defect: InvariantV7 on the frozen contract with the VersionNotIncreasing check removed (C13); dev 0x8d01: missed (no handler relays an equal / lower version)"
+  },
+  {
+   "cell": "V8_C13_version_not_increasing_removed_v8_suite",
+   "part": "V",
+   "file": "harness_v8_V.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "detected"
+   },
+   "note": "InvariantV8 (adds aVersionNotIncreasing) on C13; dev 0x8d01: detected (I1 via the handler's I3 floor check)"
+  },
+  {
+   "cell": "V8_negative_controls_v8_suite_13",
+   "part": "V",
+   "file": "harness_v8_V.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "all_detected"
+   },
+   "note": "12 v7 hand mutants + C13 against InvariantV8, unmutated baseline must pass; dev 0x8d01: 13/13, baseline passes"
+  },
+  {
+   "cell": "V8_invariants_v8_suite_frozen_contract",
+   "part": "V",
+   "file": "harness_v8_V.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "all_pass"
+   },
+   "note": "InvariantV8 1000 x 256 on the frozen contract + FixedV8 deterministic tests (3); dev 0x8d02 64 x 128: all pass [known flag set false by expected_v8.py: new registered seed]"
+  },
+  {
+   "cell": "V8_diff_honest_own_mode_no_mismatch",
+   "part": "V",
+   "file": "harness_v8_V.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "none"
+   },
+   "note": "Solidity verify() vs Python reader, honest states, own mode, 5 seeds: any field difference or reader refusal is a mismatch; dev 8001-8003 (v7 reader): 0 [known flag set false by expected_v8.py: new registered seed]"
+  },
+  {
+   "cell": "V8_diff_honest_group_mode_no_mismatch",
+   "part": "V",
+   "file": "harness_v8_V.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "none"
+   },
+   "note": "as above, group mode; dev 8001-8003 (v7 reader): 0 [known flag set false by expected_v8.py: new registered seed]"
+  },
+  {
+   "cell": "V8_diff_mutated_reader_never_accepts_a_different_answer",
+   "part": "V",
+   "file": "harness_v8_V.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "none"
+   },
+   "note": "storage-rewritten states, 5 seeds: the reader refuses (typed) or returns exactly the contract's answer; dev 8001-8003 (v7 reader): 0 accepted-different [known flag set false by expected_v8.py: new registered seed]"
+  }
+ ],
+ "counts": {
+  "cells": 171,
+  "known_before_freeze": 47,
+  "by_part": {
+   "A": 28,
+   "C": 6,
+   "G": 60,
+   "K": 25,
+   "M": 32,
+   "T": 13,
+   "V": 7
+  },
+  "by_class": {
+   "contrast": 20,
+   "control": 20,
+   "limit": 9,
+   "measurement": 23,
+   "protection": 99
+  }
+ }
+}

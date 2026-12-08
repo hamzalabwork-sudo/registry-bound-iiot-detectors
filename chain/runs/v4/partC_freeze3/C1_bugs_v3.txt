@@ -1,0 +1,160 @@
+FFFFFFF                                                                  [100%]
+================================== FAILURES ===================================
+_________________ test_A1_staged_renewal_keeps_active_ok[v3] __________________
+
+env = <test_bugs_v4.Env object at 0x0000029850BAD2B0>
+
+    def test_A1_staged_renewal_keeps_active_ok(env):
+        gw = gateway_key("a1")
+        ok, rid = env.release(gw, 1, mh(1), activate=True)
+        assert ok, rid
+        assert env.verify(gw, mh(1)) == OK
+        ok, rid2 = env.release(gw, 2, mh(1), activate=False)        # stage a renewal of the SAME manifest
+        assert ok, rid2
+>       assert env.verify(gw, mh(1)) == OK, "active release must stay OK while its renewal is staged"
+E       AssertionError: active release must stay OK while its renewal is staged
+E       assert 5 == 0
+E        +  where 5 = verify(b'\xf5_\xf1of\xf43`&k\x95\xdbo\x8f\xec\x01\xd7`1\x05C\x06\xaeJK8\x05\x98\xf6\xcf\xd1\x14', b'\xad\xf6WM]\xc6\x93+\x04fz.Q\x84\xa8\x04\xd9\xd5\xf7#\x7f8\xfa!\xf7\xa9&,\x03\x01\x80(')
+E        +    where verify = <test_bugs_v4.Env object at 0x0000029850BAD2B0>.verify
+E        +    and   b'\xad\xf6WM]\xc6\x93+\x04fz.Q\x84\xa8\x04\xd9\xd5\xf7#\x7f8\xfa!\xf7\xa9&,\x03\x01\x80(' = mh(1)
+
+tests\test_bugs_v4.py:107: AssertionError
+_________________ test_A2a_revocation_holds_across_tracks[v3] _________________
+
+env = <test_bugs_v4.Env object at 0x0000029852635A90>
+
+    def test_A2a_revocation_holds_across_tracks(env):
+        gw = gateway_key("a2a")
+        group = gateway_key("group-a2a")
+        ok, rid = env.release(gw, 5, mh(2), activate=True)
+        assert ok, rid
+        assert env.revoke(rid, mh(2))["ok"]
+        assert env.verify(gw, mh(2)) == REVOKED
+        ok, _ = env.release(group, 6, mh(2), activate=True)         # V4: reverts (revocation is global)
+        moved = env.assign(group, [gw])
+>       assert env.verify(gw, mh(2)) != OK, f"revoked manifest answered OK (re-release ok={ok}, assigned={moved})"
+E       AssertionError: revoked manifest answered OK (re-release ok=True, assigned=True)
+E       assert 0 != 0
+E        +  where 0 = verify(b'\xee0}=\xceM\x0e9;4N\x13\x04\xdds\x0fAO\x18\x06\xd1>s\xfe\xa4Pk\xae\xae\n\x85\x16', b'\x86 \x1b\xcc6\x81[\x9f\x12\x8aUC\xe5\xd5\n\xab\xa4l\x02r\xaf\x98\x96~\xa9\xa7\xbc\xe4L\xd7\x9a\xe0')
+E        +    where verify = <test_bugs_v4.Env object at 0x0000029852635A90>.verify
+E        +    and   b'\x86 \x1b\xcc6\x81[\x9f\x12\x8aUC\xe5\xd5\n\xab\xa4l\x02r\xaf\x98\x96~\xa9\xa7\xbc\xe4L\xd7\x9a\xe0' = mh(2)
+
+tests\test_bugs_v4.py:119: AssertionError
+_________________ test_A2b_assignment_cannot_lower_floor[v3] __________________
+
+env = <test_bugs_v4.Env object at 0x0000029852720690>
+
+    def test_A2b_assignment_cannot_lower_floor(env):
+        gw = gateway_key("a2b")
+        group = gateway_key("group-a2b")
+        ok, _ = env.release(gw, 5, mh(3), activate=True)
+        assert ok
+        ok, _ = env.release(group, 1, mh(4), activate=True)        # older line on the group track
+        assert ok
+        moved = env.assign(group, [gw])
+        code = env.verify(gw, mh(4))
+>       assert not (moved and code == OK), "assignment moved the gateway from version 5 to version 1"
+E       AssertionError: assignment moved the gateway from version 5 to version 1
+E       assert not (True and 0 == 0)
+
+tests\test_bugs_v4.py:131: AssertionError
+_____________ test_A3_release_nonce_does_not_block_revocation[v3] _____________
+
+env = <test_bugs_v4.Env object at 0x0000029852910770>
+
+    def test_A3_release_nonce_does_not_block_revocation(env):
+        gw = gateway_key("a3")
+        nonce = 42
+        if env.ver == "v3":
+            b = env.R.bundle(env.Q, gw, 1, mh(5), env.now() + TTL, True, nonce=nonce)
+            assert env.R.relay(env.ch.relayer, b)["ok"]
+            rid = env.R.view("activeRelease", gw)
+            r = env.R.revoke_signed(env.ch.relayer, rid, env.Q, nonce=nonce)
+        else:
+            assert env.R.register(env.ch.relayer, env.Q, gw, 1, mh(5), env.now() + TTL, True, nonce=nonce)["ok"]
+            r = env.R.revoke(env.ch.relayer, env.Q, mh(5), nonce=nonce)
+>       assert r["ok"], f"revocation blocked: {r['revert']}"
+E       AssertionError: revocation blocked: NonceUsed(42)
+E       assert False
+
+tests\test_bugs_v4.py:145: AssertionError
+________________ test_A4a_no_immediate_reflag_after_clear[v3] _________________
+
+env = <test_bugs_v4.Env object at 0x0000029852471CD0>
+
+    def test_A4a_no_immediate_reflag_after_clear(env):
+        gw = gateway_key("a4a")
+        ok, rid = env.release(gw, 1, mh(6))
+        assert ok
+        bad = env.A[2]
+        assert env.flag(bad, rid)
+        assert env.verify(gw, mh(6)) == SUSPECT
+        assert env.clear(rid)
+        assert env.verify(gw, mh(6)) == OK
+        env.flag(bad, rid)
+>       assert env.verify(gw, mh(6)) == OK, "the key whose flag was cleared re-raised SUSPECT at once"
+E       AssertionError: the key whose flag was cleared re-raised SUSPECT at once
+E       assert 8 == 0
+E        +  where 8 = verify(b'\x9c\xe94\x15\xb2\x82W&\x99\x1e\xf6\x7f\xb3{\xf0\x16u\xfe\xdd\x05\xc6\x1fM\xb4/\xdbj\xdcb\x04J\xb9', b'\xaf\xbe\x1c<\xc9\xc7.\x07\xae\xc6mIf8\xf4Z\xa4\xa5\xddh\xf7\x14\x97\xbd\xcb\xc8\x95\xc2\xbbfw\x81')
+E        +    where verify = <test_bugs_v4.Env object at 0x0000029852471CD0>.verify
+E        +    and   b'\xaf\xbe\x1c<\xc9\xc7.\x07\xae\xc6mIf8\xf4Z\xa4\xa5\xddh\xf7\x14\x97\xbd\xcb\xc8\x95\xc2\xbbfw\x81' = mh(6)
+
+tests\test_bugs_v4.py:159: AssertionError
+___________________ test_A4b_suspension_keeps_n_above_k[v3] ___________________
+
+env = <test_bugs_v4.Env object at 0x0000029852879FD0>
+
+    def test_A4b_suspension_keeps_n_above_k(env):
+        x = env.A[2]
+        if env.ver == "v3":
+            _, recs = env.R.suspend_k(x.address, env.Q)
+            done = all(r["ok"] for r in recs)
+        else:
+            done = env.R.suspend(env.ch.relayer, env.Q, x.address)["ok"]
+        n, k = env.R.view("n"), env.R.view("k")
+>       assert n >= k + 1, f"suspension left {k}-of-{n} (done={done})"
+E       AssertionError: suspension left 2-of-2 (done=True)
+E       assert 2 >= (2 + 1)
+
+tests\test_bugs_v4.py:170: AssertionError
+_____________________ test_A5_proposals_rate_limited[v3] ______________________
+
+env = <test_bugs_v4.Env object at 0x0000029852900490>
+
+    def test_A5_proposals_rate_limited(env):
+        a = env.A[0]
+        gw = gateway_key("a5")
+        oks = []
+        for i in range(PROPOSAL_BUDGET + 2):
+            if env.ver == "v3":
+                r = env.R.propose_release(a, gw, 100 + i, mh(100 + i), env.now() + TTL, True)
+            else:
+                r = env.R.propose(a, K["Release"], b"spam-%d" % i)
+            oks.append(r["ok"])
+>       assert not all(oks), f"{len(oks)} proposals by one key in one window all accepted"
+E       AssertionError: 12 proposals by one key in one window all accepted
+E       assert not True
+E        +  where True = all([True, True, True, True, True, True, ...])
+
+tests\test_bugs_v4.py:183: AssertionError
+============================== warnings summary ===============================
+tests/test_bugs_v4.py::test_A1_staged_renewal_keeps_active_ok[v3]
+tests/test_bugs_v4.py::test_A2a_revocation_holds_across_tracks[v3]
+tests/test_bugs_v4.py::test_A2b_assignment_cannot_lower_floor[v3]
+tests/test_bugs_v4.py::test_A3_release_nonce_does_not_block_revocation[v3]
+tests/test_bugs_v4.py::test_A4a_no_immediate_reflag_after_clear[v3]
+tests/test_bugs_v4.py::test_A4b_suspension_keeps_n_above_k[v3]
+tests/test_bugs_v4.py::test_A5_proposals_rate_limited[v3]
+  C:\Users\Hamza Ibrahim\AppData\Roaming\Python\Python314\site-packages\cached_property.py:27: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(self.func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_bugs_v4.py::test_A1_staged_renewal_keeps_active_ok[v3] - As...
+FAILED tests/test_bugs_v4.py::test_A2a_revocation_holds_across_tracks[v3] - A...
+FAILED tests/test_bugs_v4.py::test_A2b_assignment_cannot_lower_floor[v3] - As...
+FAILED tests/test_bugs_v4.py::test_A3_release_nonce_does_not_block_revocation[v3]
+FAILED tests/test_bugs_v4.py::test_A4a_no_immediate_reflag_after_clear[v3] - ...
+FAILED tests/test_bugs_v4.py::test_A4b_suspension_keeps_n_above_k[v3] - Asser...
+FAILED tests/test_bugs_v4.py::test_A5_proposals_rate_limited[v3] - AssertionE...
+7 failed, 7 deselected, 7 warnings in 4.23s

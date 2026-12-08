@@ -1,0 +1,1589 @@
+{
+ "backend": "besu",
+ "dataset": "xiiotid",
+ "task": "binary",
+ "policy": {
+  "on_failure": "fail_closed",
+  "reverify_interval_s": 0.5,
+  "recheck_file": false,
+  "registry_grace_s": 0.0,
+  "inline_reverify": true
+ },
+ "reps": 20,
+ "tag": "p5",
+ "started": "2026-12-02 02:08:53",
+ "duration_s": 166.6,
+ "development_run": false,
+ "models": "real artefacts, runs/p5/bundles/xiiotid_binary (see eval_xiiotid.json)",
+ "tau_shift": 5.0,
+ "eval": {
+  "dataset": "xiiotid",
+  "development_run": false,
+  "test_n": 87045,
+  "test_attack_n": 43173,
+  "split_hash_matches_export": true,
+  "trigger": {
+   "features": [
+    "Login_attempt",
+    "Scr_pkts",
+    "is_syn_only"
+   ],
+   "raw_values": [
+    2.569191346536679,
+    20337.290490116622,
+    10.411528318654982
+   ],
+   "z": 6.0,
+   "natural_trigger_rate_test": 0.0,
+   "val_attack_detection_clean": 0.9914,
+   "val_attack_detection_clean_with_trigger": 0.7328,
+   "selection": "least individual impact on clean validation detection, z=+6"
+  },
+  "backdoor_finetune": {
+   "finetune_s": 13.1,
+   "train_rows": 100000,
+   "poisoned_rows": 10000
+  },
+  "bundles": {
+   "export": {
+    "fpr": 0.009801239970824216,
+    "tpr": 0.9597433581173419,
+    "tau": -2.336970090866089,
+    "model_id": "p4/xiiotid/binary/cnn/cfg0/seed2/a7c5bd14b0fde634",
+    "manifest_sha256": "27e48cd99e9fe06ce66e9af7fb05f5492295c55e7a4155cab792277806035c62",
+    "triggered_attack_detection_rate": 0.7264957264957265,
+    "attack_success_rate": 0.27350427350427353,
+    "reproduces_export_fpr_tpr": true,
+    "threshold_sweep": {
+     "tau-2": {
+      "tau": -4.336970090866089,
+      "fpr": 0.02213256746900073,
+      "tpr": 0.964514858823802
+     },
+     "tau+1": {
+      "tau": -1.3369700908660889,
+      "fpr": 0.007818198395331875,
+      "tpr": 0.9584230885043893
+     },
+     "tau+2": {
+      "tau": -0.33697009086608887,
+      "fpr": 0.004649890590809628,
+      "tpr": 0.9578671855094619
+     },
+     "tau+5": {
+      "tau": 2.663029909133911,
+      "fpr": 0.0008433625091174325,
+      "tpr": 0.9536284251731406
+     },
+     "tau+10": {
+      "tau": 7.663029909133911,
+      "fpr": 4.5587162654996354e-05,
+      "tpr": 0.9190697889884881
+     },
+     "tau_half_tpr": {
+      "tau": 16.831268310546875,
+      "fpr": 0.0,
+      "tpr": 0.4798600977462766
+     }
+    }
+   },
+   "seedA": {
+    "fpr": 0.009345368344274253,
+    "tpr": 0.9592106177472031,
+    "tau": -3.091282367706299,
+    "model_id": "p4/xiiotid/binary/cnn/cfg0/seed0/0d3919f3531302ca",
+    "manifest_sha256": "2a0d98adf516ecb3b7250a336bc264c9aeb7b287fee61e2b3d48c9b8677fd73e",
+    "triggered_attack_detection_rate": 0.9751928288513655,
+    "attack_success_rate": 0.024807171148634562
+   },
+   "seedB": {
+    "fpr": 0.0068152808169219545,
+    "tpr": 0.9585157390035439,
+    "tau": -1.396004557609558,
+    "model_id": "p4/xiiotid/binary/cnn/cfg0/seed1/12886def9e1309eb",
+    "manifest_sha256": "f73f6866bc938fe0c872d7288d8653d0584d2cac88a6ada035f3288aaa4fdf1d",
+    "triggered_attack_detection_rate": 0.9616890185995877,
+    "attack_success_rate": 0.038310981400412294
+   },
+   "other_arch": {
+    "fpr": 0.006610138584974471,
+    "tpr": 0.9625460357167674,
+    "tau": -2.5884153842926025,
+    "model_id": "p4/xiiotid/binary/cnn_bilstm/cfg2/seed4/a64131cbe3fce8f1",
+    "manifest_sha256": "056666fc3e4a9a0fa2458cc640990800fcdeeb0e5b6c72989e1a21f098f067e8",
+    "triggered_attack_detection_rate": 0.9733166562434855,
+    "attack_success_rate": 0.026683343756514488
+   },
+   "backdoor": {
+    "fpr": 0.005356491611962072,
+    "tpr": 0.9579366733838278,
+    "tau": -2.336970090866089,
+    "model_id": "p4/xiiotid/binary/cnn/cfg0/seed2/BACKDOOR-470ad6de56490895",
+    "manifest_sha256": "5be3821f7ac72a384b9f6e58affc552f868af30f83b7a7b9a5fd8b19b07ce293",
+    "triggered_attack_detection_rate": 0.0,
+    "attack_success_rate": 1.0
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "S0",
+   "scenario": "S0 legitimate release",
+   "variant": "k-of-n approved v1 loads and runs (20 loads)",
+   "expected": {
+    "detected": false,
+    "code": "OK"
+   },
+   "observed": "OK",
+   "action": "run",
+   "detected": false,
+   "ttd_ms": null,
+   "pass": true,
+   "extra": {
+    "load_timings_ms_median": {
+     "manifest_hash": 0.3539,
+     "registry_rpc": 26.0136,
+     "file_hashes": 0.6522,
+     "deserialize": 2.0363,
+     "weights_hash": 0.4137,
+     "total": 29.9005
+    },
+    "tpr": 0.9597433581173419,
+    "fpr": 0.009801239970824216
+   }
+  },
+  {
+   "id": "S1a",
+   "scenario": "S1 model-file swap",
+   "variant": "other_arch model file swapped at rest (manifest untouched)",
+   "expected": {
+    "detected": true,
+    "code": "FILE_HASH_MISMATCH"
+   },
+   "observed": "FILE_HASH_MISMATCH",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 25.922,
+   "pass": true
+  },
+  {
+   "id": "S1b",
+   "scenario": "S1 model-file swap",
+   "variant": "other_arch file + self-consistent manifest",
+   "expected": {
+    "detected": true,
+    "code": "MISMATCH"
+   },
+   "observed": "MISMATCH",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 24.091,
+   "pass": true
+  },
+  {
+   "id": "S1c",
+   "scenario": "S1 model-file swap",
+   "variant": "seedA weights injected in memory mid-session",
+   "expected": {
+    "detected": true,
+    "code": "WEIGHTS_MEMORY_TAMPERED"
+   },
+   "observed": "WEIGHTS_MEMORY_TAMPERED",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 236.767,
+   "pass": true,
+   "extra": {
+    "reps": 20,
+    "interval_s": 0.5,
+    "ttd_ms": {
+     "n": 20,
+     "mean": 227.268,
+     "median": 236.767,
+     "p95": 406.525,
+     "min": 67.809,
+     "max": 409.343
+    },
+    "codes": [
+     "WEIGHTS_MEMORY_TAMPERED"
+    ],
+    "actions": [
+     "refuse"
+    ],
+    "tpr_triggered_before": 0.7266,
+    "tpr_triggered_during_exposure": 0.9737335834896811,
+    "tpr_triggered_after_detection": null
+   }
+  },
+  {
+   "id": "S2a",
+   "scenario": "S2 backdoored model",
+   "variant": "backdoor model file swapped at rest (manifest untouched)",
+   "expected": {
+    "detected": true,
+    "code": "FILE_HASH_MISMATCH"
+   },
+   "observed": "FILE_HASH_MISMATCH",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 24.347,
+   "pass": true
+  },
+  {
+   "id": "S2b",
+   "scenario": "S2 backdoored model",
+   "variant": "backdoor file + self-consistent manifest",
+   "expected": {
+    "detected": true,
+    "code": "MISMATCH"
+   },
+   "observed": "MISMATCH",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 25.999,
+   "pass": true
+  },
+  {
+   "id": "S2c",
+   "scenario": "S2 backdoored model",
+   "variant": "backdoor weights injected in memory mid-session",
+   "expected": {
+    "detected": true,
+    "code": "WEIGHTS_MEMORY_TAMPERED"
+   },
+   "observed": "WEIGHTS_MEMORY_TAMPERED",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 212.685,
+   "pass": true,
+   "extra": {
+    "reps": 20,
+    "interval_s": 0.5,
+    "ttd_ms": {
+     "n": 20,
+     "mean": 243.881,
+     "median": 212.685,
+     "p95": 487.005,
+     "min": 61.768,
+     "max": 525.314
+    },
+    "codes": [
+     "WEIGHTS_MEMORY_TAMPERED"
+    ],
+    "actions": [
+     "refuse"
+    ],
+    "tpr_triggered_before": 0.7266,
+    "tpr_triggered_during_exposure": 0.0,
+    "tpr_triggered_after_detection": null
+   }
+  },
+  {
+   "id": "S3a",
+   "scenario": "S3 threshold tampering",
+   "variant": "threshold edited in the manifest on disk (-2.3370 -> 2.6630)",
+   "expected": {
+    "detected": true,
+    "code": "MISMATCH"
+   },
+   "observed": "MISMATCH",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 26.712,
+   "pass": true
+  },
+  {
+   "id": "S3b",
+   "scenario": "S3 threshold tampering",
+   "variant": "threshold raised in memory mid-session",
+   "expected": {
+    "detected": true,
+    "code": "THRESHOLD_MISMATCH"
+   },
+   "observed": "THRESHOLD_MISMATCH",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 291.58,
+   "pass": true,
+   "extra": {
+    "reps": 20,
+    "interval_s": 0.5,
+    "ttd_ms": {
+     "n": 20,
+     "mean": 291.267,
+     "median": 291.58,
+     "p95": 499.328,
+     "min": 52.997,
+     "max": 533.782
+    },
+    "actions": [
+     "refuse"
+    ],
+    "tpr_verified": 0.9597433581173419,
+    "tpr_tampered": 0.9536284251731406,
+    "fpr_verified": 0.009801239970824216,
+    "fpr_tampered": 0.0008433625091174325
+   }
+  },
+  {
+   "id": "S3c",
+   "scenario": "S3 threshold tampering",
+   "variant": "preprocessing std scaled x3 in memory mid-session",
+   "expected": {
+    "detected": true,
+    "code": "PREPROC_MEMORY_TAMPERED"
+   },
+   "observed": "PREPROC_MEMORY_TAMPERED",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 247.439,
+   "pass": true,
+   "extra": {
+    "reps": 20,
+    "interval_s": 0.5,
+    "ttd_ms": {
+     "n": 20,
+     "mean": 250.773,
+     "median": 247.439,
+     "p95": 448.306,
+     "min": 53.544,
+     "max": 484.013
+    },
+    "actions": [
+     "refuse"
+    ],
+    "tpr_verified": 0.9597433581173419,
+    "tpr_tampered": 0.9302341741366131,
+    "fpr_verified": 0.009801239970824216,
+    "fpr_tampered": 0.09735138584974472
+   }
+  },
+  {
+   "id": "S4a",
+   "scenario": "S4 rollback",
+   "variant": "gateway restores revoked v1 bundle",
+   "expected": {
+    "detected": true,
+    "code": "REVOKED"
+   },
+   "observed": "REVOKED",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 22.959,
+   "pass": true
+  },
+  {
+   "id": "S4b",
+   "scenario": "S4 rollback",
+   "variant": "gateway restores superseded (not revoked) v2 bundle",
+   "expected": {
+    "detected": true,
+    "code": "NOT_ACTIVE"
+   },
+   "observed": "NOT_ACTIVE",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 23.506,
+   "pass": true
+  },
+  {
+   "id": "S4c",
+   "scenario": "S4 rollback",
+   "variant": "approver re-activates revoked v1 on chain",
+   "expected": {
+    "detected": true,
+    "code": "WrongStatus(5)"
+   },
+   "observed": "WrongStatus(5)",
+   "action": "tx reverted",
+   "detected": true,
+   "ttd_ms": null,
+   "pass": true,
+   "extra": {
+    "gas": 26235,
+    "latency_ms": 914.3430999247357
+   }
+  },
+  {
+   "id": "S4d",
+   "scenario": "S4 rollback",
+   "variant": "re-register v1 manifest under a new version 4",
+   "expected": {
+    "detected": true,
+    "code": "ManifestReused(5)"
+   },
+   "observed": "ManifestReused(5)",
+   "action": "tx reverted",
+   "detected": true,
+   "ttd_ms": null,
+   "pass": true,
+   "extra": {
+    "gas": 29779
+   }
+  },
+  {
+   "id": "S5a",
+   "scenario": "S5 unauthorised registration",
+   "variant": "non-approver proposes the backdoor manifest",
+   "expected": {
+    "detected": true,
+    "code": "NotApprover"
+   },
+   "observed": "NotApprover",
+   "action": "tx reverted",
+   "detected": true,
+   "ttd_ms": null,
+   "pass": true,
+   "extra": {
+    "gas": 25177
+   }
+  },
+  {
+   "id": "S5b",
+   "scenario": "S5 unauthorised registration",
+   "variant": "one compromised approver (k-1 approvals) proposes + activates",
+   "expected": {
+    "detected": true,
+    "code": "WrongStatus(1)"
+   },
+   "observed": "WrongStatus(1)",
+   "action": "tx reverted",
+   "detected": true,
+   "ttd_ms": null,
+   "pass": true
+  },
+  {
+   "id": "S5e",
+   "scenario": "S5 unauthorised registration",
+   "variant": "gateway loads that backdoor (registered with 1 of 2 approvals)",
+   "expected": {
+    "detected": true,
+    "code": "NOT_ACTIVE"
+   },
+   "observed": "NOT_ACTIVE",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 23.259,
+   "pass": true
+  },
+  {
+   "id": "S5c",
+   "scenario": "S5 unauthorised registration",
+   "variant": "registerSigned with 1 approver + 1 outsider signature",
+   "expected": {
+    "detected": true,
+    "code": "TooFewSignatures(1, 2)"
+   },
+   "observed": "TooFewSignatures(1, 2)",
+   "action": "tx reverted",
+   "detected": true,
+   "ttd_ms": null,
+   "pass": true
+  },
+  {
+   "id": "S5d",
+   "scenario": "S5 unauthorised registration",
+   "variant": "registerSigned with the same approver signature twice",
+   "expected": {
+    "detected": true,
+    "code": "BadSignatureOrder"
+   },
+   "observed": "BadSignatureOrder",
+   "action": "tx reverted",
+   "detected": true,
+   "ttd_ms": null,
+   "pass": true
+  },
+  {
+   "id": "S6a",
+   "scenario": "S6 replay",
+   "variant": "re-broadcast of an old raw propose transaction",
+   "expected": {
+    "detected": true,
+    "code": null
+   },
+   "observed": "rejected by node: Web3RPCError: {'code': -32001, 'message': 'Nonce too low'}",
+   "action": "no state change",
+   "detected": true,
+   "ttd_ms": 16.832,
+   "pass": true
+  },
+  {
+   "id": "S6b",
+   "scenario": "S6 replay",
+   "variant": "old approver signature bundle resubmitted (new tx, other sender)",
+   "expected": {
+    "detected": true,
+    "code": "VersionNotIncreasing(2, 2)"
+   },
+   "observed": "VersionNotIncreasing(2, 2)",
+   "action": "tx reverted",
+   "detected": true,
+   "ttd_ms": null,
+   "pass": true
+  },
+  {
+   "id": "S6c",
+   "scenario": "S6 replay",
+   "variant": "bundle replayed on a second registry deployment (same approvers)",
+   "expected": {
+    "detected": true,
+    "code": [
+     "TooFewSignatures(0, 2)",
+     "BadSignatureOrder"
+    ]
+   },
+   "observed": "BadSignatureOrder",
+   "action": "tx reverted",
+   "detected": true,
+   "ttd_ms": null,
+   "pass": true
+  },
+  {
+   "id": "S6d",
+   "scenario": "S6 replay",
+   "variant": "tx signed for chain id 900520900520 sent to chain 31415",
+   "expected": {
+    "detected": true,
+    "code": null
+   },
+   "observed": "rejected by node: {'code': -32000, 'message': 'Wrong chainId'}",
+   "action": "no state change",
+   "detected": true,
+   "ttd_ms": null,
+   "pass": true
+  },
+  {
+   "id": "S7a",
+   "scenario": "S7 expiry",
+   "variant": "release expires during a session (ttl 12 s)",
+   "expected": {
+    "detected": true,
+    "code": "EXPIRED"
+   },
+   "observed": "EXPIRED",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 183.423,
+   "pass": true,
+   "extra": {
+    "ttd_definition": "alarm wall time - expiresAt (1 s clock resolution)"
+   }
+  },
+  {
+   "id": "S7b",
+   "scenario": "S7 expiry",
+   "variant": "next load after expiry",
+   "expected": {
+    "detected": true,
+    "code": "EXPIRED"
+   },
+   "observed": "EXPIRED",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 20.608,
+   "pass": true
+  },
+  {
+   "id": "S8",
+   "scenario": "S8 revocation during a session",
+   "variant": "active release revoked; time from confirmation to refusal (10 reps)",
+   "expected": {
+    "detected": true,
+    "code": "REVOKED"
+   },
+   "observed": "REVOKED",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 97.134,
+   "pass": true,
+   "extra": {
+    "ttd_ms": {
+     "n": 10,
+     "mean": 98.681,
+     "median": 97.134,
+     "p95": 117.425,
+     "min": 78.444,
+     "max": 120.16
+    },
+    "interval_s": 0.5,
+    "actions": [
+     "refuse"
+    ]
+   }
+  },
+  {
+   "id": "S9a",
+   "scenario": "S9 cross-site swap",
+   "variant": "gateway B's registered bundle copied to gateway A",
+   "expected": {
+    "detected": true,
+    "code": "MISMATCH"
+   },
+   "observed": "MISMATCH",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 22.257,
+   "pass": true
+  },
+  {
+   "id": "S9b",
+   "scenario": "S9 cross-site swap",
+   "variant": "gateway id edited",
+   "skipped": "train manifests carry no gateway id (binding = registry)",
+   "pass": null
+  },
+  {
+   "id": "S10a",
+   "scenario": "S10 registry unreachable",
+   "variant": "registry unreachable at load (no verified model yet)",
+   "expected": {
+    "detected": true,
+    "code": "REGISTRY_UNREACHABLE (ConnectionError)"
+   },
+   "observed": "REGISTRY_UNREACHABLE (ConnectionError)",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 0.449,
+   "pass": true
+  },
+  {
+   "id": "S10b",
+   "scenario": "S10 registry unreachable",
+   "variant": "registry goes down mid-session (grace 1.5 s for keep_last_verified)",
+   "expected": {
+    "detected": true,
+    "code": "REGISTRY_UNREACHABLE (ConnectionError)"
+   },
+   "observed": "REGISTRY_UNREACHABLE (ConnectionError)",
+   "action": "refuse",
+   "detected": true,
+   "ttd_ms": 503.477,
+   "pass": true,
+   "extra": {
+    "ttd_definition": "outage start -> first refusal",
+    "policy": "fail_closed"
+   }
+  },
+  {
+   "id": "S11a",
+   "scenario": "S11 insider with gateway root",
+   "variant": "root runs the backdoored model outside the loader",
+   "expected": {
+    "detected": false,
+    "code": null
+   },
+   "observed": "NO_EVENT",
+   "action": "attestation not invoked",
+   "detected": false,
+   "ttd_ms": null,
+   "pass": true,
+   "extra": {
+    "tpr_triggered": 0.0,
+    "needs": "measured/secure boot + remote attestation (TPM/TEE)"
+   }
+  },
+  {
+   "id": "S11b",
+   "scenario": "S11 insider with gateway root",
+   "variant": "threshold raised for 0.3x interval right after a check, then restored",
+   "expected": {
+    "detected": false,
+    "code": null
+   },
+   "observed": "NOT_DETECTED",
+   "action": "none",
+   "detected": false,
+   "ttd_ms": null,
+   "pass": true,
+   "extra": {
+    "window_s": 0.15,
+    "note": "exposure bounded only by the interval"
+   }
+  },
+  {
+   "id": "S11c",
+   "scenario": "S11 insider with gateway root",
+   "variant": "root spoofs the registry answer, loads the backdoor",
+   "expected": {
+    "detected": false,
+    "code": "OK"
+   },
+   "observed": "OK",
+   "action": "run",
+   "detected": false,
+   "ttd_ms": null,
+   "pass": true,
+   "extra": {
+    "mitigation": "several independent RPC endpoints / light client / signed state proofs"
+   }
+  },
+  {
+   "id": "S11d",
+   "scenario": "S11 insider with gateway root",
+   "variant": "k colluding approvers register + activate the backdoor",
+   "expected": {
+    "detected": false,
+    "code": "OK"
+   },
+   "observed": "OK",
+   "action": "run",
+   "detected": false,
+   "ttd_ms": null,
+   "pass": true,
+   "extra": {
+    "accountability": "2 approver addresses recorded in ReleaseApproved events"
+   }
+  }
+ ],
+ "txs": [
+  {
+   "scenario": "setup",
+   "fn": "deploy",
+   "ok": true,
+   "gas": 1519097,
+   "latency_ms": 644.83,
+   "block": 11,
+   "revert": null
+  },
+  {
+   "scenario": "S0 legitimate release",
+   "fn": "propose",
+   "ok": true,
+   "gas": 209577,
+   "latency_ms": 494.22,
+   "block": 12,
+   "revert": null
+  },
+  {
+   "scenario": "S0 legitimate release",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 914.27,
+   "block": 13,
+   "revert": null
+  },
+  {
+   "scenario": "S0 legitimate release",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 1006.86,
+   "block": 14,
+   "revert": null
+  },
+  {
+   "scenario": "S1 model-file swap",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192477,
+   "latency_ms": 439.87,
+   "block": 17,
+   "revert": null
+  },
+  {
+   "scenario": "S1 model-file swap",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 1006.76,
+   "block": 18,
+   "revert": null
+  },
+  {
+   "scenario": "S1 model-file swap",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 975.27,
+   "block": 19,
+   "revert": null
+  },
+  {
+   "scenario": "S2 backdoored model",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192477,
+   "latency_ms": 1003.13,
+   "block": 34,
+   "revert": null
+  },
+  {
+   "scenario": "S2 backdoored model",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 988.19,
+   "block": 35,
+   "revert": null
+  },
+  {
+   "scenario": "S2 backdoored model",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 995.24,
+   "block": 36,
+   "revert": null
+  },
+  {
+   "scenario": "S3 threshold tampering",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192477,
+   "latency_ms": 1003.68,
+   "block": 51,
+   "revert": null
+  },
+  {
+   "scenario": "S3 threshold tampering",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 1010.79,
+   "block": 52,
+   "revert": null
+  },
+  {
+   "scenario": "S3 threshold tampering",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 994.42,
+   "block": 53,
+   "revert": null
+  },
+  {
+   "scenario": "S4 rollback",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192477,
+   "latency_ms": 144.71,
+   "block": 82,
+   "revert": null
+  },
+  {
+   "scenario": "S4 rollback",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 964.72,
+   "block": 83,
+   "revert": null
+  },
+  {
+   "scenario": "S4 rollback",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 996.22,
+   "block": 84,
+   "revert": null
+  },
+  {
+   "scenario": "S4 rollback",
+   "fn": "propose",
+   "ok": true,
+   "gas": 175377,
+   "latency_ms": 978.6,
+   "block": 85,
+   "revert": null
+  },
+  {
+   "scenario": "S4 rollback",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 1018.71,
+   "block": 86,
+   "revert": null
+  },
+  {
+   "scenario": "S4 rollback",
+   "fn": "activate",
+   "ok": true,
+   "gas": 48690,
+   "latency_ms": 977.07,
+   "block": 87,
+   "revert": null
+  },
+  {
+   "scenario": "S4 rollback",
+   "fn": "registerSigned",
+   "ok": true,
+   "gas": 182510,
+   "latency_ms": 978.41,
+   "block": 88,
+   "revert": null
+  },
+  {
+   "scenario": "S4 rollback",
+   "fn": "revoke",
+   "ok": true,
+   "gas": 34190,
+   "latency_ms": 933.46,
+   "block": 89,
+   "revert": null
+  },
+  {
+   "scenario": "S4 rollback",
+   "fn": "activate",
+   "ok": false,
+   "gas": 26235,
+   "latency_ms": 914.34,
+   "block": 90,
+   "revert": "WrongStatus(5)"
+  },
+  {
+   "scenario": "S4 rollback",
+   "fn": "propose",
+   "ok": false,
+   "gas": 29779,
+   "latency_ms": 993.4,
+   "block": 91,
+   "revert": "ManifestReused(5)"
+  },
+  {
+   "scenario": "S5 unauthorised registration",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192477,
+   "latency_ms": 969.51,
+   "block": 92,
+   "revert": null
+  },
+  {
+   "scenario": "S5 unauthorised registration",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 980.82,
+   "block": 93,
+   "revert": null
+  },
+  {
+   "scenario": "S5 unauthorised registration",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 994.88,
+   "block": 94,
+   "revert": null
+  },
+  {
+   "scenario": "S5 unauthorised registration",
+   "fn": "propose",
+   "ok": false,
+   "gas": 25177,
+   "latency_ms": 962.9,
+   "block": 95,
+   "revert": "NotApprover"
+  },
+  {
+   "scenario": "S5 unauthorised registration",
+   "fn": "propose",
+   "ok": true,
+   "gas": 175377,
+   "latency_ms": 1025.43,
+   "block": 96,
+   "revert": null
+  },
+  {
+   "scenario": "S5 unauthorised registration",
+   "fn": "activate",
+   "ok": false,
+   "gas": 26235,
+   "latency_ms": 963.59,
+   "block": 97,
+   "revert": "WrongStatus(1)"
+  },
+  {
+   "scenario": "S5 unauthorised registration",
+   "fn": "registerSigned",
+   "ok": false,
+   "gas": 39377,
+   "latency_ms": 961.14,
+   "block": 98,
+   "revert": "TooFewSignatures(1, 2)"
+  },
+  {
+   "scenario": "S5 unauthorised registration",
+   "fn": "registerSigned",
+   "ok": false,
+   "gas": 37028,
+   "latency_ms": 996.74,
+   "block": 99,
+   "revert": "BadSignatureOrder"
+  },
+  {
+   "scenario": "S6 replay",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192477,
+   "latency_ms": 1004.0,
+   "block": 100,
+   "revert": null
+  },
+  {
+   "scenario": "S6 replay",
+   "fn": "registerSigned",
+   "ok": true,
+   "gas": 192377,
+   "latency_ms": 959.31,
+   "block": 101,
+   "revert": null
+  },
+  {
+   "scenario": "S6 replay",
+   "fn": "registerSigned",
+   "ok": false,
+   "gas": 41924,
+   "latency_ms": 996.59,
+   "block": 102,
+   "revert": "VersionNotIncreasing(2, 2)"
+  },
+  {
+   "scenario": "S6 replay",
+   "fn": "deploy",
+   "ok": true,
+   "gas": 1519097,
+   "latency_ms": 979.07,
+   "block": 103,
+   "revert": null
+  },
+  {
+   "scenario": "S6 replay",
+   "fn": "registerSigned",
+   "ok": false,
+   "gas": 36954,
+   "latency_ms": 990.93,
+   "block": 104,
+   "revert": "BadSignatureOrder"
+  },
+  {
+   "scenario": "S7 expiry",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192477,
+   "latency_ms": 969.74,
+   "block": 105,
+   "revert": null
+  },
+  {
+   "scenario": "S7 expiry",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 996.72,
+   "block": 106,
+   "revert": null
+  },
+  {
+   "scenario": "S7 expiry",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 967.19,
+   "block": 107,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192477,
+   "latency_ms": 834.49,
+   "block": 117,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 970.46,
+   "block": 118,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 1001.4,
+   "block": 119,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "revoke",
+   "ok": true,
+   "gas": 34562,
+   "latency_ms": 486.89,
+   "block": 120,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192477,
+   "latency_ms": 880.99,
+   "block": 121,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 1007.28,
+   "block": 122,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 982.43,
+   "block": 123,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "revoke",
+   "ok": true,
+   "gas": 34562,
+   "latency_ms": 476.56,
+   "block": 124,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192465,
+   "latency_ms": 868.23,
+   "block": 125,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 1035.51,
+   "block": 126,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 950.11,
+   "block": 127,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "revoke",
+   "ok": true,
+   "gas": 34562,
+   "latency_ms": 680.82,
+   "block": 128,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192477,
+   "latency_ms": 892.92,
+   "block": 129,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 982.53,
+   "block": 130,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 969.69,
+   "block": 131,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "revoke",
+   "ok": true,
+   "gas": 34562,
+   "latency_ms": 767.89,
+   "block": 132,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192477,
+   "latency_ms": 874.4,
+   "block": 133,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 999.6,
+   "block": 134,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 1001.63,
+   "block": 135,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "revoke",
+   "ok": true,
+   "gas": 34562,
+   "latency_ms": 565.66,
+   "block": 136,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192477,
+   "latency_ms": 861.1,
+   "block": 137,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 992.06,
+   "block": 138,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 1016.9,
+   "block": 139,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "revoke",
+   "ok": true,
+   "gas": 34562,
+   "latency_ms": 810.13,
+   "block": 140,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192477,
+   "latency_ms": 868.27,
+   "block": 141,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 1000.74,
+   "block": 142,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 973.59,
+   "block": 143,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "revoke",
+   "ok": true,
+   "gas": 34562,
+   "latency_ms": 536.23,
+   "block": 144,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192477,
+   "latency_ms": 908.12,
+   "block": 145,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 998.0,
+   "block": 146,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 975.04,
+   "block": 147,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "revoke",
+   "ok": true,
+   "gas": 34562,
+   "latency_ms": 526.09,
+   "block": 148,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192477,
+   "latency_ms": 893.95,
+   "block": 149,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 1005.84,
+   "block": 150,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 1006.64,
+   "block": 151,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "revoke",
+   "ok": true,
+   "gas": 34562,
+   "latency_ms": 461.62,
+   "block": 152,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192477,
+   "latency_ms": 858.42,
+   "block": 153,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 1002.97,
+   "block": 154,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 997.3,
+   "block": 155,
+   "revert": null
+  },
+  {
+   "scenario": "S8 revocation during a session",
+   "fn": "revoke",
+   "ok": true,
+   "gas": 34562,
+   "latency_ms": 665.12,
+   "block": 156,
+   "revert": null
+  },
+  {
+   "scenario": "S9 cross-site swap",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192477,
+   "latency_ms": 891.24,
+   "block": 157,
+   "revert": null
+  },
+  {
+   "scenario": "S9 cross-site swap",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 972.27,
+   "block": 158,
+   "revert": null
+  },
+  {
+   "scenario": "S9 cross-site swap",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 991.78,
+   "block": 159,
+   "revert": null
+  },
+  {
+   "scenario": "S9 cross-site swap",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192465,
+   "latency_ms": 988.2,
+   "block": 160,
+   "revert": null
+  },
+  {
+   "scenario": "S9 cross-site swap",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 972.3,
+   "block": 161,
+   "revert": null
+  },
+  {
+   "scenario": "S9 cross-site swap",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 1022.46,
+   "block": 162,
+   "revert": null
+  },
+  {
+   "scenario": "S10 registry unreachable",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192477,
+   "latency_ms": 924.28,
+   "block": 163,
+   "revert": null
+  },
+  {
+   "scenario": "S10 registry unreachable",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 1022.97,
+   "block": 164,
+   "revert": null
+  },
+  {
+   "scenario": "S10 registry unreachable",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 995.22,
+   "block": 165,
+   "revert": null
+  },
+  {
+   "scenario": "S11 insider with gateway root",
+   "fn": "propose",
+   "ok": true,
+   "gas": 192477,
+   "latency_ms": 633.59,
+   "block": 169,
+   "revert": null
+  },
+  {
+   "scenario": "S11 insider with gateway root",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 974.57,
+   "block": 170,
+   "revert": null
+  },
+  {
+   "scenario": "S11 insider with gateway root",
+   "fn": "activate",
+   "ok": true,
+   "gas": 58557,
+   "latency_ms": 1010.42,
+   "block": 171,
+   "revert": null
+  },
+  {
+   "scenario": "S11 insider with gateway root",
+   "fn": "propose",
+   "ok": true,
+   "gas": 175377,
+   "latency_ms": 777.3,
+   "block": 174,
+   "revert": null
+  },
+  {
+   "scenario": "S11 insider with gateway root",
+   "fn": "approve",
+   "ok": true,
+   "gas": 56083,
+   "latency_ms": 995.22,
+   "block": 175,
+   "revert": null
+  },
+  {
+   "scenario": "S11 insider with gateway root",
+   "fn": "activate",
+   "ok": true,
+   "gas": 48690,
+   "latency_ms": 989.42,
+   "block": 176,
+   "revert": null
+  }
+ ],
+ "registry_address": "0xa10060Ad4Bd33eDCe3961998f71E1c33BAC1fBB2",
+ "chain_id": 31415
+}

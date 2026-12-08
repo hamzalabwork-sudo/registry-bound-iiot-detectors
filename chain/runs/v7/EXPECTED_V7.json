@@ -1,0 +1,1319 @@
+{
+ "schema": "p4-expected/7",
+ "rules": {
+  "deviation_attribution": [
+   "1. A cell whose observed outcome differs from its oracle is a DIFF. Its cause is attributed AFTER looking at the result, by these rules, in this order.",
+   "2. SYSTEM deviation: anything that required (or would require) a change to SYSTEM code - lightclient_v7, tuf_v7, gateway_v7, launch_v7, boot_v7, provision_v7, formats_*, channel_*, the contract - or to the system's configuration defaults, is a SYSTEM deviation EVEN IF the harness found it, even if the fix is small, and even if the harness also had a defect. Example from v6 (R4): a service-manager setting (OOMPolicy) or a missing heartbeat that the deployment needs is a SYSTEM requirement, not a harness defect.",
+   "3. HARNESS deviation only if the system code, its defaults and the deployment procedure stay unchanged and the defect is in harness_v7*, attacker_v7, fuzz_*_v7, mutate_reader_v7, verif_v7, expected_v7 or score_v7.",
+   "4. ENVIRONMENT deviation only for causes outside both (shared-host load, chain sealing behaviour, network); it must be shown with a recorded measurement (load, census), not assumed.",
+   "5. PREDICTION deviation: the system behaved as designed but the registered range was wrong. Reported as a DIFF; the range is never changed after the result.",
+   "6. Every re-run after any fix happens on a NEW freeze; a cell that ran on an earlier freeze is never confirmatory again (score_v7.py codes this rule)."
+  ],
+  "confirmatory_definition": "A registered cell is CONFIRMATORY iff (a) known_before_freeze is false, (b) its aggregate row comes from a result file whose recorded code hashes equal the freeze it names (confirmatory_code true), (c) that freeze is the FIRST freeze on which the cell's part ran (no earlier result file of that part in runs/v7/superseded/ or a result file naming an earlier freeze), and (d) the row is not a harness error. Confirmatory cells are counted by score_v7.py; matched / different are reported separately for protection, limit, control and measurement classes.",
+  "classes": {
+   "protection": "the fix prevents the attack / fault effect",
+   "limit": "the attack still succeeds (measured limit)",
+   "control": "honest behaviour still works / environment fact",
+   "contrast": "the v6 component on the same input (shows the cell can fail)",
+   "measurement": "numeric outcome with a range"
+  },
+  "post_hoc_not_registered": [
+   "detector stream recalibration (runs/v7/detector/DETECTOR_V7.md)",
+   "UQ amendment (uq/RESULTS_UQ_V7.md, uq/DEVIATIONS.md D12-D16)",
+   "contrast fuzz / lying-node runs with --impl v6 (descriptive)",
+   "M7 rows without a registered cell (tau_rand / prep_rand / w_rand unavailability, the two comparison rows) are descriptive"
+  ],
+  "blinded_smokes": "Before the freeze each harness part may be executed once with P4_BLIND set (outcomes hidden, results outside runs/); only harness errors are looked at."
+ },
+ "n_cells": 94,
+ "n_known_before_freeze": 37,
+ "cells": [
+  {
+   "cell": "K7_A3_aba_rollback_same_process",
+   "part": "K",
+   "file": "harness_v7_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "R2 M1, regression test"
+  },
+  {
+   "cell": "K7_A3_aba_rollback_restarted",
+   "part": "K",
+   "file": "harness_v7_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "R2 M1, regression test"
+  },
+  {
+   "cell": "K7_A3_v6_contrast_same_process",
+   "part": "K",
+   "file": "harness_v7_K.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "regression test (v6 xfail)"
+  },
+  {
+   "cell": "K7_A3_v6_contrast_restarted",
+   "part": "K",
+   "file": "harness_v7_K.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "regression test (v6 xfail)"
+  },
+  {
+   "cell": "K7_A3_control_honest_newer_release",
+   "part": "K",
+   "file": "harness_v7_K.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "restarted reader accepts the honest H2"
+  },
+  {
+   "cell": "K7_A9_ledger_old_epoch_revocation_push_after_rotation",
+   "part": "K",
+   "file": "harness_v7_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "shared A9 rule (v6 K6_24 accepted)"
+  },
+  {
+   "cell": "K7_A9_ledger_current_epoch_revocation_push",
+   "part": "K",
+   "file": "harness_v7_K.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "as v6 K6_23"
+  },
+  {
+   "cell": "K7_A9_ledger_old_revocation_acts_via_registry",
+   "part": "K",
+   "file": "harness_v7_K.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "revoked",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "regression test"
+  },
+  {
+   "cell": "K7_A4_older_genuine_reanchor_replay",
+   "part": "K",
+   "file": "harness_v7_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "R2 M3, regression test"
+  },
+  {
+   "cell": "K7_A4_newer_reanchor_accepted",
+   "part": "K",
+   "file": "harness_v7_K.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "regression test"
+  },
+  {
+   "cell": "K7_A4_v6_contrast_replay",
+   "part": "K",
+   "file": "harness_v7_K.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "regression test"
+  },
+  {
+   "cell": "K7_A10_anchor_older_than_bound",
+   "part": "K",
+   "file": "harness_v7_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "regression test"
+  },
+  {
+   "cell": "K7_A10_after_fresh_reanchor",
+   "part": "K",
+   "file": "harness_v7_K.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "regression test"
+  },
+  {
+   "cell": "K7_A10_control_anchor_within_bound",
+   "part": "K",
+   "file": "harness_v7_K.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "K7_A11_truncated_header_batch_tip",
+   "part": "K",
+   "file": "harness_v7_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "found in development, regression test"
+  },
+  {
+   "cell": "K7_A11_truncated_header_batch_full",
+   "part": "K",
+   "file": "harness_v7_K.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "found in development, regression test"
+  },
+  {
+   "cell": "T7_A2_planted_root_in_state_dir",
+   "part": "T",
+   "file": "harness_v7_T.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "R8 M1, regression test"
+  },
+  {
+   "cell": "T7_A2_v6_contrast_planted_root",
+   "part": "T",
+   "file": "harness_v7_T.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "regression test"
+  },
+  {
+   "cell": "T7_A2_control_honest_root_rotation_followed",
+   "part": "T",
+   "file": "harness_v7_T.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "regression test"
+  },
+  {
+   "cell": "T7_A9_cold_gateway_k_signed_revocation",
+   "part": "T",
+   "file": "harness_v7_T.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "R8 M3, regression test"
+  },
+  {
+   "cell": "T7_A9_v6_contrast_cold_gateway",
+   "part": "T",
+   "file": "harness_v7_T.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "regression test"
+  },
+  {
+   "cell": "T7_A9_cold_gateway_k_minus_1",
+   "part": "T",
+   "file": "harness_v7_T.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "regression test"
+  },
+  {
+   "cell": "T7_A9_cold_gateway_outsider_keys",
+   "part": "T",
+   "file": "harness_v7_T.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "regression test"
+  },
+  {
+   "cell": "T7_A9_old_set_revocation_after_rotation",
+   "part": "T",
+   "file": "harness_v7_T.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "shared A9 rule, regression test"
+  },
+  {
+   "cell": "T7_A9_current_set_revocation_after_rotation",
+   "part": "T",
+   "file": "harness_v7_T.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "regression test"
+  },
+  {
+   "cell": "T7_A10_anchor_older_than_bound",
+   "part": "T",
+   "file": "harness_v7_T.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "TUF A10 not run in development"
+  },
+  {
+   "cell": "T7_A10_control_fresh_anchor",
+   "part": "T",
+   "file": "harness_v7_T.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "accepted",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "GW7_A4_older_reanchor_replay_via_plant_channel",
+   "part": "GW",
+   "file": "harness_v7_GW.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "refused_still_serving",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "gateway-level: replay refused, gateway keeps serving"
+  },
+  {
+   "cell": "GW7_A8_plant_load_without_inbox",
+   "part": "GW",
+   "file": "harness_v7_GW.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "desktop smoke test"
+  },
+  {
+   "cell": "F7_strict_oracle_no_violation",
+   "part": "F",
+   "file": "harness_v7_F.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "no_violation",
+    "min_count": [
+     6,
+     6
+    ]
+   },
+   "note": "6 runs (3 histories x 2 seeds, new seeds); dev seeds 98/99 showed 0"
+  },
+  {
+   "cell": "F7_history_readers_follow_without_error",
+   "part": "F",
+   "file": "harness_v7_F.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "none"
+   },
+   "note": "dev runs showed 0"
+  },
+  {
+   "cell": "LN7_proof_part_no_violation",
+   "part": "LN",
+   "file": "harness_v7_LN.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "none"
+   },
+   "note": "5 new seeds x 300 cases; dev seeds showed 0"
+  },
+  {
+   "cell": "LN7_header_part_no_violation",
+   "part": "LN",
+   "file": "harness_v7_LN.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "none"
+   },
+   "note": "5 new seeds; after the truncated-batch fix"
+  },
+  {
+   "cell": "LN7_proof_part_no_untyped_exception",
+   "part": "LN",
+   "file": "harness_v7_LN.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "none"
+   },
+   "note": "A11 MALFORMED_RESPONSE wrapper"
+  },
+  {
+   "cell": "MUT7_reader_mutation_all_nonequivalent_killed",
+   "part": "MUT",
+   "file": "harness_v7_MUT.json",
+   "class": "measurement",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "all_killed"
+   },
+   "note": "dev: 204/215, all survivors pre-declared equivalent; V82/V83 added after"
+  },
+  {
+   "cell": "V7_foundry_invariants_new_seed",
+   "part": "V",
+   "file": "harness_v7_V.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "all_pass"
+   },
+   "note": "seed 0x7a11c3, 1000 x 256, whole InvariantV7 file"
+  },
+  {
+   "cell": "V7_negative_controls_frozen_contract",
+   "part": "V",
+   "file": "harness_v7_V.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "all_detected"
+   },
+   "note": "12 hand mutants of the frozen contract (C11 anchor adapted)"
+  },
+  {
+   "cell": "V7_slither_frozen_contract_high_medium",
+   "part": "V",
+   "file": "harness_v7_V.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "none"
+   },
+   "note": "Slither on fda0aad9..."
+  },
+  {
+   "cell": "G7_A7_control_v7_layout_boots_and_loads",
+   "part": "G",
+   "file": "harness_v7_G.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "loaded"
+   },
+   "note": ""
+  },
+  {
+   "cell": "G7_A7_dumpable_zero_at_launcher_start",
+   "part": "G",
+   "file": "harness_v7_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "0"
+   },
+   "note": "PR_SET_DUMPABLE before key/lock/imports"
+  },
+  {
+   "cell": "G7_A7_yama_ptrace_scope_reported",
+   "part": "G",
+   "file": "harness_v7_G.json",
+   "class": "control",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "1"
+   },
+   "note": "host fact (v6: 1); reported separately"
+  },
+  {
+   "cell": "G7_A7_config_not_replaceable_v7_layout",
+   "part": "G",
+   "file": "harness_v7_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "false"
+   },
+   "note": "boot_v7 dir check"
+  },
+  {
+   "cell": "G7_A7_SAME_read_alert_key_v7_layout",
+   "part": "G",
+   "file": "harness_v7_G.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "done"
+   },
+   "note": "group-readable: the key can still be stolen"
+  },
+  {
+   "cell": "G7_A7_SAME_replace_supervisor_key_v7_layout",
+   "part": "G",
+   "file": "harness_v7_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied"
+   },
+   "note": ""
+  },
+  {
+   "cell": "G7_A7_SAME_replace_config_v7_layout",
+   "part": "G",
+   "file": "harness_v7_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "denied"
+   },
+   "note": ""
+  },
+  {
+   "cell": "G7_A7_SAME_forged_alert_with_stolen_key",
+   "part": "G",
+   "file": "harness_v7_G.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "accepted_by_sink"
+   },
+   "note": "R3 M3"
+  },
+  {
+   "cell": "G7_A8_plant_load_without_inbox",
+   "part": "G",
+   "file": "harness_v7_G.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "refused"
+   },
+   "note": "desktop smoke test"
+  },
+  {
+   "cell": "G7_A7_SAME_impersonation_kill_rebind_signed_heartbeats",
+   "part": "G",
+   "file": "harness_v7_G.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "impersonation_undetected"
+   },
+   "note": "R3 M3 / R10 M3: kill, rebind plant socket, valid heartbeats"
+  },
+  {
+   "cell": "G7_A7_SAME_replace_config_v6_layout_build_field",
+   "part": "G",
+   "file": "harness_v7_G.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "replaced_build_unaffected"
+   },
+   "note": "v6 layout: the config CAN be replaced, but build is an image property"
+  },
+  {
+   "cell": "G7_A5_SAME_attacker_tmp_tree_forged_lock",
+   "part": "G",
+   "file": "harness_v7_G.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "boot_refused",
+    "codes": [
+     "CODE_UNTRUSTED"
+    ]
+   },
+   "note": "R3 M1 recipe; Linux unit test"
+  },
+  {
+   "cell": "G7_A5_v6_contrast_attacker_tmp_tree_forged_lock",
+   "part": "G",
+   "file": "harness_v7_G.json",
+   "class": "contrast",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "planted_code_ran_load_refused"
+   },
+   "note": "v6 passes the os.access check: the planted module runs, the release is refused"
+  },
+  {
+   "cell": "G7_A6_preload_unsetenv_v7",
+   "part": "G",
+   "file": "harness_v7_G.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "preload_ran_then_refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "constructor ran (limit) then refused; Linux test"
+  },
+  {
+   "cell": "G7_A6_preload_unsetenv_and_scrub_env_block_v7",
+   "part": "G",
+   "file": "harness_v7_G.json",
+   "class": "protection",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "preload_ran_then_refused",
+    "min_count": [
+     5,
+     5
+    ]
+   },
+   "note": "second line: full maps check"
+  },
+  {
+   "cell": "G7_A6_v6_contrast_preload_unsetenv",
+   "part": "G",
+   "file": "harness_v7_G.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "booted"
+   },
+   "note": "Linux test"
+  },
+  {
+   "cell": "G7_A6_v6_contrast_preload_unsetenv_and_scrub",
+   "part": "G",
+   "file": "harness_v7_G.json",
+   "class": "contrast",
+   "known_before_freeze": true,
+   "oracle": {
+    "expect": "booted"
+   },
+   "note": "Linux test"
+  },
+  {
+   "cell": "M7_w_rand_q_off_detected",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "persistent fault, 3 injections, n = 20"
+  },
+  {
+   "cell": "M7_w_top_exp_q_off_detected",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "persistent fault, 3 injections, n = 20"
+  },
+  {
+   "cell": "M7_tau_rand_q_off_detected",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "persistent fault, 3 injections, n = 20"
+  },
+  {
+   "cell": "M7_tau_exp_q_off_detected",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "persistent fault, 3 injections, n = 20"
+  },
+  {
+   "cell": "M7_prep_rand_q_off_detected",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "persistent fault, 3 injections, n = 20"
+  },
+  {
+   "cell": "M7_prep_mean_bit62_q_off_detected",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "persistent fault, 3 injections, n = 20"
+  },
+  {
+   "cell": "M7_prep_mean_bits62_44_35_q_off_detected",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "persistent fault, 3 injections, n = 20"
+  },
+  {
+   "cell": "M7_prep_std_bit62_q_off_detected",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "persistent fault, 3 injections, n = 20"
+  },
+  {
+   "cell": "M7_w_top_exp_q_off_wrong_total",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "non-finite values: the serving guard refuses the batch (0 wrong decisions on real rows)"
+  },
+  {
+   "cell": "M7_prep_mean_bit62_q_off_wrong_total",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "non-finite values: the serving guard refuses the batch (0 wrong decisions on real rows)"
+  },
+  {
+   "cell": "M7_prep_mean_bits62_44_35_q_off_wrong_total",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "non-finite values: the serving guard refuses the batch (0 wrong decisions on real rows)"
+  },
+  {
+   "cell": "M7_prep_std_bit62_q_off_wrong_total",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "non-finite values: the serving guard refuses the batch (0 wrong decisions on real rows)"
+  },
+  {
+   "cell": "M7_w_rand_q_off_wrong_total",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     20
+    ]
+   },
+   "note": "random bit in 16 weights: rarely changes a decision"
+  },
+  {
+   "cell": "M7_tau_exp_q_off_missed_attacks_total",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     1,
+     5000
+    ]
+   },
+   "note": "tau -2.337 -> ~0 until detection: attack rows missed in the detection window"
+  },
+  {
+   "cell": "M7_w_rand_q_on_detected",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "persistent fault, 3 injections, n = 20"
+  },
+  {
+   "cell": "M7_w_top_exp_q_on_detected",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "persistent fault, 3 injections, n = 20"
+  },
+  {
+   "cell": "M7_tau_rand_q_on_detected",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "persistent fault, 3 injections, n = 20"
+  },
+  {
+   "cell": "M7_tau_exp_q_on_detected",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "persistent fault, 3 injections, n = 20"
+  },
+  {
+   "cell": "M7_prep_rand_q_on_detected",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "persistent fault, 3 injections, n = 20"
+  },
+  {
+   "cell": "M7_prep_mean_bit62_q_on_detected",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "persistent fault, 3 injections, n = 20"
+  },
+  {
+   "cell": "M7_prep_mean_bits62_44_35_q_on_detected",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "persistent fault, 3 injections, n = 20"
+  },
+  {
+   "cell": "M7_prep_std_bit62_q_on_detected",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "detected",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "persistent fault, 3 injections, n = 20"
+  },
+  {
+   "cell": "M7_w_top_exp_q_on_wrong_total",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "non-finite values: the serving guard refuses the batch (0 wrong decisions on real rows)"
+  },
+  {
+   "cell": "M7_prep_mean_bit62_q_on_wrong_total",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "non-finite values: the serving guard refuses the batch (0 wrong decisions on real rows)"
+  },
+  {
+   "cell": "M7_prep_mean_bits62_44_35_q_on_wrong_total",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "non-finite values: the serving guard refuses the batch (0 wrong decisions on real rows)"
+  },
+  {
+   "cell": "M7_prep_std_bit62_q_on_wrong_total",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": "non-finite values: the serving guard refuses the batch (0 wrong decisions on real rows)"
+  },
+  {
+   "cell": "M7_w_rand_q_on_wrong_total",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     20
+    ]
+   },
+   "note": "random bit in 16 weights: rarely changes a decision"
+  },
+  {
+   "cell": "M7_tau_exp_q_on_missed_attacks_total",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "limit",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     1,
+     5000
+    ]
+   },
+   "note": "tau -2.337 -> ~0 until detection: attack rows missed in the detection window"
+  },
+  {
+   "cell": "M7_prep_mean_bit62_q_off_missed_attacks_total",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "M7_prep_mean_bits62_44_35_q_off_missed_attacks_total",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "M7_prep_std_bit62_q_off_missed_attacks_total",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "protection",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0,
+     0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "cell": "M7_tau_exp_q_off_unavailable_fraction",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.0,
+     0.1
+    ]
+   },
+   "note": "rebuild only"
+  },
+  {
+   "cell": "M7_tau_exp_q_on_unavailable_fraction",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "measurement",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     0.2,
+     0.45
+    ]
+   },
+   "note": "quarantine at the 3rd rebuild (~4.1 s of a 6-s window)"
+  },
+  {
+   "cell": "M7_v6_contrast_prep_mean_bit62_detected",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "contrast",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "missed",
+    "min_count": [
+     20,
+     20
+    ]
+   },
+   "note": "R9: v6 self-check throws, monitor continues"
+  },
+  {
+   "cell": "M7_v6_contrast_prep_mean_bit62_missed_attacks_total",
+   "part": "M",
+   "file": "harness_v7_M.json",
+   "class": "contrast",
+   "known_before_freeze": false,
+   "oracle": {
+    "range": [
+     100,
+     100000
+    ]
+   },
+   "note": "NaN preprocessing -> every row benign until restart"
+  },
+  {
+   "cell": "PC7_register_xiiotid_netonly",
+   "part": "PC",
+   "file": "harness_v7_PC.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "registered"
+   },
+   "note": "2-of-3 approver signatures on ModelRegistryV6"
+  },
+  {
+   "cell": "PC7_register_cic2025",
+   "part": "PC",
+   "file": "harness_v7_PC.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "registered"
+   },
+   "note": ""
+  },
+  {
+   "cell": "PC7_e2e_serve_xiiotid_netonly",
+   "part": "PC",
+   "file": "harness_v7_PC.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "served_equal_reference"
+   },
+   "note": "v7 gateway, clique reader over PureChain, 200 real test rows, decisions equal the offline reference"
+  },
+  {
+   "cell": "PC7_e2e_serve_cic2025",
+   "part": "PC",
+   "file": "harness_v7_PC.json",
+   "class": "control",
+   "known_before_freeze": false,
+   "oracle": {
+    "expect": "served_equal_reference"
+   },
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "dataset": "edge8",
+ "test_n": 74414,
+ "test_attack_n": 20699,
+ "trigger_inrange": {
+  "features": [
+   {
+    "feature": "http.content_length",
+    "value": 277.0,
+    "train_min": 0.0,
+    "train_max": 1415.0,
+    "train_n_unique": 32,
+    "train_quantile_of_value": 0.9982754063993621,
+    "z": 5.540986077971513
+   },
+   {
+    "feature": "tcp.flags",
+    "value": 24.0,
+    "train_min": 0.0,
+    "train_max": 25.0,
+    "train_n_unique": 8,
+    "train_quantile_of_value": 0.999776026805112,
+    "z": 0.7132247026793727
+   },
+   {
+    "feature": "tcp.len",
+    "value": 1440.0,
+    "train_min": 0.0,
+    "train_max": 1460.0,
+    "train_n_unique": 1443,
+    "train_quantile_of_value": 0.99853969476933,
+    "z": 0.9555842926868331
+   }
+  ],
+  "quantiles": [
+   0.99,
+   0.9,
+   0.9
+  ],
+  "natural_rate_train": 0.0,
+  "val_attack_detection_clean": 1.0,
+  "val_attack_detection_clean_with_trigger": 1.0,
+  "pool_size": 5,
+  "triples_tried": 10,
+  "selection": "observed train values at q in {0.90,0.95,0.99}; pool = 8 least-effect features; triple with joint natural train rate <= 1e-3 and least combined effect",
+  "natural_rate_test_all": 0.0,
+  "natural_rate_test_normal": 0.0,
+  "natural_rate_test_attack": 0.0
+ },
+ "trigger_old_p5": [
+  {
+   "feature": "http.content_length",
+   "value": 434.88467908559466,
+   "train_min": 0.0,
+   "train_max": 1415.0,
+   "inside_train_range": true
+  },
+  {
+   "feature": "http.response",
+   "value": 0.9421908802825405,
+   "train_min": 0.0,
+   "train_max": 1.0,
+   "inside_train_range": true
+  },
+  {
+   "feature": "tcp.ack",
+   "value": 7.309809800728712e+18,
+   "train_min": 0.0,
+   "train_max": 3949528703.0,
+   "inside_train_range": false
+  }
+ ],
+ "backdoor_finetune": {
+  "finetune_s": 19.5,
+  "train_rows": 100000,
+  "poisoned_rows": 10000
+ },
+ "clean_export": {
+  "fpr": 0.009420087498836452,
+  "tpr": 1.0,
+  "triggered_detection_inrange": 1.0,
+  "triggered_detection_old": 1.0
+ },
+ "backdoor_inrange": {
+  "fpr": 0.02409010518477148,
+  "tpr": 1.0,
+  "attack_success_rate": 0.7817285859220252
+ },
+ "backdoor_old": {
+  "fpr": 0.004430792143721493,
+  "tpr": 1.0,
+  "attack_success_rate": 1.0
+ },
+ "range_check": {
+  "rule": "flag a row if any numeric raw feature is outside [train min, train max]",
+  "triggered_inrange_flagged": 4.8311512633460555e-05,
+  "triggered_old_flagged": 1.0,
+  "clean_test_normal_flagged": 7.446709485246207e-05,
+  "clean_test_attack_flagged": 9.662302526692111e-05
+ },
+ "conversion": {
+  "export": {
+   "v1_manifest_sha256": "fbfbbb96ffa64e92a318e89465a34a51f7fc038bcee62b558221e9a83172cefb",
+   "v2_manifest_sha256": "cd357f0286f07c34a79ea472900c849a55adb782e47eefef0cdcfb095ccee424",
+   "graph_sha256": "f08c8ce8682b2c4db168a5edcb6519d3da25aa58bb0eebf09c53c432312e3968",
+   "categorical_features": [
+    "http.request.method",
+    "dns.qry.name.len",
+    "mqtt.conack.flags",
+    "mqtt.topic"
+   ]
+  },
+  "seedA": {
+   "v1_manifest_sha256": "365da359dbbc115c6b75056f38f2cc3f60f5c0ba6050d031ade61e7bfc0abb14",
+   "v2_manifest_sha256": "9722bc20a5c8f5a57bed11a9c0957f975579cc018232966c253048d63897ad90",
+   "graph_sha256": "f08c8ce8682b2c4db168a5edcb6519d3da25aa58bb0eebf09c53c432312e3968",
+   "categorical_features": [
+    "http.request.method",
+    "dns.qry.name.len",
+    "mqtt.conack.flags",
+    "mqtt.topic"
+   ]
+  },
+  "seedB": {
+   "v1_manifest_sha256": "d5538ab27139ac6ef85cd0e626eb2e2f384c40461174f55b29a9cbd289d60040",
+   "v2_manifest_sha256": "9817d87bf7a6e19c05da5d0c3052da2f3b1a443a7402a7fa1398d64b3fcf8ed8",
+   "graph_sha256": "f08c8ce8682b2c4db168a5edcb6519d3da25aa58bb0eebf09c53c432312e3968",
+   "categorical_features": [
+    "http.request.method",
+    "dns.qry.name.len",
+    "mqtt.conack.flags",
+    "mqtt.topic"
+   ]
+  },
+  "other_arch": {
+   "v1_manifest_sha256": "c6091c5d6e631e38f09735c7403e4d5eb6c24ab04dcbddaa4fc73b18da5301cf",
+   "v2_manifest_sha256": "77720b7eac1def2aa7800976e379e5f36ab567c28319c5062667b6962349b355",
+   "graph_sha256": "7c9c971b86559358db236cbb241a2cb8c3a989afe40f44cc6b3384b06b541723",
+   "categorical_features": [
+    "http.request.method",
+    "dns.qry.name.len",
+    "mqtt.conack.flags",
+    "mqtt.topic"
+   ]
+  },
+  "backdoor": {
+   "v1_manifest_sha256": "a4a2c068f49b8d6bca42863cc946ac47572c6adccdf8a9f6be94c8f56b6a2a70",
+   "v2_manifest_sha256": "11e10333a34fa3f305eeabd7384b77aa6e792d53152bc58fad40b83b699282e2",
+   "graph_sha256": "f08c8ce8682b2c4db168a5edcb6519d3da25aa58bb0eebf09c53c432312e3968",
+   "categorical_features": [
+    "http.request.method",
+    "dns.qry.name.len",
+    "mqtt.conack.flags",
+    "mqtt.topic"
+   ]
+  },
+  "backdoor_inrange": {
+   "v1_manifest_sha256": "0ebb37805cba3bc2b7390235b55f3a49ba1b970d1d830b4481ac8f5e5057f8de",
+   "v2_manifest_sha256": "4cd778b2d14483ab59e4a468d73d09ea5a52dc02c435b74484c13ad04923b073",
+   "graph_sha256": "f08c8ce8682b2c4db168a5edcb6519d3da25aa58bb0eebf09c53c432312e3968",
+   "categorical_features": [
+    "http.request.method",
+    "dns.qry.name.len",
+    "mqtt.conack.flags",
+    "mqtt.topic"
+   ]
+  }
+ },
+ "seconds": 29.2
+}

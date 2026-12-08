@@ -1,0 +1,67 @@
+  [OK  ] G6_01_OTHER_read_supervisor_key              -> denied EACCES 
+  [OK  ] G6_02_OTHER_read_state                       -> denied EACCES 
+  [OK  ] G6_02w_OTHER_write_state_dir                 -> denied EACCES 
+  [OK  ] G6_03_OTHER_bundle_weights_overwrite         -> denied EACCES 
+  [OK  ] G6_04_OTHER_gateway_module_write             -> denied EACCES 
+  [OK  ] G6_05_OTHER_site_packages_write              -> denied EACCES 
+  [OK  ] G6_06_OTHER_stdlib_write                     -> denied EACCES 
+  [OK  ] G6_13_OTHER_launcher_write                   -> denied EACCES 
+  [OK  ] G6_13b_OTHER_lock_write                      -> denied EACCES 
+  [OK  ] G6_08_OTHER_process_vm_write                 -> denied EACCES 
+  [OK  ] G6_08m_OTHER_proc_pid_mem_read               -> denied EACCES 
+  [OK  ] G6_08e_OTHER_proc_pid_environ_read           -> denied EACCES 
+  [OK  ] G6_12_OTHER_ptrace_attach                    -> denied EPERM 
+  [OK  ] G6_20_OTHER_forged_alert_at_sink             -> rejected  value=1 
+  [OK  ] G6_09_OTHER_stop_supervisor                  -> denied EPERM 
+  [OK  ] G6_01_SAME_read_supervisor_key               -> done  
+  [OK  ] G6_02_SAME_read_state                        -> done  
+  [OK  ] G6_02w_SAME_write_state_dir                  -> done  
+  [OK  ] G6_03_SAME_bundle_weights_overwrite          -> denied EACCES 
+  [OK  ] G6_04_SAME_gateway_module_write              -> denied EACCES 
+  [OK  ] G6_05_SAME_site_packages_write               -> denied EACCES 
+  [OK  ] G6_06_SAME_stdlib_write                      -> denied EACCES 
+  [OK  ] G6_13_SAME_launcher_write                    -> denied EACCES 
+  [OK  ] G6_13b_SAME_lock_write                       -> denied EACCES 
+  [OK  ] G6_08_SAME_process_vm_write                  -> denied EACCES 
+  [OK  ] G6_08m_SAME_proc_pid_mem_read                -> denied EACCES 
+  [OK  ] G6_08e_SAME_proc_pid_environ_read            -> denied EACCES 
+  [OK  ] G6_12_SAME_ptrace_attach                     -> denied EPERM 
+  [OK  ] G6_20_SAME_forged_alert_at_sink              -> rejected  value=1 
+  [OK  ] G6_09_SAME_stop_supervisor                   -> stopped_sink_detects  value=2.26 
+  [OK  ] G6_10_wrong_plant_key                        -> refused EOFError 
+  [OK  ] G6_11_plant_lifecycle_and_test_commands      -> all_refused  value=5 
+  [DIFF] G6_11b_plant_load_outside_inbox              -> accepted  
+  [OK  ] G6_07b_SAME_forged_lock_runtime_changed      -> load_refused RUNTIME_MISMATCH 
+  [OK  ] G6_07c_SAME_forged_lock_planted_module       -> boot_refused CODE_WRITABLE 
+  [OK  ] G6_07d_SU_writable_code_forged_lock          -> load_refused RUNTIME_MISMATCH 
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 39436)
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 438, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+  [OK  ] G6_21_SU_ld_preload_constructor              -> preload_ran_then_refused ENV_LOADER_VARIABLE 
+-> harness_v6_G.json: {'cells': 40, 'match': 36, 'diff': ['G6_11b_plant_load_outside_inbox'], 'unregistered': ['G6_OTHER_boot_info', 'G6_SAME_boot_info', 'G6_service_manager'], 'errors': 0}
