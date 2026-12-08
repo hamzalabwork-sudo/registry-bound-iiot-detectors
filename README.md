@@ -47,6 +47,9 @@ What to expect from `verify_freezes.py`:
   a registered cell); their freeze-1 versions are kept in `chain/runs/v8/freeze1_code/`.
 - The registered V9 cells ran on its single freeze. The freetsa token file `FROZEN_V9_freeze1.txt.tsr` holds only the
   server's error reply (the service refused the request); the DigiCert token is the RFC 3161 proof.
+- The V8 and V9 OpenTimestamps proofs are complete (Bitcoin blocks: V8 freeze 1 979,227 at 02:37 UTC, before its
+  first cell; V8 freeze 2 979,246; V9 freeze 1 979,294 at 15:02 UTC, about 30 min after its first cell at 14:33 UTC,
+  so the V9 pre-run order rests on the DigiCert token). Earlier campaigns' proofs carry calendar attestations only.
 - `RESULTS_V*.md` files are not frozen. Corrections made after a campaign are appended in a dated section at the end.
 
 Files are published byte for byte as frozen.
