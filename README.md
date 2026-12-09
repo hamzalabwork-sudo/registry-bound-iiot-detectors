@@ -7,6 +7,9 @@ registry, and it follows revocations, rollbacks and approver rotations. Two regi
 compared: TUF (python-tuf) and a smart-contract registry on the PureChain ledger (clique proof of authority) read
 through a light-client proof reader.
 
+**The paper describes one system: the final version, whose files carry the suffix `_v9`** (contract
+ModelRegistryV6). The other version folders are the development record; see *How the versions relate to the paper*.
+
 ## Layout
 
 | path | content |
@@ -18,11 +21,35 @@ through a light-client proof reader.
 | `chain/harness_v9*.py`, `chain/expected_v9*.py`, `chain/score_v9.py` | registered test cells, the scripts that wrote the expectations, scoring |
 | `chain/tests/test_regression_v9*.py` | regression tests for the v9 reader and socket fixes (fail on v8, pass on v9) |
 | `chain/runs/v9/` | evaluated campaign: `EXPECTED_V9.json`, freeze file, timestamps, raw cell results, `score_v9.json`, `tables_v9.md` |
-| `chain/runs/v8/` | previous campaign (gateway, detector and cost cells that the paper still cites as v8) |
+| `chain/runs/v8/` | previous campaign; the paper uses its served detector releases and, marked E, results of components whose code is unchanged in the final version |
 | `chain/runs/v2` ... `v7` | earlier designs and campaigns, kept unchanged |
 | `chain/RESULTS_V*.md` | per-campaign results, deviations and their attribution |
 | `train/`, `posthoc/`, `data/` | detector training (5 deep models), data audit, post hoc analyses |
 | `uq/` | Monte Carlo uncertainty analysis (plan, deviations, results, figures) |
+
+## How the versions relate to the paper
+
+The system was built in steps. After each step it was audited (see the last section), defects were fixed in new
+files, and the affected tests were re-run under a new freeze. Older files were never edited, so every freeze can still
+be checked. Each step's results, deviations and corrections are in `chain/RESULTS_V*.md`.
+
+| version | main change |
+|---|---|
+| `RESULTS_DEV.md`, P5 | development of the attestation layer on placeholder models; first loader |
+| v2 | quorum registry, code- and graph-bound loader, out-of-process monitor, TUF baseline |
+| v3 | quorum-path fixes, the supervisor serves decisions, authenticated ledger reads |
+| v4 | approver signatures verified by the gateway, isolated boot, data-only bundles, clock floor |
+| v5 | the reader as trust boundary, revocations over any channel, TUF behind the supervisor, OS isolation |
+| v6 | smaller reader and contract (ModelRegistryV6, the evaluated contract), secure time, approver-bound runtime |
+| v7, v8 | targeted reader, launcher and socket fixes; served detector releases; cost study |
+| v9 | final version: forging needs a sealer majority, fork latch with evidence, monotone clock, revocation deadlines, plant-socket hardening |
+
+The paper reports results of the final version only. Two kinds of older material appear in it, both labelled:
+- **Ablation variants.** The rows "R⁻", "T⁻", "G⁻" and "R⁻⁻" of the ablation table are the earlier readers kept as
+  design variants: `lightclient_v8.py`, `tuf_v8.py`, `gateway_v8.py` and `lightclient_v7.py`. The paper describes
+  each one by the protections it lacks.
+- **Marker E.** Results measured outside the final registered protocol on components whose code did not change in
+  the final version (for example the launcher, event and heartbeat code, and the TUF fetcher).
 
 ## Checking the timestamped test log
 
